@@ -3,8 +3,7 @@
   isolation: isolate;
   display: grid;
   place-items: center;
-  min-block-size: 90svh;
-  padding: var(--space-64) var(--space-24);
+  padding-inline: var(--space-24);
   overflow: hidden;
   background: var(--bg);
   color: var(--text);
@@ -26,34 +25,19 @@
 .hero::before {
   z-index: -1;
   content: "";
-  background: radial-gradient(ellipse 70% 49% at center,
-    var(--bg) 35%, color-mix(in srgb, var(--bg) 88%, transparent) 68%, transparent);
 }
 
 .hero__content {
-  max-inline-size: 42rem;
   text-align: center;
 }
 
 .hero__content h1 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 7.5vw, 6rem);
-  font-weight: var(--font-display-weight);
-  line-height: 1.05;
   overflow-wrap: anywhere;
-}
-
-.hero__content p {
-  margin: var(--space-16) 0 0;
-  font-family: var(--font-body);
-  font-size: clamp(1rem, 2.5vw, 1.25rem);
 }
 
 .hero__motion {
   position: absolute;
-  inset-inline-end: var(--space-16);
-  inset-block-end: var(--space-16);
   min-block-size: 44px;
   padding: var(--space-8) var(--space-16);
   border: 1px solid var(--text);
@@ -74,10 +58,6 @@
     padding-inline: var(--space-48);
   }
 
-  .hero__motion {
-    inset-inline-end: var(--space-32);
-    inset-block-end: var(--space-24);
-  }
 }
 
 .section-placeholder { min-block-size: 65svh; }
@@ -104,7 +84,8 @@
 }
 
 .hero__content h1 {
-  font-family: var(--font-display-dark);
+  --font-display: var(--font-display-dark);
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(3rem, 10vw, 8rem);
   line-height: 0.95;
@@ -178,7 +159,7 @@
 .portrait__stage {
   position: relative;
   isolation: isolate;
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .portrait__stage::before {
@@ -258,7 +239,20 @@
   .portrait__spotlight { mask-image: none; }
 }
 
-.hero .hero__motion { inset: auto var(--space-16) var(--space-64) auto; }
-@media (max-width: 47.999rem) {
+.hero .hero__motion {
+  inset: auto calc(var(--space-96) + var(--space-24)) var(--space-16) auto;
+}
+
+@media (max-width: 63.999rem) {
   .hero .hero__motion { inset: auto auto var(--space-16) var(--space-16); }
+}
+
+@media (max-width: 47.999rem) {
+  .hero {
+    gap: var(--space-16);
+    padding-block: calc(var(--space-64) + var(--space-16)) calc(var(--space-48) + var(--space-8));
+  }
+  .hero__content { gap: var(--space-8); }
+  .hero__portrait { inline-size: min(13rem, 62vw); }
+  .hero__specialties { padding-block: var(--space-8); }
 }

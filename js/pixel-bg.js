@@ -47,14 +47,13 @@ export function startGlyphBackground(hero) {
   }
 
   function draw(index) {
-    const { column, row, glyph, filled, phase, revealAt, x, y, level } = cells[index];
-    const { stepX, stepY, width, height, tileW, tileH, baseOpacity } = metrics;
+    const { column, row, glyph, filled, phase, revealAt, x, y, edge, level } = cells[index];
+    const { stepX, stepY, tileW, tileH, baseOpacity } = metrics;
     const spark = sparks.get(index);
     const reveal = reduced.matches ? 1 : clamp((age - revealAt) / 0.28);
     const breeze = Math.sin(x * 0.019 + y * 0.012 - age * 0.63)
       * Math.cos(y * 0.021 - x * 0.008 + age * 0.36);
     const twinkle = Math.sin(age * 1.8 + phase);
-    const edge = clamp(Math.min(x, width - x, y, height - y) / Math.max(22, Math.min(width, height) * 0.1));
     const activity = spark ? clamp((spark.until - age) / spark.duration) ** 1.7 : 0;
     const rest = filled ? baseOpacity * (0.86 + breeze * 0.21 + twinkle * 0.12) : 0;
     const nextLevel = Math.round(clamp((rest + activity * (spark?.strength || 0)) * reveal * edge) * 30);
@@ -86,6 +85,7 @@ export function startGlyphBackground(hero) {
     const columns = Math.ceil(width / stepX);
     const rows = Math.ceil(height / stepY);
     const diagonal = Math.hypot(width, height) / 2;
+    const edgeWidth = Math.max(22, Math.min(width, height) * 0.1);
     canvas.width = Math.ceil(width * ratio);
     canvas.height = Math.ceil(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -114,7 +114,9 @@ export function startGlyphBackground(hero) {
       const y = (row + 0.5) * stepY;
       const distance = Math.hypot(x - width / 2, y - height / 2) / diagonal;
       cells[index] = {
-        column, row, x, y, glyph: randomGlyph(), phase: Math.random() * 6.28,
+        column, row, x, y,
+        edge: clamp(Math.min(x, width - x, y, height - y) / edgeWidth),
+        glyph: randomGlyph(), phase: Math.random() * 6.28,
         filled: Math.random() < (coarse.matches ? 0.68 : 0.9),
         revealAt: distance * (introDuration - 0.28), level: -1
       };
@@ -201,7 +203,7 @@ export function startGlyphBackground(hero) {
       if (spark.until <= age) sparks.delete(index);
     }
     // Stagger the ambient pass by row. Active cells still update every frame.
-    const stride = age < introDuration ? 2 : 4;
+    const stride = age < introDuration ? 3 : 8;
     for (let row = rowOffset % stride; row < metrics.rows; row += stride) {
       const start = row * metrics.columns;
       for (let offset = 0; offset < metrics.columns; offset++) draw(start + offset);

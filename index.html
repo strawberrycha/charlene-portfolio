@@ -40,7 +40,7 @@
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/sections.css">
-    <noscript><style>.loader { display: none !important; }</style></noscript>
+    <noscript><style>.loader { display: none !important; } .site-nav { position: static; margin-block: 16px; }</style></noscript>
     <script type="module" src="./js/loader.js"></script>
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/nav.js"></script>
@@ -50,6 +50,7 @@
     <script type="module" src="./js/stats.js"></script>
     <script type="module" src="./js/seed-trail.js"></script>
     <script type="module" src="./js/marquee.js"></script>
+    <script type="module" src="./js/commands.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -110,7 +111,8 @@
       </ul>
       <div class="site-nav__actions">
         <button class="theme-toggle" type="button" data-theme-toggle hidden><span aria-hidden="true">🌙</span><span class="visually-hidden">Switch to dark theme</span></button>
-        <button class="site-nav__hello" type="button" data-action="say-hi">Say hi</button>
+        <button class="site-nav__hello" type="button" data-action="say-hi" aria-disabled="true">Say hi</button>
+        <button class="command-hint" type="button" data-command-hint aria-label="Open commands" aria-keyshortcuts="Control+k Meta+k" hidden>Ctrl K</button>
       </div>
     </nav>
     <main>
@@ -135,7 +137,7 @@
           <div class="hero__actions">
             <a class="hero-button hero-button--solid" href="#projects">See Projects</a>
             <a class="hero-button" href="#resume">Resume</a>
-            <button class="hero-button hero-button--accent" type="button" data-action="say-hi">Say hi</button>
+            <button class="hero-button hero-button--accent" type="button" data-action="say-hi" aria-disabled="true">Say hi</button>
           </div>
           <ul class="hero__socials" aria-label="Social links">
             <li><a href="https://github.com/strawberrycha" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub</a></li>
@@ -189,5 +191,15 @@
     <p class="music__status" id="music-status" role="alert" hidden><span aria-hidden="true">⚠</span> Music could not start. Try pressing play again.</p>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="seed-trail" aria-hidden="true"></div>
+    <dialog class="command-palette" id="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title">
+      <div class="command-palette__header">
+        <h2 id="command-title">Commands</h2>
+        <button type="button" data-command-close aria-label="Close commands">Esc</button>
+      </div>
+      <label class="visually-hidden" for="command-search">Search commands</label>
+      <input id="command-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results" autocomplete="off" placeholder="Search commands">
+      <ul id="command-results" role="listbox" aria-label="Commands"></ul>
+      <p id="command-empty" role="status" hidden>No matching commands</p>
+    </dialog>
   </body>
 </html>

@@ -12,7 +12,7 @@
   - [x] Review loader spacing, alignment, hierarchy, and contrast at 375, 768, and 1440 px in both themes.
   - [x] Add the transparent strawberry, stepped progress, status row, and ready marker to the 4-second loader with a 5-second safety cap.
   - [x] Verify the pink strawberry logo in both themes and confirm the loader replays on every reload, new tab, and back/forward cache restore.
-- [ ] Phase 2 — Nav + Hero with an interactive canvas pixel/glyph background and a “Say hi” button that opens a contact modal
+- [x] Phase 2 — Nav + Hero with an interactive canvas pixel/glyph background and a “Say hi” contact hook
   - [x] Implement the interactive canvas pixel/glyph background.
   - [x] Check hero spacing, hierarchy, and animation at 375, 768, and 1440 px in both themes. Verify pointer, touch, pause, reduced motion, and the plain background fallback.
   - [x] Add the floating navigation and persistent theme toggle.
@@ -24,8 +24,12 @@
   - [x] Add the stats strip and reduced-motion count fallback.
   - [x] Add the capped desktop pixel-seed cursor trail.
   - [x] Add the skills marquee with pause and reduced-motion support.
+  - [x] Add the keyboard-accessible command palette.
+  - [x] Verify the Home layout, keyboard and touch interactions, and motion fallbacks in Chrome.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
+  - [ ] TODO: Replace sample counts with real portfolio stats.
+  - [ ] TODO: Replace marquee specialties with the final tech stack list.
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [ ] Phase 5 — Highlights
