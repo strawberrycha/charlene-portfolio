@@ -416,3 +416,22 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   pointer-events: none;
 }
 .hero:focus-within .hero__content { opacity: 1 !important; filter: none !important; }
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  max-inline-size: 72rem;
+  margin: 0 auto;
+  padding: var(--space-48) var(--space-24);
+  color: var(--text);
+  font: italic 400 clamp(1.6rem, 4vw, 2.8rem)/1 var(--font-display);
+}
+.section-divider span { font: 400 0.7rem/1 var(--font-mono); color: var(--accent-text); }
+.section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--accent), var(--accent-soft), transparent);
+  box-shadow: 0 0 11px color-mix(in srgb, var(--accent) 25%, transparent);
+}
