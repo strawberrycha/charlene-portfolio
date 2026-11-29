@@ -4,22 +4,22 @@ Use a pink-dominant strawberry palette with white and black. Define all tokens i
 
 ## Light
 
-- `--bg` is `#FFF1F5`.
+- `--bg` is `#FBF6F5`.
 - `--surface` is `#FFFFFF`.
 - `--text` is `#0B0508`.
-- `--muted` is `#7A5563`.
-- `--border` is `#F5C6D6`.
+- `--muted` is `#6F5F66`.
+- `--stroke` is `#EADBDF`.
 - `--accent-text` is `#BF0A3F`.
 - `--accent-fill` is `#FF5C93`.
 - `--error` is `#C4201A`.
 
 ## Dark
 
-- `--bg` is `#050203`.
-- `--surface` is `#120709`.
-- `--text` is `#FFF1F5`.
-- `--muted` is `#B79AA6`.
-- `--border` is `#2A1119`.
+- `--bg` is `#0A0809`.
+- `--surface` is `#141011`.
+- `--text` is `#F6F1F2`.
+- `--muted` is `#9A8F94`.
+- `--stroke` is `#231C1F`.
 - `--accent-text` is `#FF5C93`.
 - `--accent-fill` is `#FF5C93`.
 - `--error` is `#FF8A80`.
@@ -41,13 +41,7 @@ Use brand crimson `#BF0A3F` as the light-mode accent-text token. Feedback states
 
 ## Typography
 
-The stacks follow the [Chaevia source CSS](https://github.com/strawberrycha/Chaevia/blob/main/assets/css/tokens.css).
-
-- `--font-display` uses `Fraunces, Georgia, serif` in light mode and `"Bagel Fat One", Georgia, serif` in dark mode.
-- `--font-body` uses `"DM Sans", system-ui, sans-serif` in both modes.
-- `--font-mono` uses `"DM Mono", ui-monospace, monospace` in both modes.
-
-The bundled Latin and Latin Extended subsets use relative URLs and swap on load. The normal faces use weight 900 for Fraunces and 400 for Bagel Fat One, DM Sans, and DM Mono. Each family keeps its license. The status row uses the bundled Latin Fraunces italic face at weight 400 with font synthesis disabled.
+The site self-hosts Instrument Serif regular and italic, Inter 400–700, and JetBrains Mono with OFL notices. The loader status uses Instrument Serif italic and its fixed-width percentage uses JetBrains Mono. The strawberry gradient blends soft pink into strawberry pink.
 
 ## Loading screen
 

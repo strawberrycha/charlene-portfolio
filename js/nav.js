@@ -1,4 +1,4 @@
-import { setTheme } from './theme.js';
+import { switchTheme } from './theme.js';
 
 const nav = document.querySelector('.site-nav');
 const toggle = nav.querySelector('[data-theme-toggle]');
@@ -13,7 +13,7 @@ function syncTheme() {
 }
 syncTheme();
 toggle.hidden = false;
-toggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+toggle.addEventListener('click', event => switchTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', event));
 new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
 function setMenu(open, restoreFocus = false) {

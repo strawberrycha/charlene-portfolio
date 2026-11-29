@@ -84,7 +84,6 @@
 }
 
 .hero__content h1 {
-  --font-display: var(--font-display-dark);
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(3rem, 10vw, 8rem);

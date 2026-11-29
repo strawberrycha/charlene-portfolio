@@ -52,6 +52,8 @@
     <script type="module" src="./js/marquee.js"></script>
     <script type="module" src="./js/commands.js"></script>
     <script type="module" src="./js/magnetic.js"></script>
+    <link rel="preload" href="./assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="module" src="./js/scroll.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -219,5 +221,6 @@
       <ul id="command-results" role="listbox" aria-label="Commands"></ul>
       <p id="command-empty" role="status" hidden>No matching commands</p>
     </dialog>
+    <output class="theme-toast" id="theme-toast" aria-live="polite"></output>
   </body>
 </html>

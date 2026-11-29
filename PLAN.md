@@ -3,7 +3,7 @@
 - [x] Phase 0 — Setup
   - [x] Scaffold the project and document the design and contributor workflow.
   - [x] Copy, organize, and verify the supplied project assets.
-  - [x] Bundle and verify Chaevia's display, body, and mono font files.
+  - [x] Bundle and verify the self-hosted display, body, and mono font files.
   - [x] Confirm the loading-screen photo is optional. Keep the wireframe folder for the future reference.
   - [x] Trim font bundles.
 - [x] Phase 1 — Theme foundation + Loading screen
@@ -30,6 +30,7 @@
   - [x] Apply pill controls, inline icons, a numbered mobile drawer, and pointer-only magnetic hover.
   - [x] Group the background and music playback icons and tidy the lower corners.
   - [x] Verify the revised Home in both themes at 375, 768, and 1440 px, including reload, keyboard, touch, and reduced-motion behavior.
+  - [x] Install the new fonts, neutral palette, anchor easing, and circular theme transition.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.
