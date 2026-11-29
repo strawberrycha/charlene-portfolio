@@ -549,3 +549,54 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   .hero { min-block-size: 100svh; }
   .hero__scroll { margin-block-end: var(--space-8); }
 }
+
+.hero__playback { background: var(--surface); align-items: center; gap: var(--space-4); }
+.record-dock { display: flex; align-items: center; gap: var(--space-8); padding: 3px 4px; }
+.record-dock[hidden] { display: none; }
+.record-art { position: relative; inline-size: 97px; block-size: 56px; flex: none; }
+.record-sleeve, .record-disc {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+}
+.record-sleeve { border-radius: 6px; border: 1px solid var(--accent-text); background: var(--accent-gradient); }
+.record-sleeve img { image-rendering: pixelated; }
+.record-disc {
+  inset-inline-start: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--muted);
+  color: var(--on-accent);
+  background: repeating-radial-gradient(circle, var(--on-accent) 0 3px, var(--surface) 4px 5px);
+  transition: transform 500ms var(--ease-motion);
+}
+.record-disc span {
+  display: grid;
+  place-items: center;
+  inline-size: 17px;
+  block-size: 17px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-size: 0.65rem;
+}
+.record-dock--playing .record-disc { transform: translateX(34px); }
+.record-dock--playing .record-disc span { animation: record-turn 3s linear infinite; }
+@keyframes record-turn { to { rotate: 360deg; } }
+.record-copy { display: grid; gap: 2px; color: var(--text); font: 0.73rem/1.35 var(--font-body); }
+.record-copy span { color: var(--muted); font-size: 0.67rem; white-space: nowrap; }
+.hero__playback .music { inline-size: 38px; min-block-size: 38px; padding: 0; }
+.hero__playback .hero__motion { inline-size: 35px; min-block-size: 35px; padding: 0; }
+@media (max-width: 47.999rem) {
+  .hero { padding-block-end: 90px; }
+  .hero__playback { max-inline-size: calc(100vw - 32px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .record-disc { transition: none; }
+  .record-dock--playing .record-disc span { animation: none; }
+}
+
+@media (min-width: 48rem) {
+  .hero__content { inline-size: fit-content; max-inline-size: min(100%, 44rem); }
+}

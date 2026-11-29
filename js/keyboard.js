@@ -7,6 +7,7 @@ const jumps = [...document.querySelectorAll('[data-key-jump]')];
 let opener;
 let destination;
 let keyboard = false;
+let firstTab = true;
 
 [launcher, skip].forEach(element => { element.hidden = false; });
 
@@ -71,9 +72,23 @@ document.addEventListener('pointerdown', event => {
   keyboard = false;
   status.hidden = true;
 }, { passive: true });
+document.addEventListener('loader:start', () => { firstTab = true; status.hidden = true; });
 document.addEventListener('loader:done', describe);
 document.addEventListener('keydown', event => {
   if (document.documentElement.dataset.loader) return;
+  if (event.key === 'Tab' && firstTab && !event.shiftKey) {
+    firstTab = false;
+    if (skip.checkVisibility() && (document.activeElement === document.body || document.activeElement.id === 'home')) {
+      event.preventDefault();
+      skip.querySelector('button').focus();
+    }
+  }
+  if (help.open && event.key === 'Tab') {
+    const buttons = [...help.querySelectorAll('button')];
+    const first = buttons[0], last = buttons.at(-1);
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
   if (['Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
     keyboard = true;
     describe();

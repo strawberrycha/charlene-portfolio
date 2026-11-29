@@ -64,3 +64,9 @@ The loader plays on every full load, reload, and back/forward cache restore. SKI
 ## Hero background
 
 Use an interactive canvas pixel/glyph background as decoration behind the headline. The canvas uses the local DM Mono face. The glyph bed uses muted mauve-gray. Flashes use the strawberry accents, with leaf green used for roughly one in ten. Fade the outer edges and veil the headline area with the background color. Keep text at 4.5:1 contrast or higher, including during flashes. Provide a pause control and keep a static grid under reduced motion.
+
+## Home revision 3
+
+Keep the centered Home order. Use a transparent portrait and an aligned pink duotone with a soft spotlight. The glyph field remains visible behind the hero. Limit strong flashes underneath text rather than adding a background veil. On desktop the hero fits one viewport, and the specialties move into a strip below 1200 px or 720 px of viewport height.
+
+The lower corners hold a keyboard shortcuts pill and an original strawberry record sleeve. Playback status is visible in text, and the sleeve animation becomes static under reduced motion.

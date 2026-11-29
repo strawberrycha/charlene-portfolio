@@ -11,3 +11,5 @@ GitHub repository: [strawberrycha/charlene-portfolio](https://github.com/strawbe
 Intended deployment: [Charlene's Portfolio on GitHub Pages](https://strawberrycha.github.io/charlene-portfolio/)
 
 Inline icons are from [Lucide](https://lucide.dev/license). The repository includes the [ISC and Feather attribution notices](docs/lucide-LICENSE.txt).
+
+Strawberry Beats is generated in the browser. An optional loop at assets/audio/cha-theme.mp3 replaces the synth automatically. If you supply a royalty-free recording, verify the license for website playback and include any required attribution.

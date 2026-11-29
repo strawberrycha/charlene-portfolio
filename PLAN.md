@@ -48,8 +48,11 @@
   - [x] Float the portrait and use an alpha-clipped, debounced pink spotlight with a keyboard toggle.
   - [x] Fit the desktop composition in one viewport and move specialties into a strip on constrained screens.
   - [x] Add section shortcuts, focus status, a first-Tab quick jump, and an accessible shortcuts dialog.
+  - [x] Add the original strawberry record dock and a 108 BPM major-key synth with an optional licensed recording.
+  - [x] Verify the revision at six viewport sizes in both themes, including short desktop heights, theme transitions, keyboard workflows, and motion fallbacks.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
+  - [ ] Optional: Add a royalty-free recording and its attribution.
   - [ ] TODO: Replace sample counts with real portfolio stats.
   - [ ] TODO: Replace marquee specialties with the final tech stack list.
 - [ ] Phase 3 — Projects

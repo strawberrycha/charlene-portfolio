@@ -48,7 +48,7 @@ export function startGlyphBackground(hero) {
   }
 
   function draw(index) {
-    const { column, row, glyph, filled, phase, revealAt, x, y, edge, level } = cells[index];
+    const { column, row, glyph, filled, phase, revealAt, x, y, edge, behindText, level } = cells[index];
     const { stepX, stepY, tileW, tileH, baseOpacity } = metrics;
     const spark = sparks.get(index);
     const reveal = reduced.matches ? 1 : clamp((age - revealAt) / 0.28);
@@ -57,7 +57,8 @@ export function startGlyphBackground(hero) {
     const twinkle = Math.sin(age * 1.8 + phase);
     const activity = spark ? clamp((spark.until - age) / spark.duration) ** 1.7 : 0;
     const rest = filled ? baseOpacity * (0.86 + breeze * 0.21 + twinkle * 0.12) : 0;
-    const nextLevel = Math.round(clamp((rest + activity * (spark?.strength || 0)) * reveal * edge) * 30);
+    const intensity = clamp((rest + activity * (spark?.strength || 0)) * reveal * edge);
+    const nextLevel = behindText && activity > 0 ? Math.min(4, Math.round(intensity * 30)) : Math.round(intensity * 30);
     const nextGlyph = activity ? spark.glyph : glyph;
     const color = activity > 0.2 ? spark.color : 0;
     const stamp = (nextGlyph * palette.length + color) * 31 + nextLevel;
@@ -107,6 +108,9 @@ export function startGlyphBackground(hero) {
 
     sparks.clear();
     walkers.length = 0;
+    const heroBounds = hero.getBoundingClientRect();
+    const textBounds = [...hero.querySelectorAll('#hero-title, .hero__eyebrow, .hero__name, .hero__socials')]
+      .map(element => element.getBoundingClientRect()).filter(box => box.width && box.height);
     cells.length = columns * rows;
     for (let index = 0; index < cells.length; index++) {
       const column = index % columns;
@@ -116,6 +120,9 @@ export function startGlyphBackground(hero) {
       const distance = Math.hypot(x - width / 2, y - height / 2) / diagonal;
       cells[index] = {
         column, row, x, y,
+        behindText: textBounds.some(box => x + heroBounds.left + stepX / 2 >= box.left &&
+          x + heroBounds.left - stepX / 2 <= box.right && y + heroBounds.top + stepY / 2 >= box.top &&
+          y + heroBounds.top - stepY / 2 <= box.bottom),
         edge: clamp(Math.min(x, width - x, y, height - y) / edgeWidth),
         glyph: randomGlyph(), phase: Math.random() * 6.28,
         filled: Math.random() < (coarse.matches ? 0.68 : 0.9),
