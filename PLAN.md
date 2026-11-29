@@ -54,6 +54,7 @@
   - [x] Slow drift and glitches while softening pointer wakes and click tears.
   - [x] Show specialties directly on the glyph field without a panel.
   - [x] Move the text-only background pause control into the hero.
+  - [x] Pin playback and the keyboard controls, and swap the keyboard pill for the focus HUD.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] Optional: Add a royalty-free recording and its attribution.

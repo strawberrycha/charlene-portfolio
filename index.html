@@ -181,24 +181,8 @@
             <li><button class="hero__quick-jump" type="button" data-quick-jump hidden><kbd>Ctrl K</kbd> Quick Jump</button></li>
           </ul>
         </div>
-        <button class="keyboard-launcher" type="button" data-key-open hidden>
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1m-12 3h12"/></svg>
-          <span>Keyboard Nav</span><kbd>Tab / ?</kbd>
-        </button>
         <button class="hero__motion" type="button" data-motion-toggle aria-pressed="false" hidden>PAUSE ANIMATION</button>
         <a class="hero__scroll" href="#projects">SCROLL</a>
-        <div class="hero__playback" aria-label="Playback controls" role="group">
-          <div class="record-dock" hidden>
-            <div class="record-art" aria-hidden="true">
-              <div class="record-disc"><span></span></div>
-              <div class="record-sleeve"><img src="./assets/brand/logo.svg" alt="" width="29" height="29"></div>
-            </div>
-            <div class="record-copy"><strong>Strawberry Beats</strong><span data-record-state>Tap play, cute chill</span></div>
-          <button class="music" type="button" data-music aria-label="Play music" aria-pressed="false" hidden>
-            <svg class="playback-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a1 1 0 0 1 1.54-.84l12 7a1 1 0 0 1 0 1.68l-12 7A1 1 0 0 1 5 19z"/></svg><svg class="playback-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
-          </button>
-          </div>
-        </div>
       </section>
         <aside class="hero__specialties" aria-labelledby="specialties-heading">
           <h2 id="specialties-heading">SPECIALTIES</h2>
@@ -236,6 +220,24 @@
       <section class="section-placeholder" id="credentials" aria-label="Credentials" tabindex="-1"><h2 class="section-divider"><span>05 ·</span> Credentials</h2></section>
       <section class="section-placeholder" id="resume" aria-label="Resume" tabindex="-1"><h2 class="section-divider"><span>06 ·</span> Resume</h2></section>
     </main>
+        <button class="keyboard-launcher" type="button" data-key-open hidden>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1m-12 3h12"/></svg>
+          <span>Keyboard Nav</span><kbd>Tab / ?</kbd>
+        </button>
+
+        <div class="hero__playback" aria-label="Playback controls" role="group">
+          <div class="record-dock" hidden>
+            <div class="record-art" aria-hidden="true">
+              <div class="record-disc"><span></span></div>
+              <div class="record-sleeve"><img src="./assets/brand/logo.svg" alt="" width="29" height="29"></div>
+            </div>
+            <div class="record-copy"><strong>Strawberry Beats</strong><span data-record-state>Tap play, cute chill</span></div>
+          <button class="music" type="button" data-music aria-label="Play music" aria-pressed="false" hidden>
+            <svg class="playback-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a1 1 0 0 1 1.54-.84l12 7a1 1 0 0 1 0 1.68l-12 7A1 1 0 0 1 5 19z"/></svg><svg class="playback-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+          </button>
+          </div>
+        </div>
+
     <p class="music__status" id="music-status" role="alert" hidden><span aria-hidden="true">⚠</span> Music could not start. Try pressing play again.</p>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="seed-trail" aria-hidden="true"></div>

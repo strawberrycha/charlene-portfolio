@@ -627,3 +627,11 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 @media (max-width: 74.999rem), (max-height: 719px) {
   .hero > .hero__motion { position: static; }
 }
+
+.hero__playback { position: fixed; z-index: 8; inset: auto 16px 16px auto; }
+html[data-loader] .hero__playback { visibility: hidden; }
+.home-shell > .hero__specialties { inset-block-end: 76px; inset-inline-start: 16px; }
+@media (max-width: 74.999rem), (max-height: 719px) {
+  .home-shell > .hero__specialties { inset: auto; }
+  .hero { gap: 6px; }
+}

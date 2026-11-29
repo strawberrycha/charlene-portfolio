@@ -631,3 +631,23 @@ html[data-loader] :is(.keyboard-status,.keyboard-skip,.keyboard-launcher) { visi
 @media (max-width: 47.999rem) {
   .keyboard-launcher { position: static; justify-self: start; margin-block-start: var(--space-8); }
 }
+
+.keyboard-launcher, .keyboard-status {
+  position: fixed;
+  inset: auto auto 16px 16px;
+  z-index: 8;
+}
+.keyboard-status {
+  max-inline-size: min(25rem, calc(100vw - 32px));
+  animation: keyboard-in 200ms var(--ease-motion) both;
+}
+body:has(.keyboard-status:not([hidden])) .keyboard-launcher { display: none; }
+.keyboard-skip { inset-block-start: 12px; }
+@keyframes keyboard-in { from { opacity: 0; translate: 0 12px; } }
+@media (max-width: 63.999rem) {
+  .keyboard-launcher { display: none; }
+  .keyboard-status { inset: auto 16px 80px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .keyboard-status { animation: none; }
+}
