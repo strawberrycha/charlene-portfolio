@@ -43,6 +43,7 @@
   - [x] Refine the compact playback dock and preserve reachable specialties on short and narrow screens.
   - [x] Verify all six requested widths in both themes, loader hand-off, keyboard controls, reduced motion, no-JavaScript readability, and the desktop interaction frame sample.
   - [x] Remove the desktop nav shortcut hint and frame around the strawberry.
+  - [x] Refine the hero action pills and plain quick links, with a LinkedIn availability message.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.

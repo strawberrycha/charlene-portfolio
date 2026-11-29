@@ -1,5 +1,5 @@
 const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-const controls = document.querySelectorAll('.site-nav a, .site-nav button, [data-action="say-hi"], .hero-button, .hero__socials a:not([aria-disabled])');
+const controls = document.querySelectorAll('.site-nav a, .site-nav button, [data-action="say-hi"], .hero-button, .hero__socials a, .hero__socials button');
 const active = new Map();
 let frame;
 
@@ -23,7 +23,7 @@ function tick() {
 }
 
 controls.forEach(element => {
-  const strength = element.matches('[data-nav-section]') ? 0.28 : element.matches('.hero-button') ? 0.4 : 0.35;
+  const strength = element.matches('[data-nav-section]') ? 0.28 : element.matches('.hero-button') ? 0.4 : element.closest('.hero__socials') ? 0.25 : 0.35;
   let state = { x: 0, y: 0, dx: 0, dy: 0, tx: 0, ty: 0 };
   function queue() {
     active.set(element, state);

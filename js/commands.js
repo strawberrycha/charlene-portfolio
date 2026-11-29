@@ -21,6 +21,7 @@ const socialCommands = [...document.querySelectorAll('.hero__socials a')].map(li
 const commands = [...sectionCommands,
   { label: 'Toggle theme', action: () => theme.click() },
   { label: 'Play or pause music', action: () => music.click() },
+  { label: 'Open LinkedIn', action: () => document.querySelector('[data-linkedin]').click() },
   ...socialCommands
 ];
 
@@ -117,4 +118,19 @@ document.addEventListener('keydown', event => {
     if (dialog.open) dialog.close();
     else open();
   }
+});
+
+const apple = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform);
+quickJump.querySelector('kbd').textContent = apple ? '⌘K' : 'Ctrl K';
+const linkedIn = document.querySelector('[data-linkedin]');
+const linkToast = document.querySelector('#link-toast');
+let linkTimer;
+linkedIn.addEventListener('click', () => {
+  linkToast.textContent = 'LinkedIn link coming soon';
+  linkToast.classList.add('theme-toast--visible');
+  clearTimeout(linkTimer);
+  linkTimer = setTimeout(() => {
+    linkToast.classList.remove('theme-toast--visible');
+    linkToast.textContent = '';
+  }, 2500);
 });

@@ -466,3 +466,19 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 .hero__content h1 span {
   background-image: linear-gradient(110deg, var(--accent-text), color-mix(in srgb, var(--accent-text) 78%, var(--accent-deep)));
 }
+
+.hero__actions .hero-button { padding: 9px clamp(16px, 2vw, 26px); min-block-size: 42px; }
+.hero__actions .hero-button:not(.hero-button--solid) { color: var(--text); background: var(--surface); }
+.hero__actions .hero-button--accent { background: var(--bg) !important; }
+.hero__actions .hero-button:hover {
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--accent-gradient) border-box !important;
+  border-color: transparent;
+}
+.hero .hero__socials :is(a, button), .hero .hero__scroll {
+  text-decoration: none;
+  translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
+}
+.hero__social-button { font: inherit; padding: var(--space-4) 0; min-height: 28px; border: none; background: transparent; cursor: pointer; }
+.hero .hero__socials :is(a,button) { color: var(--muted); font-size: 0.75rem; }
+.hero .hero__socials :is(a,button):hover { color: var(--text); }
+.link-toast { inset: auto var(--space-16) var(--space-16) auto; }
