@@ -75,3 +75,9 @@ Keep iconography free of stars, sparkles, twinkles, and similar decorative glyph
 ## Home revision 4
 
 Keep the music and keyboard controls pinned to opposite bottom corners. Let the specialties sit directly on the glyph field. Use a text-only background pause action and a small plum record with a plain label.
+
+## Home revision 5
+
+Keep the glyph bed at 0.13 base opacity. Individual pulses ease in for at least 250 ms and fade slowly. Short linked runs use strawberry pink, with occasional leaf green. Keep the lower cap behind hero text and preserve the static reduced-motion state.
+
+Use the same waist-up cutout and centered scale in the lens and the locked portrait. Reserve space for the 32 px theme notice between the floating nav and hero text. Keep the keyboard HUD to one row, with a shortened visible focus label and the full wording in its tooltip.

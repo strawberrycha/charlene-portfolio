@@ -63,6 +63,8 @@
   - [x] Slow the glyph bed and add low-opacity sequential runs with eased cell envelopes.
   - [x] Rebuild the waist-up cutout and share its centered, zoomed-out alignment between lens and lock.
   - [x] Measure the nav and keep the compact theme notice clear of hero text.
+  - [x] Hold the keyboard HUD to one row with compact visible names and full-name tooltips.
+  - [x] Verify Revision 5 at all five sizes in both themes, with 30 seconds of glyph observation per theme, pause and loader replay, and motion fallbacks.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] Optional: Add a royalty-free recording and its attribution.

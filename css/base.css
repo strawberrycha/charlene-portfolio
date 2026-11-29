@@ -80,3 +80,9 @@ html.vt-fallback, html.vt-fallback body {
   block-size: 32px;
   padding: 6px 14px;
 }
+
+a:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid var(--accent-text);
+  outline-offset: 3px;
+}

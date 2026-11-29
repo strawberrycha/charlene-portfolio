@@ -666,3 +666,26 @@ body:has(.keyboard-status:not([hidden])) .keyboard-launcher { display: none; }
 .command-palette li[role="option"] span { font: 0.65rem/1.5 var(--font-mono); color: var(--muted); visibility: hidden; white-space: nowrap; }
 .command-palette li[aria-selected="true"] span { visibility: visible; }
 .command-palette__hint { margin-block-end: 0; color: var(--muted); font: 0.68rem/1.5 var(--font-mono); }
+
+.keyboard-launcher, .keyboard-status { block-size: 42px; }
+.keyboard-status {
+  inset: auto auto 16px 16px;
+  display: flex;
+  flex-wrap: nowrap;
+  inline-size: min(560px, calc(50vw - 64px));
+  max-inline-size: none;
+  gap: 12px;
+  align-items: center;
+  white-space: nowrap;
+  padding: 4px 8px;
+}
+.keyboard-status [data-key-section], .keyboard-status button, .keyboard-status kbd { flex: none; }
+.keyboard-status [data-key-focus] {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.keyboard-status[hidden] { display: none; }
+@media (max-width: 79.999rem) { .keyboard-status kbd { display: none; } }
+@media (max-width: 47.999rem) { .keyboard-status { display: none; } }

@@ -656,3 +656,21 @@ html[data-loader] .hero__playback { visibility: hidden; }
 @media (max-width: 47.999rem) {
   .hero { padding-block-start: 114px; }
 }
+
+@media (min-width: 75rem) and (min-height: 720px) {
+  .home-shell > .hero__specialties { inset-block-end: 86px; }
+}
+
+@media (min-width: 48rem) and (max-width: 74.999rem), (min-width: 48rem) and (max-height: 719px) {
+  .hero > .hero__motion { position: absolute; inset: auto auto 47px; }
+}
+
+@media (min-width: 48rem) and (max-height: 719px) {
+  .hero { align-content: start; padding-block-start: 118px; }
+  .portrait__stage { inline-size: clamp(180px, 32svh, 440px); }
+}
+
+@media (max-width: 47.999rem) {
+  .hero__content { gap: var(--space-8); }
+  .portrait__stage { inline-size: clamp(180px, min(33svh, 72vw), 330px); }
+}
