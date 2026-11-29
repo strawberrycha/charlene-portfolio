@@ -2,7 +2,7 @@
 
 A one-page portfolio for Charlene Mae Tibor Adille (CHA). The strawberry-inspired design uses a pink-dominant palette with white and black, in light and dark modes.
 
-The planned section order is Home, Projects, Tech Stack, Highlights, Gallery, Credentials, and Resume. The page uses plain HTML, CSS, and JavaScript with relative resource paths for GitHub Pages. Open `index.html` to preview the empty shell. Build tooling is unnecessary.
+The planned section order is Home, Projects, Tech Stack, Highlights, Gallery, Credentials, and Resume. The page uses plain HTML, CSS, and JavaScript with relative resource paths for GitHub Pages. Serve this folder with a local static HTTP server and open `index.html` to preview the hero. Build tooling is unnecessary.
 
 See [PLAN.md](PLAN.md) for progress, [DESIGN.md](DESIGN.md) for tokens, and [AGENTS.md](AGENTS.md) for contributor instructions.
 

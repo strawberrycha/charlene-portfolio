@@ -1,6 +1,6 @@
 ---
 name: motion-performance
-description: Review interaction timing, the loader, and background media for motion and performance.
+description: Review interaction timing, the loader, and the interactive canvas pixel/glyph background for motion and performance.
 disable-model-invocation: true
 ---
 
@@ -9,4 +9,5 @@ disable-model-invocation: true
 - [ ] Use the shared timing and easing tokens.
 - [ ] Respect reduced motion and give users a way to pause persistent movement.
 - [ ] Prefer transform and opacity for suitable animations and check on a small screen.
-- [ ] Verify content stays usable if media fails or takes time to load.
+- [ ] Verify content stays usable if the canvas is unavailable or its font takes time to load.
+- [ ] Check the device pixel ratio cap and confirm animation pauses off-screen and in hidden tabs.

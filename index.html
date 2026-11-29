@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Charlene's Portfolio</title>
     <link rel="preload" href="./assets/fonts/bagelfatone-hYkPPucsQOr5dy02WmQr5Zkd4Blsvw.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/sections.css">
+    <script type="module" src="./js/main.js"></script>
   </head>
-  <body></body>
+  <body>
+    <main>
+      <section class="hero" id="home" data-glyph-hero aria-labelledby="hero-title">
+        <canvas class="hero__glyphs" aria-hidden="true"></canvas>
+        <div class="hero__content">
+          <h1 id="hero-title">Charlene Mae Tibor Adille</h1>
+          <p>Portfolio</p>
+        </div>
+        <button class="hero__motion" type="button" data-motion-toggle hidden>Pause animation</button>
+      </section>
+    </main>
+  </body>
 </html>

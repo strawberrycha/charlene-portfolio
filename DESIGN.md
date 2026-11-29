@@ -48,3 +48,7 @@ The stacks follow the [Chaevia source CSS](https://github.com/strawberrycha/Chae
 - `--font-mono` uses `"DM Mono", ui-monospace, monospace` in both modes.
 
 The bundled Latin and Latin Extended subsets use relative URLs and swap on load. The normal faces use weight 900 for Fraunces and 400 for Bagel Fat One, DM Sans, and DM Mono. Each family keeps its license. The planned loader uses the Bagel Fat One stack via `--font-loader` in both themes. Only its Latin face is preloaded for “CHA”.
+
+## Hero background
+
+Use an interactive canvas pixel/glyph background as decoration behind the headline. The canvas uses the local DM Mono face. Its base glyphs and flashes use the theme's text and accent-fill tokens over the background token. Fade the outer edges and veil the headline area with the background color. Keep text at 4.5:1 contrast or higher, including during flashes. Provide a pause control and keep a static grid under reduced motion.
