@@ -65,7 +65,7 @@ export function startGlyphBackground(hero) {
       ? ease(clamp(elapsed / spark.attack)) * ease(clamp((spark.until - age) / spark.release))
       : 0;
     const rest = filled ? baseOpacity * (0.86 + breeze * 0.21 + pulse * 0.12) : 0;
-    const light = Math.min(behindText ? 0.14 : spark?.peak ?? 0, (spark?.strength ?? 0) * activity);
+    const light = Math.min(behindText ? 0.14 : spark?.peak ?? 0, spark?.strength ?? 0) * activity;
     const baseLevel = Math.round(rest * (1 - activity) * reveal * edge * 128);
     const flashLevel = Math.round(light * reveal * edge * 128);
     const color = flashLevel ? spark.color : 0;

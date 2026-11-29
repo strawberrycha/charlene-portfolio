@@ -614,8 +614,8 @@ html[data-loader] .hero__playback { visibility: hidden; }
 .portrait__stage { overflow: visible; }
 .portrait__stage > img, .portrait__pink-frame { transition: opacity 350ms var(--ease-motion); }
 .portrait__pink, .portrait__pink-aligned {
-  transform-origin: 59.2% 23.1%;
-  transform: translate(-9.4%, 7.6%) rotate(24deg) scale(1.65);
+  transform-origin: center top;
+  transform: scale(1.07);
 }
 .portrait__pink-frame { position: absolute; inset: 0; overflow: clip; opacity: 0; pointer-events: none; }
 .portrait--full .portrait__pink-frame { opacity: 1; }
