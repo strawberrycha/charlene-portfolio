@@ -178,7 +178,7 @@
             <li class="social-separator" aria-hidden="true">·</li>
             <li><a href="https://www.facebook.com/charlene.adille.3" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">Facebook <span aria-hidden="true">↗</span></a></li>
             <li class="social-separator" aria-hidden="true">·</li>
-            <li><button class="hero__quick-jump" type="button" data-quick-jump hidden><kbd>Ctrl K</kbd> Quick Jump</button></li>
+            <li><button class="hero__quick-jump" type="button" data-quick-jump title="Ctrl K on Windows" hidden><kbd>⌘K</kbd> Quick Jump</button></li>
           </ul>
         </div>
         <button class="hero__motion" type="button" data-motion-toggle aria-pressed="false" hidden>PAUSE ANIMATION</button>
@@ -247,9 +247,13 @@
         <button type="button" data-command-close aria-label="Close commands">Esc</button>
       </div>
       <label class="visually-hidden" for="command-search">Search commands</label>
+      <div class="command-palette__search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
       <input id="command-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="command-results" autocomplete="off" placeholder="Search commands">
+      </div>
       <ul id="command-results" role="listbox" aria-label="Commands"></ul>
       <p id="command-empty" role="status" hidden>No matching commands</p>
+      <p class="command-palette__hint">↑↓ / Tab to navigate · ↵ Enter to select · ESC to close</p>
     </dialog>
     <output class="theme-toast" id="theme-toast" aria-live="polite">
       <span class="theme-toast__chip" aria-hidden="true">☼</span><span data-theme-toast-label></span>

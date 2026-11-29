@@ -651,3 +651,18 @@ body:has(.keyboard-status:not([hidden])) .keyboard-launcher { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .keyboard-status { animation: none; }
 }
+
+.command-palette { margin: auto; }
+.command-palette__search { position: relative; }
+.command-palette__search svg { position: absolute; inset: 14px auto auto 12px; color: var(--muted); pointer-events: none; }
+.command-palette__search input { padding-inline-start: 36px; }
+.command-palette > ul { max-block-size: min(44vh, 22rem); }
+.command-palette li[role="presentation"] { padding: 0; cursor: default; background: transparent; }
+.command-palette li[role="presentation"] > p {
+  margin: 10px 8px 3px; color: var(--muted); font: 0.7rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+}
+.command-palette ul[role="group"] { max-block-size: none; margin: 0; overflow: visible; }
+.command-palette li[role="option"] { display: flex; justify-content: space-between; gap: var(--space-8); }
+.command-palette li[role="option"] span { font: 0.65rem/1.5 var(--font-mono); color: var(--muted); visibility: hidden; white-space: nowrap; }
+.command-palette li[aria-selected="true"] span { visibility: visible; }
+.command-palette__hint { margin-block-end: 0; color: var(--muted); font: 0.68rem/1.5 var(--font-mono); }

@@ -10,25 +10,28 @@ let returnFocus;
 let destination;
 
 const sectionCommands = [...document.querySelectorAll('[data-nav-section]')].map(link => ({
+  category: 'Section',
   label: 'Go to ' + link.querySelector('.site-nav__label').textContent,
   target: document.querySelector(link.hash)
 }));
 const socialCommands = [...document.querySelectorAll('.hero__socials a')].map(link => ({
+  category: 'Profile',
   label: 'Open ' + link.textContent.replace('↗', '').trim(),
   disabled: link.hasAttribute('aria-disabled'),
   action: () => link.click()
 }));
 const commands = [...sectionCommands,
-  { label: 'Toggle theme', action: () => theme.click() },
-  { label: 'Play or pause music', action: () => music.click() },
-  { label: 'Open LinkedIn', action: () => document.querySelector('[data-linkedin]').click() },
+  { category: 'Appearance', label: 'Toggle theme', action: () => theme.click() },
+  { category: 'Playback', label: 'Play or pause music', action: () => music.click() },
+  { category: 'Playback', label: 'Pause or play background animation', action: () => document.querySelector('[data-motion-toggle]').click() },
+  { category: 'Profile', label: 'Open LinkedIn', action: () => document.querySelector('[data-linkedin]').click() },
   ...socialCommands
 ];
 
 function select(index) {
   active = index;
-  [...list.children].forEach((option, i) => option.setAttribute('aria-selected', String(i === active)));
-  const current = list.children[active];
+  [...list.querySelectorAll('[role="option"]')].forEach((option, i) => option.setAttribute('aria-selected', String(i === active)));
+  const current = list.querySelectorAll('[role="option"]')[active];
   if (current) {
     search.setAttribute('aria-activedescendant', current.id);
     current.scrollIntoView({ block: 'nearest', behavior: 'instant' });
@@ -38,15 +41,33 @@ function select(index) {
 function render() {
   const query = search.value.trim().toLowerCase();
   results = commands.filter(command => command.label.toLowerCase().includes(query));
-  list.replaceChildren(...results.map((command, index) => {
+  const groups = new Map();
+  results.forEach((command, index) => {
+    if (!groups.has(command.category)) {
+      const group = document.createElement('li');
+      group.setAttribute('role', 'presentation');
+      const label = document.createElement('p');
+      label.id = 'command-category-' + groups.size;
+      label.textContent = command.category;
+      const entries = document.createElement('ul');
+      entries.setAttribute('role', 'group');
+      entries.setAttribute('aria-labelledby', label.id);
+      group.append(label, entries);
+      groups.set(command.category, { group, entries });
+    }
     const option = document.createElement('li');
     option.id = 'command-' + index;
     option.dataset.index = index;
     option.setAttribute('role', 'option');
     if (command.disabled) option.setAttribute('aria-disabled', 'true');
     option.textContent = command.label;
-    return option;
-  }));
+    const hint = document.createElement('span');
+    hint.setAttribute('aria-hidden', 'true');
+    hint.textContent = '↵ Enter';
+    option.append(hint);
+    groups.get(command.category).entries.append(option);
+  });
+  list.replaceChildren(...[...groups.values()].map(({group}) => group));
   empty.hidden = results.length > 0;
   select(results.findIndex(command => !command.disabled));
 }
@@ -91,6 +112,10 @@ dialog.addEventListener('close', () => {
   focusTarget.focus({ preventScroll: true });
 });
 search.addEventListener('input', render);
+list.addEventListener('pointerover', event => {
+  const option = event.target.closest('[data-index]');
+  if (option && option.getAttribute('aria-disabled') !== 'true') select(Number(option.dataset.index));
+});
 list.addEventListener('click', event => {
   const option = event.target.closest('[data-index]');
   if (option) execute(Number(option.dataset.index));
@@ -101,7 +126,10 @@ dialog.addEventListener('keydown', event => {
     dialog.close();
   } else if (event.key === 'Tab') {
     event.preventDefault();
-    (document.activeElement === search ? dialog.querySelector('[data-command-close]') : search).focus();
+    const close = dialog.querySelector('[data-command-close]');
+    if (document.activeElement === close) search.focus();
+    else if (!results.length || (event.shiftKey ? active <= 0 : active >= results.length - 1)) close.focus();
+    else move(event.shiftKey ? -1 : 1);
   } else if (document.activeElement === search) {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
@@ -120,8 +148,6 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const apple = /Mac|iPhone|iPad/.test(navigator.userAgentData?.platform || navigator.platform);
-quickJump.querySelector('kbd').textContent = apple ? '⌘K' : 'Ctrl K';
 const linkedIn = document.querySelector('[data-linkedin]');
 const linkToast = document.querySelector('#link-toast');
 let linkTimer;
