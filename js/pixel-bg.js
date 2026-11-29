@@ -1,5 +1,6 @@
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=*<>/?';
 const fontSize = 14;
+const palette = ['--bg-glyph', '--bg-glyph-hot-1', '--bg-glyph-hot-2', '--bg-glyph-leaf'];
 const introDuration = 1.4;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const randomGlyph = () => Math.floor(Math.random() * glyphs.length);
@@ -47,7 +48,7 @@ export function startGlyphBackground(hero) {
 
   function draw(index) {
     const { column, row, glyph, filled, phase, revealAt, x, y, level } = cells[index];
-    const { stepX, stepY, width, height, tileW, tileH } = metrics;
+    const { stepX, stepY, width, height, tileW, tileH, baseOpacity } = metrics;
     const spark = sparks.get(index);
     const reveal = reduced.matches ? 1 : clamp((age - revealAt) / 0.28);
     const breeze = Math.sin(x * 0.019 + y * 0.012 - age * 0.63)
@@ -55,11 +56,11 @@ export function startGlyphBackground(hero) {
     const twinkle = Math.sin(age * 1.8 + phase);
     const edge = clamp(Math.min(x, width - x, y, height - y) / Math.max(22, Math.min(width, height) * 0.1));
     const activity = spark ? clamp((spark.until - age) / spark.duration) ** 1.7 : 0;
-    const rest = filled ? 0.16 * (0.86 + breeze * 0.21 + twinkle * 0.12) : 0;
+    const rest = filled ? baseOpacity * (0.86 + breeze * 0.21 + twinkle * 0.12) : 0;
     const nextLevel = Math.round(clamp((rest + activity * (spark?.strength || 0)) * reveal * edge) * 30);
     const nextGlyph = activity ? spark.glyph : glyph;
     const color = activity > 0.2 ? spark.color : 0;
-    const stamp = (nextGlyph * 2 + color) * 31 + nextLevel;
+    const stamp = (nextGlyph * palette.length + color) * 31 + nextLevel;
     if (stamp === level) return;
     cells[index].level = stamp;
 
@@ -88,15 +89,15 @@ export function startGlyphBackground(hero) {
     canvas.width = Math.ceil(width * ratio);
     canvas.height = Math.ceil(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    metrics = { width, height, columns, rows, tileW, tileH, stepX, stepY };
+    metrics = { width, height, columns, rows, tileW, tileH, stepX, stepY, baseOpacity: Number(style.getPropertyValue('--bg-glyph-opacity')) };
 
     atlas.width = tileW * glyphs.length;
-    atlas.height = tileH * 2;
+    atlas.height = tileH * palette.length;
     ink.setTransform(ratio, 0, 0, ratio, 0, 0);
     ink.font = font;
     ink.textAlign = 'center';
     ink.textBaseline = 'middle';
-    ['--text', '--accent-fill'].forEach((token, color) => {
+    palette.forEach((token, color) => {
       ink.fillStyle = style.getPropertyValue(token).trim();
       for (let index = 0; index < glyphs.length; index++) {
         ink.fillText(glyphs[index], (index + 0.5) * stepX, (color + 0.5) * stepY, stepX);
@@ -124,9 +125,10 @@ export function startGlyphBackground(hero) {
 
   function ignite(index, strength, duration) {
     if (!cells[index] || (sparks.get(index)?.until ?? 0) > age + duration * 0.8) return;
+    const flash = Math.random();
     sparks.set(index, {
       glyph: (cells[index].glyph + 1 + Math.floor(Math.random() * (glyphs.length - 1))) % glyphs.length,
-      color: Number(Math.random() < 0.62), strength, duration, until: age + duration
+      color: flash < 0.1 ? 3 : flash < 0.55 ? 1 : 2, strength, duration, until: age + duration
     });
   }
 

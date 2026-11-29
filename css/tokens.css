@@ -16,6 +16,11 @@ html[data-theme="light"] {
   --cream: #FFF5E8;
   --leaf: #798836;
   --logo-berry: #E8336F;
+  --bg-glyph: #E8336F;
+  --bg-glyph-hot-1: #E8336F;
+  --bg-glyph-hot-2: #FF5C93;
+  --bg-glyph-leaf: #798836;
+  --bg-glyph-opacity: 0.16;
   --logo-leaf: #798836;
   --logo-seed: #FFF5E8;
   --space-4: 4px;
@@ -51,6 +56,11 @@ html[data-theme="dark"] {
   --accent-fill: #FF5C93;
   --loader-fill: var(--accent-fill);
   --logo-berry: #FF5C93;
+  --bg-glyph: #FF5C93;
+  --bg-glyph-hot-1: #FF8FB8;
+  --bg-glyph-hot-2: #FF2D87;
+  --bg-glyph-leaf: #A3B84A;
+  --bg-glyph-opacity: 0.21;
   --error: #FF8A80;
   --font-display: var(--font-display-dark);
   --font-display-weight: 400;

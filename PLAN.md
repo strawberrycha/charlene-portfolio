@@ -19,6 +19,7 @@
   - [x] Build the home headline, actions, socials, and specialties.
   - [x] Add both portrait cutouts and the pointer, touch, and keyboard Hush reveal.
   - [x] Add user-initiated generated ambient music and a live audio meter.
+  - [x] Recolor the glyph atlas with theme-specific pinks and occasional green flashes.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
 - [ ] Phase 3 — Projects
