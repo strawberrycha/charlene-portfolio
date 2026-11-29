@@ -24,8 +24,8 @@ function render() {
   stage.style.setProperty('--reveal-y', point.y + '%');
   stage.style.setProperty('--trail-x', (point.x + (point.x - target.x) * 0.4) + '%');
   stage.style.setProperty('--trail-y', (point.y + (point.y - target.y) * 0.4) + '%');
-  stage.style.setProperty('--tilt-x', (50 - point.y) * 0.05 + 'deg');
-  stage.style.setProperty('--tilt-y', (point.x - 50) * 0.05 + 'deg');
+  stage.style.setProperty('--tilt-x', (50 - point.y) * 0.08 + 'deg');
+  stage.style.setProperty('--tilt-y', (point.x - 50) * 0.08 + 'deg');
   frame = Math.hypot(target.x - point.x, target.y - point.y) > 0.2 ? requestAnimationFrame(render) : 0;
 }
 
@@ -56,9 +56,11 @@ stage.addEventListener('pointerdown', event => {
 });
 stage.addEventListener('pointerleave', clear);
 stage.addEventListener('lostpointercapture', clear);
-toggle.addEventListener('click', () => {
+function toggleReveal() {
   const pressed = toggle.getAttribute('aria-pressed') === 'false';
   toggle.setAttribute('aria-pressed', String(pressed));
   portrait.classList.toggle('portrait--full', pressed);
   markUsed();
-});
+}
+toggle.addEventListener('click', toggleReveal);
+stage.addEventListener('click', toggleReveal);

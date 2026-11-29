@@ -17,7 +17,7 @@
   - [x] Check hero spacing, hierarchy, and animation at 375, 768, and 1440 px in both themes. Verify pointer, touch, pause, reduced motion, and the plain background fallback.
   - [x] Add the floating navigation and persistent theme toggle.
   - [x] Build the home headline, actions, socials, and specialties.
-  - [x] Prepare the pink upper-body cutout and the larger studio cutout with a softened shoulder edge.
+  - [x] Prepare the studio cutout with a softened shoulder edge.
   - [x] Add user-initiated generated ambient music and a live audio meter.
   - [x] Recolor the glyph atlas with theme-specific pinks and occasional green flashes.
   - [x] Add the scroll progress bar.
@@ -33,6 +33,7 @@
   - [x] Install the new fonts, neutral palette, anchor easing, and circular theme transition.
   - [x] Refine the strawberry navigation, backdrop, and pointer-specific magnetic strengths.
   - [x] Add the editorial heading, loader-triggered entrance, and Quick Jump.
+  - [x] Build the framed portrait and an exactly aligned, luminance-mapped pink reveal.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.

@@ -357,3 +357,45 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 .hero__scroll { color: var(--muted); font-size: 10px; letter-spacing: 0.25em; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) { .hero__actions .hero-button:hover { scale: 1; } }
+
+.hero__portrait { inline-size: clamp(16rem, 30svh, 23rem); }
+.portrait__stage {
+  aspect-ratio: 3 / 4;
+  border: 1px solid var(--muted);
+  border-radius: 2rem;
+  background:
+    radial-gradient(ellipse at 50% 20%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%),
+    color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  cursor: crosshair;
+}
+.portrait__stage:hover, .portrait:focus-within .portrait__stage { border-color: var(--accent-text); }
+.portrait__stage::before {
+  inset: 0;
+  background-image: linear-gradient(var(--stroke) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stroke) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.55;
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 8% -15% 0;
+  z-index: -1;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent) 27%, transparent), transparent 65%),
+    radial-gradient(ellipse at 25% 85%, color-mix(in srgb, var(--leaf) 14%, transparent), transparent 65%);
+  filter: blur(26px);
+  pointer-events: none;
+}
+.portrait__stage > img, .portrait__spotlight > img { position: absolute; inset: auto 0 0; }
+.portrait__silhouette { mask-position: center bottom; mask-size: 100% auto; }
+.portrait__spotlight {
+  mask-image: radial-gradient(circle at var(--reveal-x, 50%) var(--reveal-y, 45%), currentColor 29cqw, transparent min(44cqw, 380px));
+}
+.portrait__spotlight img { transform: none; }
+.portrait__lens { inline-size: min(88%, 760px); }
+.portrait--full .portrait__spotlight { mask-image: none; }
+
+@media (max-width: 47.999rem) { .hero__portrait { inline-size: min(16rem, 68vw); } }
+@media (prefers-reduced-motion: reduce) { .portrait__spotlight { mask-image: none; } }
