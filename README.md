@@ -5,3 +5,7 @@ A one-page portfolio for Charlene Mae Tibor Adille (CHA). The strawberry-inspire
 The planned section order is Home, Projects, Tech Stack, Highlights, Gallery, Credentials, and Resume. The page uses plain HTML, CSS, and JavaScript with relative resource paths for GitHub Pages. Open `index.html` to preview the empty shell. Build tooling is unnecessary.
 
 See [PLAN.md](PLAN.md) for progress, [DESIGN.md](DESIGN.md) for tokens, and [AGENTS.md](AGENTS.md) for contributor instructions.
+
+GitHub repository: [strawberrycha/charlene-portfolio](https://github.com/strawberrycha/charlene-portfolio)
+
+Intended deployment: [Charlene's Portfolio on GitHub Pages](https://strawberrycha.github.io/charlene-portfolio/)

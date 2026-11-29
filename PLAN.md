@@ -1,10 +1,10 @@
 # Portfolio plan
 
-- [ ] Phase 0 — Setup
+- [x] Phase 0 — Setup
   - [x] Scaffold the project and document the design and agent workflow.
   - [x] Copy and verify the four available media files.
   - [x] Bundle and verify Chaevia's display, body, and mono font files.
-  - [ ] Add the original loading-screen photo as `docs/wireframes/loading-screen.png` once supplied.
+  - [x] Confirm the loading-screen photo is optional. Keep the wireframe folder for the future reference.
 - [ ] Phase 1 — Theme + Loading screen
 - [ ] Phase 2 — Nav + Hero with a pixel video background and a “Say hi” button that opens a contact modal
 - [ ] Phase 3 — Projects
