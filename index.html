@@ -49,6 +49,7 @@
     <script type="module" src="./js/scroll-progress.js"></script>
     <script type="module" src="./js/stats.js"></script>
     <script type="module" src="./js/seed-trail.js"></script>
+    <script type="module" src="./js/marquee.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -163,6 +164,15 @@
           <div><dt>Certificates</dt><dd><span class="visually-hidden">12</span><span aria-hidden="true" data-count="12">12</span></dd></div>
           <div><dt>Leadership roles</dt><dd><span class="visually-hidden">3</span><span aria-hidden="true" data-count="3">3</span></dd></div>
         </dl>
+      </section>
+      <section class="skills-marquee" aria-label="Skills">
+        <button class="skills-marquee__pause" type="button" aria-pressed="false" hidden>Pause skills strip</button>
+        <div class="skills-marquee__window">
+          <div class="skills-marquee__track">
+            <ul><li>Web Development</li><li>Presentation and Public Speaking</li><li>Content Creation and Multimedia</li><li>Data Analysis</li><li>Technical Documentation and Research</li><li>Systems Analysis and Design</li></ul>
+            <ul aria-hidden="true"><li>Web Development</li><li>Presentation and Public Speaking</li><li>Content Creation and Multimedia</li><li>Data Analysis</li><li>Technical Documentation and Research</li><li>Systems Analysis and Design</li></ul>
+          </div>
+        </div>
       </section>
       <section class="section-placeholder" id="projects" aria-label="Projects" tabindex="-1"></section>
       <section class="section-placeholder" id="tech-stack" aria-label="Tech Stack" tabindex="-1"></section>

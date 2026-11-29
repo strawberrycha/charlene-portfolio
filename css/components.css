@@ -320,3 +320,25 @@ html[data-loader] :is(.site-nav, .music, .scroll-progress, .seed-trail) { visibi
 .seed-trail span[data-color="leaf"] { background: var(--logo-leaf); }
 .seed-trail span[data-color="cream"] { background: var(--cream); outline: 1px solid var(--border); }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .seed-trail { display: none; } }
+
+.skills-marquee { padding-block: var(--space-16); border-bottom: 1px solid var(--border); }
+.skills-marquee__pause { display: block; min-block-size: 28px; margin: 0 var(--space-16) var(--space-8) auto; border: 0; background: transparent; color: var(--accent-text); font: 400 0.75rem/1.5 var(--font-mono); cursor: pointer; }
+.skills-marquee__pause[hidden] { display: none; }
+.skills-marquee__window { overflow: hidden; }
+.skills-marquee__track { display: flex; inline-size: max-content; }
+.skills-marquee__track ul { display: flex; justify-content: space-around; min-inline-size: 100vw; margin: 0; padding: 0; list-style: none; }
+.skills-marquee__track li { white-space: nowrap; padding: var(--space-8) var(--space-16); font: 400 0.85rem/1.5 var(--font-mono); color: var(--muted); }
+.skills-marquee:has(button:not([hidden])) .skills-marquee__track { animation: skills-drift 44s linear infinite; }
+.skills-marquee:hover .skills-marquee__track,
+.skills-marquee:focus-within .skills-marquee__track,
+.skills-marquee--paused .skills-marquee__track { animation-play-state: paused !important; }
+@keyframes skills-drift { to { transform: translateX(-50%); } }
+.skills-marquee:has(button[hidden]) .skills-marquee__track { inline-size: auto; }
+.skills-marquee:has(button[hidden]) .skills-marquee__track ul { flex-wrap: wrap; }
+.skills-marquee:has(button[hidden]) .skills-marquee__track ul[aria-hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee__pause, .skills-marquee__track ul[aria-hidden] { display: none; }
+  .skills-marquee:has(button) .skills-marquee__track { animation: none; inline-size: auto; }
+  .skills-marquee__track ul { flex-wrap: wrap; }
+  .skills-marquee__track li { white-space: normal; text-align: center; }
+}
