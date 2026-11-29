@@ -46,6 +46,7 @@
   - [x] Refine the hero action pills and plain quick links, with a LinkedIn availability message.
   - [x] Coordinate the centered theme reveal, fallback, saved choice, and mode toast.
   - [x] Float the portrait and use an alpha-clipped, debounced pink spotlight with a keyboard toggle.
+  - [x] Fit the desktop composition in one viewport and move specialties into a strip on constrained screens.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.
