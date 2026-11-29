@@ -600,3 +600,13 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 @media (min-width: 48rem) {
   .hero__content { inline-size: fit-content; max-inline-size: min(100%, 44rem); }
 }
+
+.home-shell > .hero__specialties {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--text);
+}
+.hero__specialties li {
+  text-shadow: 0 0 5px var(--bg);
+}

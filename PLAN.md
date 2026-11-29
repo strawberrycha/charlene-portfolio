@@ -52,6 +52,7 @@
   - [x] Verify the revision at six viewport sizes in both themes, including short desktop heights, theme transitions, keyboard workflows, and motion fallbacks.
   - [x] Remove decorative icon shapes and document the iconography rule.
   - [x] Slow drift and glitches while softening pointer wakes and click tears.
+  - [x] Show specialties directly on the glyph field without a panel.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] Optional: Add a royalty-free recording and its attribution.
