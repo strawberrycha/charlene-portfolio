@@ -35,6 +35,7 @@
   - [x] Add the editorial heading, loader-triggered entrance, and Quick Jump.
   - [x] Build the framed portrait and an exactly aligned, luminance-mapped pink reveal.
   - [x] Use muted glyphs, strawberry flashes, the horizon beam, and reduced-motion-aware scroll pass-through.
+  - [x] Apply the strawberry gradient to the transform-based scroll indicator.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.
