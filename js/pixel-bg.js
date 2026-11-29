@@ -1,4 +1,4 @@
-const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=*<>/?';
+const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=<>/?';
 const fontSize = 14;
 const palette = ['--bg-glyph', '--bg-glyph-hot-1', '--bg-glyph-hot-2', '--bg-glyph-leaf'];
 const introDuration = 1.4;
@@ -54,9 +54,9 @@ export function startGlyphBackground(hero) {
     const reveal = reduced.matches ? 1 : clamp((age - revealAt) / 0.28);
     const breeze = Math.sin(x * 0.019 + y * 0.012 - age * 0.63)
       * Math.cos(y * 0.021 - x * 0.008 + age * 0.36);
-    const twinkle = Math.sin(age * 1.8 + phase);
+    const pulse = Math.sin(age * 1.8 + phase);
     const activity = spark ? clamp((spark.until - age) / spark.duration) ** 1.7 : 0;
-    const rest = filled ? baseOpacity * (0.86 + breeze * 0.21 + twinkle * 0.12) : 0;
+    const rest = filled ? baseOpacity * (0.86 + breeze * 0.21 + pulse * 0.12) : 0;
     const intensity = clamp((rest + activity * (spark?.strength || 0)) * reveal * edge);
     const nextLevel = behindText && activity > 0 ? Math.min(4, Math.round(intensity * 30)) : Math.round(intensity * 30);
     const nextGlyph = activity ? spark.glyph : glyph;

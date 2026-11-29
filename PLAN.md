@@ -50,6 +50,7 @@
   - [x] Add section shortcuts, focus status, a first-Tab quick jump, and an accessible shortcuts dialog.
   - [x] Add the original strawberry record dock and a 108 BPM major-key synth with an optional licensed recording.
   - [x] Verify the revision at six viewport sizes in both themes, including short desktop heights, theme transitions, keyboard workflows, and motion fallbacks.
+  - [x] Remove decorative icon shapes and document the iconography rule.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] Optional: Add a royalty-free recording and its attribution.

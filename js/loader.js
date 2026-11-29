@@ -56,7 +56,7 @@ function showLoader() {
   const style = getComputedStyle(main);
   const fonts = [
     ['italic 400', style.getPropertyValue('--font-status'), 'Analyze Design Build'],
-    ['400', style.getPropertyValue('--font-mono'), 'CHARLENE MAE TIBOR ADILLE SKIP PORTFOLIO LOADING READY ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=*<>/?'],
+    ['400', style.getPropertyValue('--font-mono'), 'CHARLENE MAE TIBOR ADILLE SKIP PORTFOLIO LOADING READY ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=<>/?'],
     ['400', style.getPropertyValue('--font-body'), 'Portfolio Pause animation'],
     [style.getPropertyValue('--font-display-weight'), style.getPropertyValue('--font-display'), 'Charlene Mae Tibor Adille']
   ];

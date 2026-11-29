@@ -18,3 +18,4 @@ Work as an expert software developer and UI designer with strong design judgment
 - Use relative paths for all site resources so the site works under a GitHub Pages repository subpath.
 - Review spacing, hierarchy, alignment, and visual rhythm before completing every task. Record when a setup-only change has no rendered UI to review.
 - Update the checklist in [PLAN.md](PLAN.md) after every task.
+\nKeep iconography free of stars, sparkles, twinkles, and similar decorative glyphs or shapes, including in the background character set and record artwork.
