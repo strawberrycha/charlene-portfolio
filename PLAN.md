@@ -62,6 +62,7 @@
   - [x] Verify Revision 4 layouts in both themes, including the lens, touch drag, pinned HUD, toast, palette, dock states, reload, and motion fallbacks.
   - [x] Slow the glyph bed and add low-opacity sequential runs with eased cell envelopes.
   - [x] Rebuild the waist-up cutout and share its centered, zoomed-out alignment between lens and lock.
+  - [x] Measure the nav and keep the compact theme notice clear of hero text.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] Optional: Add a royalty-free recording and its attribution.

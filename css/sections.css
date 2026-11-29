@@ -649,3 +649,10 @@ html[data-loader] .hero__playback { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .portrait--peek:not(.portrait--full) :is(.portrait__lens-layer, .portrait__outline) { display: none; }
 }
+
+@media (min-width: 48rem) and (max-height: 759px) {
+  .hero { padding-block-start: 102px; }
+}
+@media (max-width: 47.999rem) {
+  .hero { padding-block-start: 114px; }
+}

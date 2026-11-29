@@ -29,6 +29,25 @@ export function setTheme(theme) {
 
 preference.addEventListener('change', applyTheme);
 
+const nav = document.querySelector('.site-nav');
+const toastElement = document.querySelector('#theme-toast');
+function measureToast() {
+  const bottom = nav.getBoundingClientRect().bottom;
+  const selector = '.hero__eyebrow, #hero-title, .hero__name, .hero__socials, .stats h2, .section-divider';
+  const center = document.documentElement.clientWidth / 2;
+  const halfWidth = Math.max(165, toastElement.offsetWidth / 2);
+  const blockers = [...document.querySelectorAll(selector)].map(element => element.getBoundingClientRect())
+    .filter(box => box.height && box.right > center - halfWidth && box.left < center + halfWidth);
+  const collides = top => blockers.some(box => box.bottom > top - 8 && box.top < top + 40);
+  let top = bottom + 10;
+  if (collides(top)) top = bottom + 6;
+  for (const box of blockers.sort((a, b) => a.top - b.top)) {
+    if (box.bottom > top - 8 && box.top < top + 40) top = Math.ceil(box.bottom + 8);
+  }
+  root.style.setProperty('--theme-toast-top', top + 'px');
+}
+new ResizeObserver(measureToast).observe(nav);
+addEventListener('resize', measureToast, { passive: true });
 let toastTimer;
 let fallbackTimer;
 let activeTransition;
@@ -39,6 +58,7 @@ export function switchTheme(theme, event) {
     toast.querySelector('.theme-toast__chip').textContent = theme === 'dark' ? '☾' : '☼';
     toast.querySelector('[data-theme-toast-label]').textContent = theme === 'dark'
       ? 'Strawberry Night · Dark Mode' : 'Strawberry Milk · Light Mode';
+    measureToast();
     toast.classList.add('theme-toast--visible');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('theme-toast--visible'), 680);
