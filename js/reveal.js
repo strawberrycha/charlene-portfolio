@@ -7,9 +7,11 @@ let visible = true;
 let hovering = false;
 let frame = 0;
 let leaveTimer;
-let point, target;
+let point, target, stageSize;
 let radius = 0;
 let previous;
+let down;
+let dragged = false;
 
 toggle.hidden = false;
 note.hidden = false;
@@ -28,17 +30,22 @@ function draw(now) {
   radius = Math.max(0, Math.min(1, radius + elapsed / (hovering ? 300 : -250)));
   stage.style.setProperty('--reveal-x', point.x + '%');
   stage.style.setProperty('--reveal-y', point.y + '%');
-  stage.style.setProperty('--reveal-radius', radius * 38 + 'cqw');
+  stage.style.setProperty('--lens-x', point.x * stageSize.width / 100 + 'px');
+  stage.style.setProperty('--lens-y', point.y * stageSize.height / 100 + 'px');
+  stage.style.setProperty('--reveal-radius', radius * 34 + 'cqw');
   if (radius === 0) portrait.classList.remove('portrait--peek');
   if ((hovering ? radius < 1 : radius > 0) || Math.hypot(target.x - point.x, target.y - point.y) > 0.12) queue();
   else previous = undefined;
 }
 
 function move(event) {
+  if (portrait.classList.contains('portrait--full')) return;
+  if (down && Math.hypot(event.clientX - down.x, event.clientY - down.y) > 7) dragged = true;
   if (event.pointerType === 'touch' && !stage.hasPointerCapture(event.pointerId)) return;
   clearTimeout(leaveTimer);
   const bounds = stage.getBoundingClientRect();
   if (!bounds.width || !bounds.height) return;
+  stageSize = bounds;
   target = { x: (event.clientX - bounds.left) / bounds.width * 100, y: (event.clientY - bounds.top) / bounds.height * 100 };
   if (!point || radius === 0) point = { ...target };
   hovering = true;
@@ -60,6 +67,8 @@ stage.addEventListener('pointerenter', move);
 stage.addEventListener('pointermove', move);
 stage.addEventListener('pointerleave', () => leave());
 stage.addEventListener('pointerdown', event => {
+  down = { x: event.clientX, y: event.clientY };
+  dragged = false;
   if (event.pointerType === 'touch') {
     stage.setPointerCapture(event.pointerId);
     move(event);
@@ -67,13 +76,25 @@ stage.addEventListener('pointerdown', event => {
 });
 stage.addEventListener('lostpointercapture', () => leave(0));
 
-toggle.addEventListener('click', () => {
+function toggleFull() {
   const pressed = toggle.getAttribute('aria-pressed') === 'false';
   toggle.setAttribute('aria-pressed', String(pressed));
   portrait.classList.toggle('portrait--full', pressed);
+  if (pressed) {
+    clearTimeout(leaveTimer);
+    cancelAnimationFrame(frame);
+    frame = 0;
+    radius = 0;
+    previous = undefined;
+    stage.style.setProperty('--reveal-radius', '0px');
+    portrait.classList.remove('portrait--peek');
+  }
   note.classList.add('portrait__note--used');
-});
-
+}
+toggle.addEventListener('click', toggleFull);
+stage.addEventListener('pointerup', () => { down = undefined; });
+stage.addEventListener('pointercancel', () => { down = undefined; });
+stage.addEventListener('click', () => { if (!dragged) toggleFull(); });
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   if (visible && point) queue();

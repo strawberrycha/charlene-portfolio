@@ -33,7 +33,7 @@
   - [x] Install the new fonts, neutral palette, anchor easing, and circular theme transition.
   - [x] Refine the strawberry navigation, backdrop, and pointer-specific magnetic strengths.
   - [x] Add the editorial heading, loader-triggered entrance, and Quick Jump.
-  - [x] Build the framed portrait and an exactly aligned, luminance-mapped pink reveal.
+  - [x] Build the framed portrait and a pink reveal.
   - [x] Use muted glyphs, strawberry flashes, the horizon beam, and reduced-motion-aware scroll pass-through.
   - [x] Apply the strawberry gradient to the transform-based scroll indicator.
   - [x] Refine the capped strawberry seed trail with a gentle drifting exit.
@@ -45,7 +45,7 @@
   - [x] Remove the desktop nav shortcut hint and frame around the strawberry.
   - [x] Refine the hero action pills and plain quick links, with a LinkedIn availability message.
   - [x] Coordinate the centered theme reveal, fallback, saved choice, and mode toast.
-  - [x] Float the portrait and use an alpha-clipped, debounced pink spotlight with a keyboard toggle.
+  - [x] Float the portrait and use a debounced pink spotlight with a keyboard toggle.
   - [x] Fit the desktop composition in one viewport and move specialties into a strip on constrained screens.
   - [x] Add section shortcuts, focus status, a first-Tab quick jump, and an accessible shortcuts dialog.
   - [x] Add the original strawberry record dock and a 108 BPM major-key synth with an optional licensed recording.
@@ -58,6 +58,8 @@
   - [x] Shrink the dock and use theme-aware plum vinyl with a plain label and center hole.
   - [x] Center the Strawberry Night and Strawberry Milk notifications below the nav.
   - [x] Group palette commands and add hover selection, keyboard cycling, and the requested Quick Jump label.
+  - [x] Restore and align the upper-body pink cutout, and use an opaque lens plus a separate lock state.
+  - [x] Verify Revision 4 layouts in both themes, including the lens, touch drag, pinned HUD, toast, palette, dock states, reload, and motion fallbacks.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] Optional: Add a royalty-free recording and its attribution.

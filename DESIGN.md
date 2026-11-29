@@ -67,7 +67,11 @@ Use an interactive canvas pixel/glyph background as decoration behind the headli
 
 ## Home revision 3
 
-Keep the centered Home order. Use a transparent portrait and an aligned pink duotone with a soft spotlight. The glyph field remains visible behind the hero. Limit strong flashes underneath text rather than adding a background veil. On desktop the hero fits one viewport, and the specialties move into a strip below 1200 px or 720 px of viewport height.
+Keep the centered Home order. Use a transparent studio portrait and an aligned pink-outfit cutout, with an opaque circular lens and a separate lock state. The glyph field remains visible behind the hero. Limit strong flashes underneath text rather than adding a background veil. On desktop the hero fits one viewport, and the specialties move into a strip below 1200 px or 720 px of viewport height.
 
 The lower corners hold a keyboard shortcuts pill and an original strawberry record sleeve. Playback status is visible in text, and the sleeve animation becomes static under reduced motion.
-\nKeep iconography free of stars, sparkles, twinkles, and similar decorative glyphs or shapes, including in the background character set and record artwork.
+Keep iconography free of stars, sparkles, twinkles, and similar decorative glyphs or shapes, including in the background character set and record artwork.
+
+## Home revision 4
+
+Keep the music and keyboard controls pinned to opposite bottom corners. Let the specialties sit directly on the glyph field. Use a text-only background pause action and a small plum record with a plain label.
