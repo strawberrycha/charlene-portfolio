@@ -34,6 +34,7 @@
   - [x] Refine the strawberry navigation, backdrop, and pointer-specific magnetic strengths.
   - [x] Add the editorial heading, loader-triggered entrance, and Quick Jump.
   - [x] Build the framed portrait and an exactly aligned, luminance-mapped pink reveal.
+  - [x] Use muted glyphs, strawberry flashes, the horizon beam, and reduced-motion-aware scroll pass-through.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.

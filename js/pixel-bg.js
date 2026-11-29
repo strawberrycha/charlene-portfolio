@@ -79,14 +79,14 @@ export function startGlyphBackground(hero) {
     const ratio = Math.min(devicePixelRatio || 1, 2);
     const width = bounds.width;
     const height = bounds.height;
-    const tileW = Math.ceil((coarse.matches ? 12 : 9) * ratio);
+    const tileW = Math.ceil((coarse.matches ? 12 : fontSize * 0.6) * ratio);
     const tileH = Math.ceil((coarse.matches ? 17 : 15) * ratio);
     const stepX = tileW / ratio;
     const stepY = tileH / ratio;
     const columns = Math.ceil(width / stepX);
     const rows = Math.ceil(height / stepY);
     const diagonal = Math.hypot(width, height) / 2;
-    const edgeWidth = Math.max(22, Math.min(width, height) * 0.1);
+    const edgeWidth = Math.max(22, Math.min(width, height) * 0.08);
     canvas.width = Math.ceil(width * ratio);
     canvas.height = Math.ceil(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
@@ -143,7 +143,7 @@ export function startGlyphBackground(hero) {
   function wakePointer(elapsed) {
     if (!pointer || age - pointer.age > 0.3) return;
     const { columns, rows, stepX, stepY } = metrics;
-    const radius = 128;
+    const radius = 140;
     const firstColumn = Math.max(0, Math.floor((pointer.x - radius) / stepX));
     const lastColumn = Math.min(columns - 1, Math.floor((pointer.x + radius) / stepX));
     const firstRow = Math.max(0, Math.floor((pointer.y - radius) / stepY));

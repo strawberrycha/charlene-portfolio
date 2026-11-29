@@ -22,10 +22,10 @@ html[data-theme="light"] {
   --cream: #FFF5E8;
   --leaf: #798836;
   --logo-berry: #E8336F;
-  --bg-glyph: #E8336F;
-  --bg-glyph-hot-1: #E8336F;
-  --bg-glyph-hot-2: #FF5C93;
-  --bg-glyph-leaf: #798836;
+  --bg-glyph: var(--muted);
+  --bg-glyph-hot-1: var(--accent-soft);
+  --bg-glyph-hot-2: var(--accent);
+  --bg-glyph-leaf: var(--leaf);
   --bg-glyph-opacity: 0.16;
   --logo-leaf: #798836;
   --logo-seed: #FFF5E8;
@@ -64,11 +64,11 @@ html[data-theme="dark"] {
   --accent-fill: var(--accent);
   --loader-fill: var(--accent-fill);
   --logo-berry: #FF5C93;
-  --bg-glyph: #FF5C93;
-  --bg-glyph-hot-1: #FF8FB8;
-  --bg-glyph-hot-2: #FF2D87;
-  --bg-glyph-leaf: #A3B84A;
-  --bg-glyph-opacity: 0.21;
+  --bg-glyph: var(--muted);
+  --bg-glyph-hot-1: var(--accent-soft);
+  --bg-glyph-hot-2: var(--accent);
+  --bg-glyph-leaf: var(--leaf);
+  --bg-glyph-opacity: 0.16;
   --error: #FF8A80;
   --font-display-weight: 400;
 }
