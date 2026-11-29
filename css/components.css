@@ -270,3 +270,36 @@ html[data-loader] :is(.site-nav, .music, .scroll-progress, .seed-trail) { visibi
   .site-nav--open .site-nav__links { display: flex; }
   .site-nav__links a { display: flex; }
 }
+
+.music {
+  position: fixed;
+  z-index: 5;
+  inset: auto var(--space-16) var(--space-16) auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-16);
+  min-block-size: 44px;
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--muted);
+  border-radius: 3rem;
+  background: var(--surface);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+
+.music[hidden] { display: none; }
+.music:hover { background: var(--nav-active); }
+.music__icon { inline-size: 14px; block-size: 14px; background: currentColor; clip-path: polygon(20% 0, 100% 50%, 20% 100%); }
+.music[aria-pressed="true"] .music__icon { clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%); }
+.music__bars { display: flex; align-items: center; gap: 3px; block-size: 16px; }
+.music__bars span { block-size: 100%; inline-size: 3px; background: currentColor; transform: scaleY(var(--meter, 0.17)); opacity: 0.7; }
+.music[aria-pressed="true"] .music__bars span { opacity: 1; transform: scaleY(var(--meter, 0.55)); }
+.music[aria-pressed="true"] .music__bars span:last-child { background: var(--logo-leaf); }
+.music__status { position: fixed; z-index: 5; inset: auto var(--space-16) var(--space-64) auto; max-width: calc(100% - var(--space-32)); padding: var(--space-8); background: var(--surface); color: var(--error); }
+
+.hero__motion { inset: auto var(--space-16) var(--space-64) auto; }
+
+@media (max-width: 47.999rem) {
+  .hero__motion { inset: auto auto var(--space-16) var(--space-16); }
+}

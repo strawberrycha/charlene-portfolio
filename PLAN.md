@@ -18,6 +18,7 @@
   - [x] Add the floating navigation and persistent theme toggle.
   - [x] Build the home headline, actions, socials, and specialties.
   - [x] Add both portrait cutouts and the pointer, touch, and keyboard Hush reveal.
+  - [x] Add user-initiated generated ambient music and a live audio meter.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
 - [ ] Phase 3 — Projects

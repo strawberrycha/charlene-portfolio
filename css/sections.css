@@ -257,3 +257,8 @@
 @media (prefers-reduced-motion: reduce) {
   .portrait__spotlight { mask-image: none; }
 }
+
+.hero .hero__motion { inset: auto var(--space-16) var(--space-64) auto; }
+@media (max-width: 47.999rem) {
+  .hero .hero__motion { inset: auto auto var(--space-16) var(--space-16); }
+}

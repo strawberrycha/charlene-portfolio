@@ -45,6 +45,7 @@
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/nav.js"></script>
     <script type="module" src="./js/reveal.js"></script>
+    <script type="module" src="./js/music.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -160,5 +161,10 @@
       <section class="section-placeholder" id="resume" aria-label="Resume" tabindex="-1"></section>
     </main>
     <footer class="site-footer">Hush is fan art tribute, not affiliated with Riot Games.</footer>
+    <button class="music" type="button" data-music aria-label="Play music" aria-pressed="false" hidden>
+      <span class="music__icon" aria-hidden="true"></span>
+      <span class="music__bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+    </button>
+    <p class="music__status" id="music-status" role="alert" hidden><span aria-hidden="true">⚠</span> Music could not start. Try pressing play again.</p>
   </body>
 </html>
