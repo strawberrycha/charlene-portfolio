@@ -10,6 +10,7 @@ html[data-theme="light"] {
   --accent-fill: #FF5C93;
   --loader-fill: var(--accent-text);
   --error: #C4201A;
+  --pill-ring: linear-gradient(115deg, var(--accent-fill), var(--soft-pink) 72%, var(--logo-leaf));
   --nav-active: var(--soft-pink);
   --on-accent: #0B0508;
   --soft-pink: #FFC2D6;

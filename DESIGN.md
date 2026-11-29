@@ -35,7 +35,7 @@ Use brand crimson `#BF0A3F` as the light-mode accent-text token. Feedback states
 ## Spacing, shape, and motion
 
 - Use the spacing scale 4 / 8 / 16 / 24 / 32 / 48 / 64 / 96 / 128 px.
-- Use sharp square corners with a zero radius.
+- Use pills for interactive controls. The loader keeps square corners.
 - Use 150 ms for hover transitions and 350 ms for exits. Share `ease-out` across both.
 - Respect reduced-motion preferences and preserve access to content and controls.
 

@@ -9,3 +9,5 @@ See [PLAN.md](PLAN.md) for progress, [DESIGN.md](DESIGN.md) for tokens, and [AGE
 GitHub repository: [strawberrycha/charlene-portfolio](https://github.com/strawberrycha/charlene-portfolio)
 
 Intended deployment: [Charlene's Portfolio on GitHub Pages](https://strawberrycha.github.io/charlene-portfolio/)
+
+Inline icons are from [Lucide](https://lucide.dev/license). The repository includes the [ISC and Feather attribution notices](docs/lucide-LICENSE.txt).

@@ -3,13 +3,13 @@ import { setTheme } from './theme.js';
 const nav = document.querySelector('.site-nav');
 const toggle = nav.querySelector('[data-theme-toggle]');
 const menu = nav.querySelector('[data-menu-toggle]');
-const links = [...nav.querySelectorAll('.site-nav__links a')];
+const links = [...nav.querySelectorAll('[data-nav-section]')];
 const root = document.documentElement;
 
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
-  toggle.firstElementChild.textContent = dark ? '☀️' : '🌙';
-  toggle.lastElementChild.textContent = dark ? 'Switch to light theme' : 'Switch to dark theme';
+  toggle.setAttribute('aria-pressed', String(dark));
+  toggle.querySelector('.theme-toggle__mode').textContent = dark ? 'Dark' : 'Light';
 }
 syncTheme();
 toggle.hidden = false;
@@ -21,6 +21,10 @@ function setMenu(open, restoreFocus = false) {
   nav.classList.toggle('site-nav--open', open);
   if (restoreFocus) menu.focus();
 }
+nav.querySelector('[data-drawer-command]').addEventListener('click', () => {
+  setMenu(false, true);
+  nav.querySelector('[data-command-hint]').click();
+});
 nav.classList.add('site-nav--ready');
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
 document.addEventListener('keydown', event => {

@@ -51,6 +51,7 @@
     <script type="module" src="./js/seed-trail.js"></script>
     <script type="module" src="./js/marquee.js"></script>
     <script type="module" src="./js/commands.js"></script>
+    <script type="module" src="./js/magnetic.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -99,19 +100,30 @@
     <div class="visually-hidden" id="loading-status" aria-live="polite"></div>
     <nav class="site-nav" aria-label="Portfolio">
       <a class="site-nav__logo" href="#home" aria-label="Home"><img src="./assets/brand/logo.svg" alt="" width="28" height="28"></a>
-      <button class="site-nav__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="portfolio-links">Menu</button>
+      <button class="site-nav__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="portfolio-links"><span>Menu</span><span class="site-nav__menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
       <ul class="site-nav__links" id="portfolio-links">
-        <li><a href="#home" aria-current="location">Home</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#tech-stack">Tech Stack</a></li>
-        <li><a href="#highlights">Highlights</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#credentials">Credentials</a></li>
-        <li><a href="#resume">Resume</a></li>
+        <li><a data-nav-section href="#home" aria-current="location"><span class="site-nav__index" aria-hidden="true">01</span><span class="site-nav__label">Home</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
+        <li><a data-nav-section href="#projects"><span class="site-nav__index" aria-hidden="true">02</span><span class="site-nav__label">Projects</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
+        <li><a data-nav-section href="#tech-stack"><span class="site-nav__index" aria-hidden="true">03</span><span class="site-nav__label">Tech Stack</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
+        <li><a data-nav-section href="#highlights"><span class="site-nav__index" aria-hidden="true">04</span><span class="site-nav__label">Highlights</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
+        <li><a data-nav-section href="#gallery"><span class="site-nav__index" aria-hidden="true">05</span><span class="site-nav__label">Gallery</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
+        <li><a data-nav-section href="#credentials"><span class="site-nav__index" aria-hidden="true">06</span><span class="site-nav__label">Credentials</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
+        <li><a data-nav-section href="#resume"><span class="site-nav__index" aria-hidden="true">07</span><span class="site-nav__label">Resume</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
+        <li class="site-nav__drawer-actions">
+          <a href="#resume">Resume</a>
+          <button type="button" data-drawer-command aria-label="Open commands">Ctrl K</button>
+          <button class="site-nav__hello" type="button" data-action="say-hi" aria-disabled="true">Say hi <span class="hello-arrow" aria-hidden="true">↗</span></button>
+        </li>
       </ul>
       <div class="site-nav__actions">
-        <button class="theme-toggle" type="button" data-theme-toggle hidden><span aria-hidden="true">🌙</span><span class="visually-hidden">Switch to dark theme</span></button>
-        <button class="site-nav__hello" type="button" data-action="say-hi" aria-disabled="true">Say hi</button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" hidden>
+          <span class="theme-toggle__track" aria-hidden="true">
+            <span class="theme-toggle__knob"><svg class="theme-toggle__sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-toggle__moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6.5 6.5 0 0 0 8.268 8.267c.344-.215.825-.003.803.402"/></svg></span>
+          </span>
+          <span class="theme-toggle__mode" aria-hidden="true">Light</span>
+          <span class="visually-hidden">Dark theme</span>
+        </button>
+        <button class="site-nav__hello" type="button" data-action="say-hi" aria-disabled="true">Say hi <span class="hello-arrow" aria-hidden="true">↗</span></button>
         <button class="command-hint" type="button" data-command-hint aria-label="Open commands" aria-keyshortcuts="Control+k Meta+k" hidden>Ctrl K</button>
       </div>
     </nav>
@@ -138,12 +150,14 @@
           <div class="hero__actions">
             <a class="hero-button hero-button--solid" href="#projects">See Projects</a>
             <a class="hero-button" href="#resume">Resume</a>
-            <button class="hero-button hero-button--accent" type="button" data-action="say-hi" aria-disabled="true">Say hi</button>
+            <button class="hero-button hero-button--accent" type="button" data-action="say-hi" aria-disabled="true">Say hi <span class="hello-arrow" aria-hidden="true">↗</span></button>
           </div>
           <ul class="hero__socials" aria-label="Social links">
-            <li><a href="https://github.com/strawberrycha" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub</a></li>
-            <li><a href="#" aria-disabled="true" tabindex="-1">LinkedIn <small>(coming soon)</small></a></li>
-            <li><a href="https://www.facebook.com/charlene.adille.3" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">Facebook</a></li>
+            <li><a href="https://github.com/strawberrycha" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a></li>
+            <li class="social-separator" aria-hidden="true">·</li>
+            <li><a href="#" aria-disabled="true" tabindex="-1">LinkedIn <span aria-hidden="true">↗</span> <small>(coming soon)</small></a></li>
+            <li class="social-separator" aria-hidden="true">·</li>
+            <li><a href="https://www.facebook.com/charlene.adille.3" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">Facebook <span aria-hidden="true">↗</span></a></li>
           </ul>
         </div>
         <aside class="hero__specialties" aria-labelledby="specialties-heading">

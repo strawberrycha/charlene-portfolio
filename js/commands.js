@@ -10,12 +10,12 @@ let active = -1;
 let returnFocus;
 let destination;
 
-const sectionCommands = [...document.querySelectorAll('.site-nav__links a')].map(link => ({
-  label: 'Go to ' + link.textContent,
+const sectionCommands = [...document.querySelectorAll('[data-nav-section]')].map(link => ({
+  label: 'Go to ' + link.querySelector('.site-nav__label').textContent,
   target: document.querySelector(link.hash)
 }));
 const socialCommands = [...document.querySelectorAll('.hero__socials a')].map(link => ({
-  label: 'Open ' + link.textContent.trim(),
+  label: 'Open ' + link.textContent.replace('↗', '').trim(),
   disabled: link.hasAttribute('aria-disabled'),
   action: () => link.click()
 }));
@@ -86,7 +86,7 @@ hint.hidden = false;
 hint.addEventListener('click', open);
 dialog.querySelector('[data-command-close]').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
-  const focusTarget = destination || (returnFocus instanceof HTMLElement && returnFocus !== document.body ? returnFocus : hint);
+  const focusTarget = destination || (returnFocus instanceof HTMLElement && returnFocus !== document.body ? returnFocus : (hint.offsetWidth ? hint : document.querySelector('[data-menu-toggle]')));
   focusTarget.focus({ preventScroll: true });
 });
 search.addEventListener('input', render);
