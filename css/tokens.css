@@ -27,7 +27,7 @@ html[data-theme="light"] {
   --bg-glyph-hot-1: var(--accent-soft);
   --bg-glyph-hot-2: var(--accent);
   --bg-glyph-leaf: var(--leaf);
-  --bg-glyph-opacity: 0.16;
+  --bg-glyph-opacity: 0.13;
   --logo-leaf: #798836;
   --logo-seed: #FFF5E8;
   --space-4: 4px;
@@ -70,7 +70,7 @@ html[data-theme="dark"] {
   --bg-glyph-hot-1: var(--accent-soft);
   --bg-glyph-hot-2: var(--accent);
   --bg-glyph-leaf: var(--leaf);
-  --bg-glyph-opacity: 0.16;
+  --bg-glyph-opacity: 0.13;
   --error: #FF8A80;
   --font-display-weight: 400;
 }
