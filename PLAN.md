@@ -44,6 +44,7 @@
   - [x] Verify all six requested widths in both themes, loader hand-off, keyboard controls, reduced motion, no-JavaScript readability, and the desktop interaction frame sample.
   - [x] Remove the desktop nav shortcut hint and frame around the strawberry.
   - [x] Refine the hero action pills and plain quick links, with a LinkedIn availability message.
+  - [x] Coordinate the centered theme reveal, fallback, saved choice, and mode toast.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.

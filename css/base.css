@@ -41,3 +41,11 @@ html {
 .vt-fallback :is(body, .site-nav, .hero) { transition: background-color var(--duration-exit), color var(--duration-exit); }
 .theme-toast { position: fixed; z-index: 8; inset: var(--space-64) var(--space-16) auto auto; padding: var(--space-8) var(--space-16); color: var(--text); background: var(--surface); border: 1px solid var(--muted); border-radius: 999px; opacity: 0; pointer-events: none; }
 .theme-toast--visible { opacity: 1; }
+
+html.vt-switching, .vt-switching *, .vt-switching *::before, .vt-switching *::after {
+  transition: none !important;
+}
+
+html.vt-fallback, html.vt-fallback body {
+  transition: background-color 380ms, color 380ms;
+}

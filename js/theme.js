@@ -30,28 +30,43 @@ export function setTheme(theme) {
 preference.addEventListener('change', applyTheme);
 
 let toastTimer;
+let fallbackTimer;
+let activeTransition;
 export function switchTheme(theme, event) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function update() {
+    setTheme(theme);
+    const toast = document.querySelector('#theme-toast');
+    toast.textContent = theme === 'dark' ? '☾  Dark mode' : '☀  Light mode';
+    toast.classList.add('theme-toast--visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('theme-toast--visible'), 1600);
+  }
   if (!reduced && document.startViewTransition) {
+    activeTransition?.skipTransition();
     const box = event.currentTarget.getBoundingClientRect();
-    const x = event.detail ? event.clientX : box.left + box.width / 2;
-    const y = event.detail ? event.clientY : box.top + box.height / 2;
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     const origin = ' at ' + x + 'px ' + y + 'px)';
-    const transition = document.startViewTransition(() => setTheme(theme));
+    root.classList.add('vt-switching');
+    const transition = document.startViewTransition(update);
+    activeTransition = transition;
     transition.ready.then(() => root.animate({
       clipPath: ['circle(0px' + origin, 'circle(' + radius + 'px' + origin]
-    }, { duration: 500, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
-  } else {
-    if (!reduced) {
-      root.classList.add('vt-fallback');
-      setTimeout(() => root.classList.remove('vt-fallback'), 350);
-    }
-    setTheme(theme);
+    }, { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    transition.finished.finally(() => {
+      if (activeTransition === transition) {
+        root.classList.remove('vt-switching');
+        activeTransition = undefined;
+      }
+    }).catch(() => {});
+    return;
   }
-  const toast = document.querySelector('#theme-toast');
-  toast.textContent = theme === 'dark' ? '☾  Dark mode' : '☀  Light mode';
-  toast.classList.add('theme-toast--visible');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('theme-toast--visible'), 1600);
+  if (!reduced) {
+    root.classList.add('vt-fallback');
+    clearTimeout(fallbackTimer);
+    fallbackTimer = setTimeout(() => root.classList.remove('vt-fallback'), 400);
+  }
+  update();
 }

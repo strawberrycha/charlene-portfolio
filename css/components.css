@@ -566,3 +566,9 @@ html[data-loader] .nav-veil { visibility: hidden; }
 @keyframes palette-in { from { opacity: 0; translate: 0 -8px; } }
 
 .site-nav .site-nav__logo { border: 0; background: transparent; }
+
+.theme-toggle__mode { text-transform: uppercase; }
+.theme-toggle__knob svg { transition: opacity var(--duration-hover), transform 400ms cubic-bezier(.2,1.65,.35,1); }
+.theme-toggle__moon, .theme-toggle[aria-pressed="true"] .theme-toggle__sun { transform: rotate(-30deg) scale(.55); }
+.theme-toggle[aria-pressed="true"] .theme-toggle__moon { transform: none; }
+@media (prefers-reduced-motion: reduce) { .theme-toggle__knob svg { transition: none; transform: none; } }
