@@ -12,7 +12,7 @@ html[data-theme="light"] {
   --error: #C4201A;
   --soft-pink: #FFC2D6;
   --cream: #FFF5E8;
-  --leaf: #7B8B3A;
+  --leaf: #798836;
   --space-4: 4px;
   --space-8: 8px;
   --space-16: 16px;
@@ -28,7 +28,8 @@ html[data-theme="light"] {
   --ease-motion: ease-out;
   --font-display: Fraunces, Georgia, serif;
   --font-display-weight: 900;
-  --font-loader: "Bagel Fat One", Georgia, serif;
+  --font-display-dark: "Bagel Fat One", Georgia, serif;
+  --font-status: Fraunces, Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
 }
@@ -44,7 +45,7 @@ html[data-theme="dark"] {
   --accent-fill: #FF5C93;
   --loader-fill: var(--accent-fill);
   --error: #FF8A80;
-  --font-display: var(--font-loader);
+  --font-display: var(--font-display-dark);
   --font-display-weight: 400;
 }
 
@@ -117,5 +118,14 @@ html[data-theme="dark"] {
   font-weight: 900;
   font-display: swap;
   src: url(../assets/fonts/fraunces-6NU78FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0KxC9TeA.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/fraunces-italic-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }

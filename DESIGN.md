@@ -28,7 +28,7 @@ Use a pink-dominant strawberry palette with white and black. Define all tokens i
 
 - Soft Pink (`--soft-pink`) is `#FFC2D6`.
 - Cream (`--cream`) is `#FFF5E8`.
-- Leaf (`--leaf`) is `#7B8B3A` and is reserved for tiny accents.
+- Leaf (`--leaf`) is `#798836` and is reserved for the loader ready marker.
 
 Reserve brand crimson `#BF0A3F` for brand use. Feedback states use dedicated semantic colors. Errors use `--error` with an icon and plain text. Verify actual foreground and background pairs for WCAG 2.2 AA, especially on accent fills and behind text over media.
 
@@ -47,7 +47,13 @@ The stacks follow the [Chaevia source CSS](https://github.com/strawberrycha/Chae
 - `--font-body` uses `"DM Sans", system-ui, sans-serif` in both modes.
 - `--font-mono` uses `"DM Mono", ui-monospace, monospace` in both modes.
 
-The bundled Latin and Latin Extended subsets use relative URLs and swap on load. The normal faces use weight 900 for Fraunces and 400 for Bagel Fat One, DM Sans, and DM Mono. Each family keeps its license. The planned loader uses the Bagel Fat One stack via `--font-loader` in both themes. Only its Latin face is preloaded for “CHA”.
+The bundled Latin and Latin Extended subsets use relative URLs and swap on load. The normal faces use weight 900 for Fraunces and 400 for Bagel Fat One, DM Sans, and DM Mono. Each family keeps its license. The status row uses the bundled Latin Fraunces italic face at weight 400 with font synthesis disabled.
+
+## Loading screen
+
+Preload the transparent strawberry SVG. Center the logo, label, progress bar, and decorative status row as one group. The bar advances in 40 steps and the logo ripens from the bottom up in 10 steps. Use the leaf token for the 6 px ready marker and the normal text token for its label.
+
+Fade in from 0 to 250 ms. Advance progress from 250 to 3350 ms, then show the ready state for 300 ms. Start the glyph reveal as the 350 ms exit begins at 3650 ms. The normal total is 4 seconds, with a 5-second safety cap if assets are slow. For reduced motion, show the full logo and a static “Design” status word and fade out in place.
 
 ## Hero background
 

@@ -5,11 +5,12 @@
   - [x] Copy, organize, and verify the supplied project assets.
   - [x] Bundle and verify Chaevia's display, body, and mono font files.
   - [x] Confirm the loading-screen photo is optional. Keep the wireframe folder for the future reference.
-  - [x] Trim font bundles and preload the planned loader wordmark face.
+  - [x] Trim font bundles.
 - [x] Phase 1 — Theme foundation + Loading screen
   - [x] Apply the system or saved theme before first paint.
   - [x] Implement the session loader, keyboard exit, and hand-off to the glyph background.
   - [x] Review loader spacing, alignment, hierarchy, and contrast at 375, 768, and 1440 px in both themes.
+  - [x] Add the transparent strawberry, stepped progress, status row, and ready marker to the 4-second loader with a 5-second safety cap.
   - Theme toggle control is deferred to a separate task.
 - [ ] Phase 2 — Nav + Hero with an interactive canvas pixel/glyph background and a “Say hi” button that opens a contact modal
   - [x] Implement the interactive canvas pixel/glyph background.

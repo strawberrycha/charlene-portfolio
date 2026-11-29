@@ -16,7 +16,9 @@
         if (sessionStorage.getItem('cha-loader-seen') === '1') delete root.dataset.loader;
       } catch {}
     </script>
-    <link rel="preload" href="./assets/fonts/bagelfatone-hYkPPucsQOr5dy02WmQr5Zkd4Blsvw.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/brand/logo.svg" as="image" type="image/svg+xml">
+    <link rel="icon" href="./assets/brand/logo.png" type="image/png" sizes="512x512">
+    <link rel="icon" href="./assets/brand/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./css/tokens.css">
     <link rel="stylesheet" href="./css/base.css">
     <link rel="stylesheet" href="./css/components.css">
@@ -32,11 +34,20 @@
         <button class="loader__skip" type="button" aria-label="Skip loading screen">SKIP</button>
       </div>
       <div class="loader__center">
-        <div class="loader__wordmark">CHA</div>
+        <div class="loader__art" aria-hidden="true">
+          <div class="loader__logo">
+            <img class="loader__logo-ghost" src="./assets/brand/logo.svg" alt="" aria-hidden="true" width="120" height="120">
+            <img class="loader__logo-color" src="./assets/brand/logo.svg" alt="" aria-hidden="true" width="120" height="120">
+          </div>
+        </div>
         <p class="loader__label" id="loading-label">PORTFOLIO LOADING</p>
         <div class="loader__track" role="progressbar" aria-labelledby="loading-label"
              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <span class="loader__fill"></span>
+        </div>
+        <div class="loader__status" aria-hidden="true">
+          <span class="loader__stage"><span>Analyze</span><span>Design</span><span>Build</span></span>
+          <span class="loader__percentage">000%</span>
         </div>
       </div>
     </div>

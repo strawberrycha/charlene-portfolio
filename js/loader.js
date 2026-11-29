@@ -14,7 +14,6 @@ function showLoader() {
   const skip = loader.querySelector('button');
   const progress = loader.querySelector('[role="progressbar"]');
   const live = document.querySelector('#loading-status');
-  const timers = [];
   const startedAt = performance.now();
   const exitDuration = parseFloat(getComputedStyle(loader).getPropertyValue('--duration-exit'));
   const events = new AbortController();
@@ -38,33 +37,74 @@ function showLoader() {
     }
   }, options);
 
-  for (const [delay, value] of [[1000, 25], [1450, 50], [1900, 75], [2650, 100]]) {
-    timers.push(setTimeout(() => progress.setAttribute('aria-valuenow', value), delay));
-  }
+  const fadeIn = 250;
+  const readyHold = 300;
+  const exitAt = 3650;
+  const fillDuration = exitAt - fadeIn - readyHold;
+  const barSteps = 40;
+  const logoSteps = 10;
+  const statusInterval = 1200;
+  const label = loader.querySelector('#loading-label');
+  const percentage = loader.querySelector('.loader__percentage');
+  let frame;
+  let lastStep = -1;
+  let assetsReady = false;
 
   const style = getComputedStyle(main);
   const fonts = [
-    ['400', style.getPropertyValue('--font-loader'), 'CHA'],
-    ['400', style.getPropertyValue('--font-mono'), 'CHARLENE MAE TIBOR ADILLE SKIP PORTFOLIO LOADING ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=*<>/?'],
+    ['italic 400', style.getPropertyValue('--font-status'), 'Analyze Design Build'],
+    ['400', style.getPropertyValue('--font-mono'), 'CHARLENE MAE TIBOR ADILLE SKIP PORTFOLIO LOADING READY ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=*<>/?'],
     ['400', style.getPropertyValue('--font-body'), 'Portfolio Pause animation'],
     [style.getPropertyValue('--font-display-weight'), style.getPropertyValue('--font-display'), 'Charlene Mae Tibor Adille']
   ];
-  const ready = Promise.allSettled(fonts.map(([weight, family, sample]) =>
-    document.fonts.load(`${weight.trim()} 16px ${family.trim()}`, sample)
-  ));
+  Promise.allSettled([
+    loader.querySelector('img').decode(),
+    ...fonts.map(([weight, family, sample]) =>
+      document.fonts.load(`${weight.trim()} 16px ${family.trim()}`, sample)
+    )
+  ]).then(() => { assetsReady = true; });
 
-  Promise.race([
-    ready.then(() => new Promise((resolve) => {
-      if (!exiting) timers.push(setTimeout(resolve, Math.max(0, startedAt + 2650 - performance.now())));
-    })),
-    new Promise((resolve) => timers.push(setTimeout(resolve, 5000 - exitDuration)))
-  ]).then(exit);
+  const earliestExit = setTimeout(() => {
+    if (assetsReady) exit();
+  }, exitAt);
+  const deadline = setTimeout(exit, 5000 - exitDuration);
+  frame = requestAnimationFrame(update);
+
+  function update(now) {
+    const elapsed = now - startedAt;
+    const time = Math.min(1, Math.max(0, (elapsed - fadeIn) / fillDuration));
+    const eased = time * time * (3 - 2 * time);
+    const step = Math.floor(eased * barSteps);
+    const stage = String(Math.min(2, Math.floor(elapsed / statusInterval)));
+    if (loader.dataset.stage !== stage) loader.dataset.stage = stage;
+    if (step !== lastStep) {
+      const ariaValue = Math.floor(step / 10) * 25;
+      if (ariaValue !== Math.floor(lastStep / 10) * 25) {
+        progress.setAttribute('aria-valuenow', String(ariaValue));
+      }
+      lastStep = step;
+      const value = step / barSteps;
+      loader.style.setProperty('--progress', value);
+      loader.style.setProperty('--logo-inset', `${100 - Math.floor(step / (barSteps / logoSteps)) * 100 / logoSteps}%`);
+      percentage.textContent = `${String(Math.round(value * 100)).padStart(3, '0')}%`;
+
+      if (step === barSteps) {
+        label.textContent = 'PORTFOLIO READY';
+        loader.dataset.ready = '';
+      }
+    }
+
+    if (elapsed >= exitAt && assetsReady) exit();
+    else frame = requestAnimationFrame(update);
+  }
 
   function exit() {
     if (exiting) return;
     exiting = true;
     events.abort();
-    timers.forEach(clearTimeout);
+    clearTimeout(earliestExit);
+    clearTimeout(deadline);
+    cancelAnimationFrame(frame);
 
     progress.setAttribute('aria-valuenow', '100');
     loader.classList.add('loader--leaving');
