@@ -49,3 +49,28 @@ html.vt-switching, .vt-switching *, .vt-switching *::before, .vt-switching *::af
 html.vt-fallback, html.vt-fallback body {
   transition: background-color 380ms, color 380ms;
 }
+
+#theme-toast {
+  z-index: 20;
+  inset: 80px auto auto 50%;
+  translate: -50% -6px;
+  scale: .96;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  white-space: nowrap;
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--stroke));
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--on-accent) 20%, transparent);
+  font: 400 10px/1.5 var(--font-mono);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  transition: opacity 220ms, translate 220ms cubic-bezier(.22,1,.36,1), scale 220ms cubic-bezier(.22,1,.36,1);
+}
+#theme-toast.theme-toast--visible { translate: -50% 0; scale: 1; }
+.theme-toast__chip {
+  display: grid; place-items: center; inline-size: 16px; block-size: 16px; flex: none;
+  border-radius: 50%; color: var(--accent-text); background: var(--nav-active); letter-spacing: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  #theme-toast { translate: -50% 0; scale: 1; transition: opacity 220ms; }
+}

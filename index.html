@@ -251,7 +251,9 @@
       <ul id="command-results" role="listbox" aria-label="Commands"></ul>
       <p id="command-empty" role="status" hidden>No matching commands</p>
     </dialog>
-    <output class="theme-toast" id="theme-toast" aria-live="polite"></output>
+    <output class="theme-toast" id="theme-toast" aria-live="polite">
+      <span class="theme-toast__chip" aria-hidden="true">☼</span><span data-theme-toast-label></span>
+    </output>
     <a class="back-to-top" href="#home" hidden><span aria-hidden="true">↑</span><span class="visually-hidden">Back to top</span></a>
     <output class="theme-toast link-toast" id="link-toast" aria-live="polite"></output>
     <div class="keyboard-status" aria-label="Keyboard status" hidden>

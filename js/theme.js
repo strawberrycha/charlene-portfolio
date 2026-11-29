@@ -34,14 +34,16 @@ let fallbackTimer;
 let activeTransition;
 export function switchTheme(theme, event) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function update() {
-    setTheme(theme);
+  function showToast() {
     const toast = document.querySelector('#theme-toast');
-    toast.textContent = theme === 'dark' ? '☾  Dark mode' : '☀  Light mode';
+    toast.querySelector('.theme-toast__chip').textContent = theme === 'dark' ? '☾' : '☼';
+    toast.querySelector('[data-theme-toast-label]').textContent = theme === 'dark'
+      ? 'Strawberry Night · Dark Mode' : 'Strawberry Milk · Light Mode';
     toast.classList.add('theme-toast--visible');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('theme-toast--visible'), 1600);
+    toastTimer = setTimeout(() => toast.classList.remove('theme-toast--visible'), 680);
   }
+  function update() { setTheme(theme); }
   if (!reduced && document.startViewTransition) {
     activeTransition?.skipTransition();
     const box = event.currentTarget.getBoundingClientRect();
@@ -59,6 +61,7 @@ export function switchTheme(theme, event) {
       if (activeTransition === transition) {
         root.classList.remove('vt-switching');
         activeTransition = undefined;
+        showToast();
       }
     }).catch(() => {});
     return;
@@ -69,4 +72,5 @@ export function switchTheme(theme, event) {
     fallbackTimer = setTimeout(() => root.classList.remove('vt-fallback'), 400);
   }
   update();
+  showToast();
 }

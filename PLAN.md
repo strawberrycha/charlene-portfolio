@@ -56,6 +56,7 @@
   - [x] Move the text-only background pause control into the hero.
   - [x] Pin playback and the keyboard controls, and swap the keyboard pill for the focus HUD.
   - [x] Shrink the dock and use theme-aware plum vinyl with a plain label and center hole.
+  - [x] Center the Strawberry Night and Strawberry Milk notifications below the nav.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] Optional: Add a royalty-free recording and its attribution.
