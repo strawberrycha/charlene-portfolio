@@ -1,0 +1,131 @@
+.loader {
+  --font-display: var(--font-loader);
+
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: auto;
+  padding: var(--space-16);
+  background: var(--bg);
+  color: var(--text);
+  font: 400 0.75rem/1.5 var(--font-mono);
+  transition: opacity var(--duration-exit) var(--ease-motion),
+    transform var(--duration-exit) var(--ease-motion);
+}
+
+html[data-loader] .loader {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.loader__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-16);
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.loader__skip {
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--duration-hover) var(--ease-motion);
+}
+
+.loader__skip:hover {
+  color: var(--accent-text);
+}
+
+.loader__skip:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: var(--space-4);
+}
+
+.loader__center {
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  justify-items: center;
+  padding-block: var(--space-24);
+  text-align: center;
+}
+
+.loader::after {
+  content: "";
+  block-size: var(--space-24);
+}
+
+.loader__wordmark {
+  font: 400 clamp(5rem, 30vw, 18rem)/0.95 var(--font-display);
+}
+
+.loader__label {
+  margin: var(--space-24) 0 0;
+  letter-spacing: 0.24em;
+}
+
+.loader__track {
+  inline-size: min(320px, 60vw);
+  block-size: var(--space-4);
+  margin-block-start: var(--space-24);
+  background: var(--border);
+}
+
+.loader__fill {
+  display: block;
+  block-size: 100%;
+  background: var(--loader-fill);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.loader :is(.loader__header, .loader__wordmark, .loader__label) {
+  opacity: 0;
+}
+
+.loader--active :is(.loader__header, .loader__wordmark, .loader__label) {
+  animation: loader-fade-in 250ms var(--ease-motion) both;
+}
+
+.loader--active .loader__fill {
+  animation: loader-fill 2400ms ease-in-out 250ms forwards;
+}
+
+.loader--leaving {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--space-8)));
+}
+
+@keyframes loader-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes loader-fill {
+  to { transform: scaleX(1); }
+}
+
+@media (min-width: 48rem) {
+  .loader { padding: var(--space-32); }
+}
+
+@media (min-width: 75rem) {
+  .loader { padding: var(--space-48); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader--leaving {
+    transform: none;
+  }
+}

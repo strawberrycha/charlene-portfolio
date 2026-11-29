@@ -20,6 +20,7 @@ export function startGlyphBackground(hero) {
   const walkers = [];
   let metrics;
   let visible = false;
+  let waitingForLoader = document.documentElement.dataset.loader === 'pending';
   let paused = false;
   let request = 0;
   let previous = null;
@@ -29,7 +30,7 @@ export function startGlyphBackground(hero) {
   let font;
 
   function running() {
-    return visible && !document.hidden && !reduced.matches && !paused;
+    return !waitingForLoader && visible && !document.hidden && !reduced.matches && !paused;
   }
 
   function schedule() {
@@ -240,6 +241,13 @@ export function startGlyphBackground(hero) {
     paused = !paused;
     schedule();
   });
+
+  if (waitingForLoader) {
+    document.addEventListener('loader:done', () => {
+      waitingForLoader = false;
+      schedule();
+    }, { once: true });
+  }
 
   new ResizeObserver(reset).observe(canvas);
   new IntersectionObserver(([entry]) => {

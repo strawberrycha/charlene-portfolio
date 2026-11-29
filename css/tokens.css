@@ -1,4 +1,6 @@
-:root {
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
   --bg: #FFF1F5;
   --surface: #FFFFFF;
   --text: #0B0508;
@@ -6,6 +8,7 @@
   --border: #F5C6D6;
   --accent-text: #BF0A3F;
   --accent-fill: #FF5C93;
+  --loader-fill: var(--accent-text);
   --error: #C4201A;
   --soft-pink: #FFC2D6;
   --cream: #FFF5E8;
@@ -30,7 +33,8 @@
   --font-mono: "DM Mono", ui-monospace, monospace;
 }
 
-:root[data-theme="dark"] {
+html[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #050203;
   --surface: #120709;
   --text: #FFF1F5;
@@ -38,6 +42,7 @@
   --border: #2A1119;
   --accent-text: #FF5C93;
   --accent-fill: #FF5C93;
+  --loader-fill: var(--accent-fill);
   --error: #FF8A80;
   --font-display: var(--font-loader);
   --font-display-weight: 400;

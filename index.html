@@ -4,15 +4,45 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Charlene's Portfolio</title>
+    <script>
+      const root = document.documentElement;
+      let theme;
+      try { theme = localStorage.getItem('cha-theme'); } catch {}
+      root.dataset.theme = theme === 'light' || theme === 'dark'
+        ? theme
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.dataset.loader = 'pending';
+      try {
+        if (sessionStorage.getItem('cha-loader-seen') === '1') delete root.dataset.loader;
+      } catch {}
+    </script>
     <link rel="preload" href="./assets/fonts/bagelfatone-hYkPPucsQOr5dy02WmQr5Zkd4Blsvw.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./css/tokens.css">
     <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/components.css">
     <link rel="stylesheet" href="./css/sections.css">
+    <noscript><style>.loader { display: none !important; }</style></noscript>
+    <script type="module" src="./js/loader.js"></script>
     <script type="module" src="./js/main.js"></script>
   </head>
   <body>
+    <div class="loader">
+      <div class="loader__header">
+        <span>CHARLENE MAE TIBOR ADILLE</span>
+        <button class="loader__skip" type="button" aria-label="Skip loading screen">SKIP</button>
+      </div>
+      <div class="loader__center">
+        <div class="loader__wordmark">CHA</div>
+        <p class="loader__label" id="loading-label">PORTFOLIO LOADING</p>
+        <div class="loader__track" role="progressbar" aria-labelledby="loading-label"
+             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span class="loader__fill"></span>
+        </div>
+      </div>
+    </div>
+    <div class="visually-hidden" id="loading-status" aria-live="polite"></div>
     <main>
-      <section class="hero" id="home" data-glyph-hero aria-labelledby="hero-title">
+      <section class="hero" id="home" tabindex="-1" data-glyph-hero aria-labelledby="hero-title">
         <canvas class="hero__glyphs" aria-hidden="true"></canvas>
         <div class="hero__content">
           <h1 id="hero-title">Charlene Mae Tibor Adille</h1>
