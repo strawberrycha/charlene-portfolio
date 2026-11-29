@@ -22,6 +22,7 @@
   - [x] Recolor the glyph atlas with theme-specific pinks and occasional green flashes.
   - [x] Add the scroll progress bar.
   - [x] Add the stats strip and reduced-motion count fallback.
+  - [x] Add the capped desktop pixel-seed cursor trail.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
 - [ ] Phase 3 — Projects
