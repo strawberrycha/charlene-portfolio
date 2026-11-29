@@ -28,6 +28,8 @@
   - [x] Verify the Home layout, keyboard and touch interactions, and motion fallbacks in Chrome.
   - [x] Add the pink-side spotlight, lens ring, subtle tilt, and keyboard pill.
   - [x] Apply pill controls, inline icons, a numbered mobile drawer, and pointer-only magnetic hover.
+  - [x] Group the background and music playback icons and tidy the lower corners.
+  - [x] Verify the revised Home in both themes at 375, 768, and 1440 px, including reload, keyboard, touch, and reduced-motion behavior.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.

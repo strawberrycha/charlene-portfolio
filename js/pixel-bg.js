@@ -43,7 +43,8 @@ export function startGlyphBackground(hero) {
       pointer = undefined;
     }
     pause.hidden = reduced.matches;
-    pause.textContent = paused ? 'Resume animation' : 'Pause animation';
+    pause.setAttribute('aria-pressed', String(paused));
+    pause.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
   }
 
   function draw(index) {

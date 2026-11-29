@@ -172,7 +172,15 @@
           </ul>
         </aside>
         <a class="hero__scroll" href="#projects">SCROLL</a>
-        <button class="hero__motion" type="button" data-motion-toggle hidden>Pause animation</button>
+        <div class="hero__playback" aria-label="Playback controls" role="group">
+          <button class="hero__motion" type="button" data-motion-toggle aria-label="Pause background animation" aria-pressed="false" hidden>
+            <svg class="playback-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg><svg class="playback-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a1 1 0 0 1 1.54-.84l12 7a1 1 0 0 1 0 1.68l-12 7A1 1 0 0 1 5 19z"/></svg>
+          </button>
+          <button class="music" type="button" data-music aria-label="Play music" aria-pressed="false" hidden>
+            <svg class="playback-play" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 5a1 1 0 0 1 1.54-.84l12 7a1 1 0 0 1 0 1.68l-12 7A1 1 0 0 1 5 19z"/></svg><svg class="playback-pause" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+            <span class="music__bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+          </button>
+        </div>
       </section>
       <section class="stats" aria-label="Portfolio stats">
         <p class="stats__note">Sample counts</p>
@@ -198,10 +206,6 @@
       <section class="section-placeholder" id="credentials" aria-label="Credentials" tabindex="-1"></section>
       <section class="section-placeholder" id="resume" aria-label="Resume" tabindex="-1"></section>
     </main>
-    <button class="music" type="button" data-music aria-label="Play music" aria-pressed="false" hidden>
-      <span class="music__icon" aria-hidden="true"></span>
-      <span class="music__bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
-    </button>
     <p class="music__status" id="music-status" role="alert" hidden><span aria-hidden="true">⚠</span> Music could not start. Try pressing play again.</p>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="seed-trail" aria-hidden="true"></div>
