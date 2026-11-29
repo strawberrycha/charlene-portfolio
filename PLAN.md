@@ -38,6 +38,7 @@
   - [x] Apply the strawberry gradient to the transform-based scroll indicator.
   - [x] Refine the capped strawberry seed trail with a gentle drifting exit.
   - [x] Label and separate the six future sections with strawberry glow rules.
+  - [x] Add a keyboard-accessible return to Home after the hero.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.

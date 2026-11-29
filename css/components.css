@@ -531,3 +531,20 @@ html[data-loader] .nav-veil { visibility: hidden; }
 }
 
 .scroll-progress { background: var(--accent-gradient); }
+
+.back-to-top {
+  position: fixed;
+  inset: auto var(--space-16) var(--space-16) auto;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--muted);
+  background: var(--surface);
+  color: var(--accent-text);
+  border-radius: 50%;
+  text-decoration: none;
+}
+.back-to-top[hidden], html[data-loader] .back-to-top { display: none; }
+.back-to-top:hover { background: var(--nav-active); color: var(--text); }
