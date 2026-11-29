@@ -17,6 +17,7 @@
   - [x] Check hero spacing, hierarchy, and animation at 375, 768, and 1440 px in both themes. Verify pointer, touch, pause, reduced motion, and the plain background fallback.
   - [x] Add the floating navigation and persistent theme toggle.
   - [x] Build the home headline, actions, socials, and specialties.
+  - [x] Add both portrait cutouts and the pointer, touch, and keyboard Hush reveal.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
 - [ ] Phase 3 — Projects

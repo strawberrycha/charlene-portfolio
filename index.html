@@ -44,6 +44,7 @@
     <script type="module" src="./js/loader.js"></script>
     <script type="module" src="./js/main.js"></script>
     <script type="module" src="./js/nav.js"></script>
+    <script type="module" src="./js/reveal.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -112,8 +113,18 @@
         <canvas class="hero__glyphs" aria-hidden="true"></canvas>
         <div class="hero__content">
           <h1 id="hero-title">HI, I'M <span>CHA!</span></h1>
-          <div class="hero__portrait">
-            <img src="./assets/images/cha-portrait.jpg" alt="Charlene smiling" width="1254" height="1254">
+          <div class="hero__portrait portrait" data-portrait>
+            <div class="portrait__stage">
+              <img src="./assets/images/cha-cutout.png" alt="Charlene smiling" width="1254" height="1254">
+              <div class="portrait__silhouette" aria-hidden="true">
+                <div class="portrait__spotlight">
+                  <img src="./assets/images/hush-cutout.png" alt="" width="1254" height="1254">
+                </div>
+              </div>
+              <span class="portrait__chip" aria-hidden="true">AGENT: HUSH</span>
+            </div>
+            <span class="portrait__note" hidden>Hover to reveal my agent</span>
+            <button class="portrait__toggle" type="button" data-reveal-toggle aria-pressed="false" hidden>Reveal agent</button>
           </div>
           <p class="hero__name">CHARLENE MAE TIBOR ADILLE</p>
           <div class="hero__actions">
@@ -148,5 +159,6 @@
       <section class="section-placeholder" id="credentials" aria-label="Credentials" tabindex="-1"></section>
       <section class="section-placeholder" id="resume" aria-label="Resume" tabindex="-1"></section>
     </main>
+    <footer class="site-footer">Hush is fan art tribute, not affiliated with Riot Games.</footer>
   </body>
 </html>
