@@ -486,3 +486,46 @@ html[data-loader] :is(.site-nav, .music, .scroll-progress, .seed-trail) { visibi
   .hero .hero__socials { gap: 5px; }
   .hero .hero__socials a { font-size: 0.77rem; }
 }
+.site-nav {
+  background: color-mix(in srgb, var(--surface) 87%, transparent);
+  backdrop-filter: blur(14px);
+  border-color: color-mix(in srgb, var(--muted) 45%, var(--stroke));
+  box-shadow: inset 0 1px var(--stroke);
+}
+
+.site-nav--scrolled {
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--on-accent) 24%, transparent);
+}
+
+.site-nav .site-nav__logo {
+  inline-size: 36px;
+  min-block-size: 36px;
+  justify-content: center;
+  margin-inline: var(--space-4);
+  padding: 0;
+  border: 1px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--accent-gradient) border-box;
+  transition: scale var(--duration-hover);
+}
+
+.site-nav__logo:hover { scale: 1.1; }
+.site-nav :is(a,button) { translate: var(--magnet-x, 0px) var(--magnet-y, 0px); }
+.site-nav a[aria-current] { background: var(--stroke); box-shadow: inset 0 -1px var(--accent-text); }
+
+.nav-veil {
+  position: fixed;
+  z-index: 5;
+  inset: 0;
+  border: 0;
+  background: color-mix(in srgb, var(--on-accent) 50%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+html[data-loader] .nav-veil { visibility: hidden; }
+@media (min-width: 64rem) {
+  .site-nav__links a { padding: 8px 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav__logo:hover { scale: 1; }
+}

@@ -1,5 +1,5 @@
 const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-const controls = document.querySelectorAll('.site-nav__links a, .theme-toggle, [data-action="say-hi"], .hero-button, .hero__socials a:not([aria-disabled])');
+const controls = document.querySelectorAll('.site-nav a, .site-nav button, [data-action="say-hi"], .hero-button, .hero__socials a:not([aria-disabled])');
 const active = new Map();
 let frame;
 
@@ -23,6 +23,7 @@ function tick() {
 }
 
 controls.forEach(element => {
+  const strength = element.matches('[data-nav-section]') ? 0.28 : element.matches('.hero-button') ? 0.4 : 0.35;
   let state = { x: 0, y: 0, dx: 0, dy: 0, tx: 0, ty: 0 };
   function queue() {
     active.set(element, state);
@@ -32,8 +33,8 @@ controls.forEach(element => {
   element.addEventListener('pointermove', event => {
     if (!enabled.matches || event.pointerType !== 'mouse') return;
     const rect = element.getBoundingClientRect();
-    state.tx = Math.max(-12, Math.min(12, (event.clientX - rect.left - rect.width / 2 + state.x) * 0.33));
-    state.ty = Math.max(-7, Math.min(7, (event.clientY - rect.top - rect.height / 2 + state.y) * 0.33));
+    state.tx = Math.max(-12, Math.min(12, (event.clientX - rect.left - rect.width / 2 + state.x) * strength));
+    state.ty = Math.max(-7, Math.min(7, (event.clientY - rect.top - rect.height / 2 + state.y) * strength));
     queue();
   }, { passive: true });
 

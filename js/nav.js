@@ -5,6 +5,11 @@ const toggle = nav.querySelector('[data-theme-toggle]');
 const menu = nav.querySelector('[data-menu-toggle]');
 const links = [...nav.querySelectorAll('[data-nav-section]')];
 const root = document.documentElement;
+const veil = document.querySelector('.nav-veil');
+veil.addEventListener('click', () => setMenu(false, true));
+function updateNavDepth() { nav.classList.toggle('site-nav--scrolled', scrollY > 100); }
+addEventListener('scroll', updateNavDepth, { passive: true });
+updateNavDepth();
 
 function syncTheme() {
   const dark = root.dataset.theme === 'dark';
@@ -18,6 +23,7 @@ new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilte
 
 function setMenu(open, restoreFocus = false) {
   menu.setAttribute('aria-expanded', String(open));
+  veil.hidden = !open;
   nav.classList.toggle('site-nav--open', open);
   if (restoreFocus) menu.focus();
 }
