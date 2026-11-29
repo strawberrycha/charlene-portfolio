@@ -47,4 +47,4 @@ The stacks follow the [Chaevia source CSS](https://github.com/strawberrycha/Chae
 - `--font-body` uses `"DM Sans", system-ui, sans-serif` in both modes.
 - `--font-mono` uses `"DM Mono", ui-monospace, monospace` in both modes.
 
-The four families use the exact WOFF2 subsets served by Chaevia's Google Fonts request for a WOFF2-capable browser. Font declarations use relative URLs, and the files and licenses live in assets/fonts/.
+The bundled Latin and Latin Extended subsets use relative URLs and swap on load. The normal faces use weight 900 for Fraunces and 400 for Bagel Fat One, DM Sans, and DM Mono. Each family keeps its license. The planned loader uses the Bagel Fat One stack via `--font-loader` in both themes. Only its Latin face is preloaded for “CHA”.
