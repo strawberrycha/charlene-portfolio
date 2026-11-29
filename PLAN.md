@@ -12,10 +12,11 @@
   - [x] Review loader spacing, alignment, hierarchy, and contrast at 375, 768, and 1440 px in both themes.
   - [x] Add the transparent strawberry, stepped progress, status row, and ready marker to the 4-second loader with a 5-second safety cap.
   - [x] Verify the pink strawberry logo in both themes and confirm the loader replays on every reload, new tab, and back/forward cache restore.
-  - Theme toggle control is deferred to a separate task.
 - [ ] Phase 2 — Nav + Hero with an interactive canvas pixel/glyph background and a “Say hi” button that opens a contact modal
   - [x] Implement the interactive canvas pixel/glyph background.
   - [x] Check hero spacing, hierarchy, and animation at 375, 768, and 1440 px in both themes. Verify pointer, touch, pause, reduced motion, and the plain background fallback.
+  - [x] Add the floating navigation and persistent theme toggle.
+  - [ ] TODO: Build the Say hi contact popup.
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [ ] Phase 5 — Highlights

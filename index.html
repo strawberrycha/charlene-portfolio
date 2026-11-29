@@ -43,6 +43,7 @@
     <noscript><style>.loader { display: none !important; }</style></noscript>
     <script type="module" src="./js/loader.js"></script>
     <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/nav.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -89,6 +90,23 @@
       </div>
     </div>
     <div class="visually-hidden" id="loading-status" aria-live="polite"></div>
+    <nav class="site-nav" aria-label="Portfolio">
+      <a class="site-nav__logo" href="#home" aria-label="Home"><img src="./assets/brand/logo.svg" alt="" width="28" height="28"></a>
+      <button class="site-nav__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="portfolio-links">Menu</button>
+      <ul class="site-nav__links" id="portfolio-links">
+        <li><a href="#home" aria-current="location">Home</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#tech-stack">Tech Stack</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#resume">Resume</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle hidden><span aria-hidden="true">🌙</span><span class="visually-hidden">Switch to dark theme</span></button>
+        <button class="site-nav__hello" type="button" data-action="say-hi">Say hi</button>
+      </div>
+    </nav>
     <main>
       <section class="hero" id="home" tabindex="-1" data-glyph-hero aria-labelledby="hero-title">
         <canvas class="hero__glyphs" aria-hidden="true"></canvas>
@@ -98,6 +116,12 @@
         </div>
         <button class="hero__motion" type="button" data-motion-toggle hidden>Pause animation</button>
       </section>
+      <section class="section-placeholder" id="projects" aria-label="Projects" tabindex="-1"></section>
+      <section class="section-placeholder" id="tech-stack" aria-label="Tech Stack" tabindex="-1"></section>
+      <section class="section-placeholder" id="highlights" aria-label="Highlights" tabindex="-1"></section>
+      <section class="section-placeholder" id="gallery" aria-label="Gallery" tabindex="-1"></section>
+      <section class="section-placeholder" id="credentials" aria-label="Credentials" tabindex="-1"></section>
+      <section class="section-placeholder" id="resume" aria-label="Resume" tabindex="-1"></section>
     </main>
   </body>
 </html>

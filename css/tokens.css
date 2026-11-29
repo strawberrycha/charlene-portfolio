@@ -10,6 +10,7 @@ html[data-theme="light"] {
   --accent-fill: #FF5C93;
   --loader-fill: var(--accent-text);
   --error: #C4201A;
+  --nav-active: var(--soft-pink);
   --soft-pink: #FFC2D6;
   --cream: #FFF5E8;
   --leaf: #798836;
@@ -39,6 +40,7 @@ html[data-theme="light"] {
 
 html[data-theme="dark"] {
   color-scheme: dark;
+  --nav-active: color-mix(in srgb, var(--accent-fill) 21%, var(--surface));
   --bg: #050203;
   --surface: #120709;
   --text: #FFF1F5;

@@ -79,3 +79,5 @@
     inset-block-end: var(--space-24);
   }
 }
+
+.section-placeholder { min-block-size: 65svh; }

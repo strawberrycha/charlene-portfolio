@@ -203,3 +203,70 @@ html[data-loader] .loader {
     transform: none;
   }
 }
+
+.site-nav {
+  position: fixed;
+  z-index: 6;
+  inset-block-start: var(--space-16);
+  inset-inline: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  inline-size: max-content;
+  max-inline-size: calc(100% - var(--space-24));
+  margin-inline: auto;
+  padding: var(--space-4) var(--space-8);
+  border: 1px solid var(--muted);
+  border-radius: 3rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+}
+
+html[data-loader] :is(.site-nav, .music, .scroll-progress, .seed-trail) { visibility: hidden; }
+
+.site-nav a,
+.site-nav button {
+  min-block-size: 38px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: var(--space-8);
+  border: 0;
+  border-radius: 2rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.site-nav button[hidden] { display: none; }
+.site-nav a:hover, .site-nav button:hover { color: var(--accent-text); }
+.site-nav a[aria-current] { background: var(--nav-active); color: var(--text); }
+.site-nav__logo img { image-rendering: pixelated; }
+.site-nav__links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.site-nav__actions { display: flex; border-inline-start: 1px solid var(--border); padding-inline-start: var(--space-4); }
+.site-nav .site-nav__hello { color: var(--accent-text); font-weight: 700; }
+.site-nav .site-nav__menu { display: none; }
+
+@media (min-width: 48rem) {
+  .site-nav__links { border-inline-start: 1px solid var(--border); padding-inline-start: var(--space-4); }
+}
+
+@media (max-width: 47.999rem) {
+  .site-nav__links { flex-wrap: wrap; justify-content: center; }
+  .site-nav--ready .site-nav__menu { display: inline-flex; border-inline-start: 1px solid var(--border); }
+  .site-nav--ready .site-nav__links {
+    position: absolute;
+    inset: calc(100% + var(--space-8)) 0 auto;
+    display: none;
+    flex-direction: column;
+    padding: var(--space-8);
+    background: var(--surface);
+    border: 1px solid var(--muted);
+  }
+  .site-nav--open .site-nav__links { display: flex; }
+  .site-nav__links a { display: flex; }
+}
