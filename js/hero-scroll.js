@@ -26,6 +26,7 @@ function draw() {
   if (target !== position) schedule();
 }
 function schedule() { frame ??= requestAnimationFrame(draw); }
+document.addEventListener('loader:start', () => { started = false; schedule(); });
 document.addEventListener('loader:done', () => { started = true; schedule(); });
 addEventListener('scroll', schedule, { passive: true });
 addEventListener('resize', schedule);

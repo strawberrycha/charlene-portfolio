@@ -77,8 +77,8 @@ export function startGlyphBackground(hero) {
     if (!bounds.width || !bounds.height) return;
     font = `${fontSize}px ${style.getPropertyValue('--font-mono').trim()}`;
     const ratio = Math.min(devicePixelRatio || 1, 2);
-    const width = bounds.width;
-    const height = bounds.height;
+    const width = canvas.clientWidth || bounds.width;
+    const height = canvas.clientHeight || bounds.height;
     const tileW = Math.ceil((coarse.matches ? 12 : fontSize * 0.6) * ratio);
     const tileH = Math.ceil((coarse.matches ? 17 : 15) * ratio);
     const stepX = tileW / ratio;
@@ -215,7 +215,7 @@ export function startGlyphBackground(hero) {
 
   function localPoint(event) {
     const bounds = canvas.getBoundingClientRect();
-    return { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+    return { x: (event.clientX - bounds.left) * canvas.clientWidth / bounds.width, y: (event.clientY - bounds.top) * canvas.clientHeight / bounds.height };
   }
 
   hero.addEventListener('pointermove', (event) => {
