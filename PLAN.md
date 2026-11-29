@@ -42,6 +42,7 @@
   - [x] Refine the command palette as a translucent editorial overlay while preserving keyboard navigation.
   - [x] Refine the compact playback dock and preserve reachable specialties on short and narrow screens.
   - [x] Verify all six requested widths in both themes, loader hand-off, keyboard controls, reduced motion, no-JavaScript readability, and the desktop interaction frame sample.
+  - [x] Remove the desktop nav shortcut hint and frame around the strawberry.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.

@@ -564,3 +564,5 @@ html[data-loader] .nav-veil { visibility: hidden; }
   .command-palette[open] { animation: palette-in 240ms var(--ease-motion); }
 }
 @keyframes palette-in { from { opacity: 0; translate: 0 -8px; } }
+
+.site-nav .site-nav__logo { border: 0; background: transparent; }

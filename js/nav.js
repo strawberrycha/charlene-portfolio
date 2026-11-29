@@ -29,7 +29,7 @@ function setMenu(open, restoreFocus = false) {
 }
 nav.querySelector('[data-drawer-command]').addEventListener('click', () => {
   setMenu(false, true);
-  nav.querySelector('[data-command-hint]').click();
+  document.querySelector('[data-quick-jump]').click();
 });
 nav.classList.add('site-nav--ready');
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));

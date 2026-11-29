@@ -2,7 +2,6 @@ const dialog = document.querySelector('#command-palette');
 const search = dialog.querySelector('input');
 const list = dialog.querySelector('[role="listbox"]');
 const empty = dialog.querySelector('#command-empty');
-const hint = document.querySelector('[data-command-hint]');
 const theme = document.querySelector('[data-theme-toggle]');
 const music = document.querySelector('[data-music]');
 let results = [];
@@ -85,11 +84,9 @@ function move(direction) {
 const quickJump = document.querySelector('[data-quick-jump]');
 quickJump.hidden = false;
 quickJump.addEventListener('click', open);
-hint.hidden = false;
-hint.addEventListener('click', open);
 dialog.querySelector('[data-command-close]').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
-  const focusTarget = destination || (returnFocus instanceof HTMLElement && returnFocus !== document.body ? returnFocus : (hint.offsetWidth ? hint : document.querySelector('[data-menu-toggle]')));
+  const focusTarget = destination || (returnFocus instanceof HTMLElement && returnFocus !== document.body ? returnFocus : quickJump);
   focusTarget.focus({ preventScroll: true });
 });
 search.addEventListener('input', render);
