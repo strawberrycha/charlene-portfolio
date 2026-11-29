@@ -256,3 +256,44 @@
   .hero__portrait { inline-size: min(16.5rem, 72vw); }
   .hero__specialties { padding-block: var(--space-8); }
 }
+
+.portrait__stage {
+  transform: perspective(750px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 220ms var(--ease-motion);
+}
+
+.portrait--peek .portrait__stage { transition: none; }
+
+.portrait__lens {
+  position: absolute;
+  left: var(--reveal-x, 50%);
+  top: var(--reveal-y, 35%);
+  inline-size: 56%;
+  aspect-ratio: 1;
+  border: 1px solid var(--accent-text);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-hover);
+}
+
+.portrait--peek:not(.portrait--full) .portrait__lens { opacity: 0.65; }
+.portrait__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-block-size: 32px;
+  padding-inline: var(--space-8);
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.portrait__toggle:hover, .portrait__toggle[aria-pressed="true"] { background: var(--nav-active); }
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait__stage { transform: none; transition: none; }
+  .portrait__lens { display: none; }
+}

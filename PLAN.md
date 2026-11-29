@@ -26,6 +26,7 @@
   - [x] Add the skills marquee with pause and reduced-motion support.
   - [x] Add the keyboard-accessible command palette.
   - [x] Verify the Home layout, keyboard and touch interactions, and motion fallbacks in Chrome.
+  - [x] Add the pink-side spotlight, lens ring, subtle tilt, and keyboard pill.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.
