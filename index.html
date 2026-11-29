@@ -12,11 +12,28 @@
         ? theme
         : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       root.dataset.loader = 'pending';
-      try {
-        if (sessionStorage.getItem('cha-loader-seen') === '1') delete root.dataset.loader;
-      } catch {}
+      (() => {
+        let watchdog;
+        function armLoaderFallback() {
+          clearTimeout(watchdog);
+          watchdog = setTimeout(() => {
+            if (root.dataset.loader !== 'pending') return;
+            document.querySelector('.loader')?.remove();
+            const main = document.querySelector('main');
+            if (main) main.inert = false;
+            delete root.dataset.loader;
+            document.dispatchEvent(new Event('loader:done'));
+          }, 5000);
+        }
+        document.addEventListener('loader:start', armLoaderFallback);
+        document.addEventListener('loader:done', () => clearTimeout(watchdog));
+        window.addEventListener('pageshow', ({ persisted }) => {
+          if (persisted && root.dataset.loader === 'pending') armLoaderFallback();
+        });
+        window.addEventListener('pagehide', () => clearTimeout(watchdog));
+        armLoaderFallback();
+      })();
     </script>
-    <link rel="preload" href="./assets/brand/logo.svg" as="image" type="image/svg+xml">
     <link rel="icon" href="./assets/brand/logo.png" type="image/png" sizes="512x512">
     <link rel="icon" href="./assets/brand/logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./css/tokens.css">
@@ -36,8 +53,28 @@
       <div class="loader__center">
         <div class="loader__art" aria-hidden="true">
           <div class="loader__logo">
-            <img class="loader__logo-ghost" src="./assets/brand/logo.svg" alt="" aria-hidden="true" width="120" height="120">
-            <img class="loader__logo-color" src="./assets/brand/logo.svg" alt="" aria-hidden="true" width="120" height="120">
+            <svg class="loader__logo-ghost" viewBox="0 0 960 960" shape-rendering="crispEdges" aria-hidden="true">
+              <defs><g id="loader-strawberry">
+                <rect x="195" y="328" width="231" height="83" fill="var(--logo-berry)"/>
+                <rect x="533" y="328" width="228" height="83" fill="var(--logo-berry)"/>
+                <rect x="116" y="411" width="727" height="227" fill="var(--logo-berry)"/>
+                <rect x="195" y="638" width="569" height="110" fill="var(--logo-berry)"/>
+                <rect x="278" y="748" width="402" height="105" fill="var(--logo-berry)"/>
+                <rect x="360" y="853" width="238" height="83" fill="var(--logo-berry)"/>
+                <rect x="424" y="24" width="111" height="119" fill="var(--logo-leaf)"/>
+                <rect x="217" y="143" width="527" height="109" fill="var(--logo-leaf)"/>
+                <rect x="324" y="252" width="312" height="76" fill="var(--logo-leaf)"/>
+                <rect x="426" y="328" width="107" height="83" fill="var(--logo-leaf)"/>
+                <rect x="283" y="475" width="80" height="83" fill="var(--logo-seed)"/>
+                <rect x="592" y="475" width="81" height="83" fill="var(--logo-seed)"/>
+                <rect x="411" y="621" width="81" height="83" fill="var(--logo-seed)"/>
+                <rect x="526" y="738" width="81" height="84" fill="var(--logo-seed)"/>
+              </g></defs>
+              <use href="#loader-strawberry"/>
+            </svg>
+            <svg class="loader__logo-color" viewBox="0 0 960 960" shape-rendering="crispEdges" aria-hidden="true">
+              <use href="#loader-strawberry"/>
+            </svg>
           </div>
         </div>
         <p class="loader__label" id="loading-label">PORTFOLIO LOADING</p>

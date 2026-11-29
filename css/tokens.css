@@ -13,6 +13,9 @@ html[data-theme="light"] {
   --soft-pink: #FFC2D6;
   --cream: #FFF5E8;
   --leaf: #798836;
+  --logo-berry: #E8336F;
+  --logo-leaf: #798836;
+  --logo-seed: #FFF5E8;
   --space-4: 4px;
   --space-8: 8px;
   --space-16: 16px;
@@ -44,6 +47,7 @@ html[data-theme="dark"] {
   --accent-text: #FF5C93;
   --accent-fill: #FF5C93;
   --loader-fill: var(--accent-fill);
+  --logo-berry: #FF5C93;
   --error: #FF8A80;
   --font-display: var(--font-display-dark);
   --font-display-weight: 400;

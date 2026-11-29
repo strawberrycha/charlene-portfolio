@@ -72,7 +72,7 @@ html[data-loader] .loader {
   aspect-ratio: 1;
 }
 
-.loader__logo img {
+.loader__logo svg {
   display: block;
   inline-size: 100%;
   block-size: 100%;
@@ -80,7 +80,7 @@ html[data-loader] .loader {
 }
 
 .loader__logo-ghost {
-  opacity: 0.14;
+  opacity: 0.24;
 }
 
 .loader__logo-color {
@@ -193,7 +193,7 @@ html[data-loader] .loader {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .loader__logo-ghost { visibility: hidden; }
+  .loader__logo-ghost { opacity: 0; }
   .loader__logo-color { clip-path: none; }
   .loader[data-ready] .loader__logo { animation: none; }
   .loader .loader__stage span:nth-child(n) { opacity: 0; transition: none; }

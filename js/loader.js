@@ -3,28 +3,31 @@ import './theme.js';
 const root = document.documentElement;
 const loader = document.querySelector('.loader');
 
-if (root.dataset.loader === 'pending') {
-  showLoader();
-} else {
-  loader.remove();
-}
+let cancelRun;
+
+if (root.dataset.loader === 'pending') showLoader();
+window.addEventListener('pageshow', ({ persisted }) => {
+  if (persisted) showLoader();
+});
+window.addEventListener('pagehide', () => cancelRun?.());
 
 function showLoader() {
+  cancelRun?.();
   const main = document.querySelector('main');
   const skip = loader.querySelector('button');
   const progress = loader.querySelector('[role="progressbar"]');
   const live = document.querySelector('#loading-status');
   const startedAt = performance.now();
-  const exitDuration = parseFloat(getComputedStyle(loader).getPropertyValue('--duration-exit'));
   const events = new AbortController();
   const options = { signal: events.signal };
   let exiting = false;
 
-  try {
-    sessionStorage.setItem('cha-loader-seen', '1');
-  } catch {
-    // The loader can always finish without storage.
-  }
+  let removal;
+  root.dataset.loader = 'pending';
+  live.textContent = '';
+  document.body.prepend(loader);
+  const exitDuration = parseFloat(getComputedStyle(loader).getPropertyValue('--duration-exit'));
+  document.dispatchEvent(new Event('loader:start'));
 
   main.inert = true;
   loader.classList.add('loader--active');
@@ -57,18 +60,16 @@ function showLoader() {
     ['400', style.getPropertyValue('--font-body'), 'Portfolio Pause animation'],
     [style.getPropertyValue('--font-display-weight'), style.getPropertyValue('--font-display'), 'Charlene Mae Tibor Adille']
   ];
-  Promise.allSettled([
-    loader.querySelector('img').decode(),
-    ...fonts.map(([weight, family, sample]) =>
-      document.fonts.load(`${weight.trim()} 16px ${family.trim()}`, sample)
-    )
-  ]).then(() => { assetsReady = true; });
+  Promise.allSettled(fonts.map(([weight, family, sample]) =>
+    document.fonts.load(`${weight.trim()} 16px ${family.trim()}`, sample)
+  )).then(() => { assetsReady = true; });
 
   const earliestExit = setTimeout(() => {
     if (assetsReady) exit();
   }, exitAt);
   const deadline = setTimeout(exit, 5000 - exitDuration);
   frame = requestAnimationFrame(update);
+  cancelRun = reset;
 
   function update(now) {
     const elapsed = now - startedAt;
@@ -113,12 +114,31 @@ function showLoader() {
     root.dataset.loader = 'leaving';
     document.dispatchEvent(new Event('loader:done'));
 
-    setTimeout(() => {
-      loader.remove();
-      delete root.dataset.loader;
-      main.inert = false;
+    removal = setTimeout(() => {
+      reset();
       document.querySelector('#home').focus({ preventScroll: true });
       live.textContent = 'Loading complete';
     }, exitDuration);
+  }
+
+  function reset() {
+    events.abort();
+    clearTimeout(earliestExit);
+    clearTimeout(deadline);
+    clearTimeout(removal);
+    cancelAnimationFrame(frame);
+    loader.remove();
+    loader.inert = false;
+    loader.classList.remove('loader--active', 'loader--leaving');
+    delete loader.dataset.ready;
+    delete loader.dataset.stage;
+    loader.style.removeProperty('--progress');
+    loader.style.removeProperty('--logo-inset');
+    progress.setAttribute('aria-valuenow', '0');
+    label.textContent = 'PORTFOLIO LOADING';
+    percentage.textContent = '000%';
+    delete root.dataset.loader;
+    main.inert = false;
+    cancelRun = undefined;
   }
 }

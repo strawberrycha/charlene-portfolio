@@ -30,7 +30,7 @@ Use a pink-dominant strawberry palette with white and black. Define all tokens i
 - Cream (`--cream`) is `#FFF5E8`.
 - Leaf (`--leaf`) is `#798836` and is reserved for the loader ready marker.
 
-Reserve brand crimson `#BF0A3F` for brand use. Feedback states use dedicated semantic colors. Errors use `--error` with an icon and plain text. Verify actual foreground and background pairs for WCAG 2.2 AA, especially on accent fills and behind text over media.
+Use brand crimson `#BF0A3F` as the light-mode accent-text token. Feedback states use dedicated semantic colors. Errors use `--error` with an icon and plain text. Verify actual foreground and background pairs for WCAG 2.2 AA, especially on accent fills and behind text over media.
 
 ## Spacing, shape, and motion
 
@@ -51,9 +51,21 @@ The bundled Latin and Latin Extended subsets use relative URLs and swap on load.
 
 ## Loading screen
 
-Preload the transparent strawberry SVG. Center the logo, label, progress bar, and decorative status row as one group. The bar advances in 40 steps and the logo ripens from the bottom up in 10 steps. Use the leaf token for the 6 px ready marker and the normal text token for its label.
+Render the strawberry as an inline SVG so its colors follow the current theme. The full-color layers sit over a 24% ghost layer. Center the logo, label, progress bar, and decorative status row as one group. The bar advances in 40 steps and the logo ripens from the bottom up in 10 steps. Use the leaf token for the 6 px ready marker and the normal text token for its label.
 
 Fade in from 0 to 250 ms. Advance progress from 250 to 3350 ms, then show the ready state for 300 ms. Start the glyph reveal as the 350 ms exit begins at 3650 ms. The normal total is 4 seconds, with a 5-second safety cap if assets are slow. For reduced motion, show the full logo and a static “Design” status word and fade out in place.
+
+### Logo colors
+
+| Token | Light | Dark |
+| --- | --- | --- |
+| `--logo-berry` | `#E8336F` | `#FF5C93` |
+| `--logo-leaf` | `#798836` | `#798836` |
+| `--logo-seed` | `#FFF5E8` | `#FFF5E8` |
+
+The transparent favicon files use the dark-mode palette in both themes.
+
+The loader plays on every full load, reload, and back/forward cache restore. SKIP and Escape dismiss the current run. If the loader cannot start, a watchdog removes the scroll lock and releases the glyph intro.
 
 ## Hero background
 

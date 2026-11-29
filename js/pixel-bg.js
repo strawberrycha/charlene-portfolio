@@ -242,12 +242,17 @@ export function startGlyphBackground(hero) {
     schedule();
   });
 
-  if (waitingForLoader) {
-    document.addEventListener('loader:done', () => {
-      waitingForLoader = false;
-      schedule();
-    }, { once: true });
-  }
+  document.addEventListener('loader:start', () => {
+    waitingForLoader = true;
+    paused = false;
+    age = 0;
+    rowOffset = 0;
+    reset();
+  });
+  document.addEventListener('loader:done', () => {
+    waitingForLoader = false;
+    schedule();
+  });
 
   new ResizeObserver(reset).observe(canvas);
   new IntersectionObserver(([entry]) => {
