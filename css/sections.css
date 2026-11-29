@@ -327,3 +327,33 @@
 @media (max-width: 63.999rem) {
   .hero { padding-bottom: var(--space-64); }
 }
+.hero--queued .hero__content { visibility: hidden; }
+.hero__content .hero__eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font: 400 0.7rem/1.5 var(--font-mono);
+  letter-spacing: 0.17em;
+}
+.hero__content h1 {
+  font: italic 400 clamp(3.5rem, 10vw, 8rem)/0.92 var(--font-display);
+  letter-spacing: -0.042em;
+}
+.hero__content h1 span {
+  background: linear-gradient(100deg, var(--accent-text), var(--accent-text));
+  background-clip: text;
+  color: transparent;
+}
+html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-gradient); }
+.hero__actions .hero-button { padding: 12px clamp(13px, 2vw, 28px); font-weight: 500; }
+.hero__actions .hero-button:hover { scale: 1.05; }
+.hero .hero__socials a, .hero__quick-jump { color: var(--muted); font-size: 0.75rem; }
+.hero .hero__socials a:not([aria-disabled]):hover, .hero__quick-jump:hover { color: var(--text); }
+.hero__quick-jump {
+  display: inline-flex; gap: var(--space-4); align-items: center; padding: var(--space-4);
+  min-block-size: 28px; border: 0; background: transparent; cursor: pointer;
+}
+.hero__quick-jump[hidden] { display: none; }
+.hero__quick-jump kbd { font-family: var(--font-mono); }
+.hero__scroll { color: var(--muted); font-size: 10px; letter-spacing: 0.25em; text-decoration: none; }
+
+@media (prefers-reduced-motion: reduce) { .hero__actions .hero-button:hover { scale: 1; } }

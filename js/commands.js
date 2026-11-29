@@ -82,6 +82,9 @@ function move(direction) {
   }
 }
 
+const quickJump = document.querySelector('[data-quick-jump]');
+quickJump.hidden = false;
+quickJump.addEventListener('click', open);
 hint.hidden = false;
 hint.addEventListener('click', open);
 dialog.querySelector('[data-command-close]').addEventListener('click', () => dialog.close());

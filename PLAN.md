@@ -32,6 +32,7 @@
   - [x] Verify the revised Home in both themes at 375, 768, and 1440 px, including reload, keyboard, touch, and reduced-motion behavior.
   - [x] Install the new fonts, neutral palette, anchor easing, and circular theme transition.
   - [x] Refine the strawberry navigation, backdrop, and pointer-specific magnetic strengths.
+  - [x] Add the editorial heading, loader-triggered entrance, and Quick Jump.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.
