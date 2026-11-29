@@ -548,3 +548,19 @@ html[data-loader] .nav-veil { visibility: hidden; }
 }
 .back-to-top[hidden], html[data-loader] .back-to-top { display: none; }
 .back-to-top:hover { background: var(--nav-active); color: var(--text); }
+
+.command-palette {
+  margin-block-start: min(14vh, 7rem);
+  border-radius: 1.25rem;
+  box-shadow: 0 25px 70px color-mix(in srgb, var(--on-accent) 39%, transparent);
+  padding: var(--space-24);
+}
+.command-palette::backdrop { backdrop-filter: blur(8px); }
+.command-palette h2 { font: italic 400 2rem/1 var(--font-display); }
+.command-palette input { border-radius: 0.55rem; padding: 12px; }
+.command-palette li { border-radius: 0.55rem; padding-inline: var(--space-16); }
+.command-palette li[aria-selected="true"] { box-shadow: inset 2px 0 var(--accent-text); }
+@media (prefers-reduced-motion: no-preference) {
+  .command-palette[open] { animation: palette-in 240ms var(--ease-motion); }
+}
+@keyframes palette-in { from { opacity: 0; translate: 0 -8px; } }
