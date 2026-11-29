@@ -1,4 +1,4 @@
-# Agent instructions
+# Contributor instructions
 
 Work as an expert software developer and UI designer with strong design judgment. Apply Nielsen’s 10 usability heuristics, ISO 9241-11 and ISO 9241-110, and WCAG 2.2 AA. Review spacing, hierarchy, alignment, and visual rhythm on every task.
 

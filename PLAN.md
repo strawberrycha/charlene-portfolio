@@ -1,7 +1,7 @@
 # Portfolio plan
 
 - [x] Phase 0 — Setup
-  - [x] Scaffold the project and document the design and agent workflow.
+  - [x] Scaffold the project and document the design and contributor workflow.
   - [x] Copy, organize, and verify the supplied project assets.
   - [x] Bundle and verify Chaevia's display, body, and mono font files.
   - [x] Confirm the loading-screen photo is optional. Keep the wireframe folder for the future reference.
@@ -17,7 +17,7 @@
   - [x] Check hero spacing, hierarchy, and animation at 375, 768, and 1440 px in both themes. Verify pointer, touch, pause, reduced motion, and the plain background fallback.
   - [x] Add the floating navigation and persistent theme toggle.
   - [x] Build the home headline, actions, socials, and specialties.
-  - [x] Add both portrait cutouts and the pointer, touch, and keyboard Hush reveal.
+  - [x] Prepare the pink upper-body cutout and the larger studio cutout with a softened shoulder edge.
   - [x] Add user-initiated generated ambient music and a live audio meter.
   - [x] Recolor the glyph atlas with theme-specific pinks and occasional green flashes.
   - [x] Add the scroll progress bar.

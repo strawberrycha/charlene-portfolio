@@ -92,7 +92,7 @@
 }
 
 .hero__content h1 span { color: var(--accent-text); }
-.hero__portrait { position: relative; inline-size: clamp(12rem, 32svh, 22rem); max-inline-size: 100%; }
+.hero__portrait { position: relative; inline-size: clamp(15rem, 41svh, 28rem); max-inline-size: 100%; }
 .hero__portrait img { display: block; width: 100%; height: auto; }
 .hero__content .hero__name {
   margin: 0;
@@ -186,7 +186,7 @@
     radial-gradient(circle at var(--trail-x, 50%) var(--trail-y, 35%), color-mix(in srgb, currentColor 35%, transparent) 5%, transparent 25%);
 }
 
-.portrait__spotlight img { transform: translateY(-5%) scale(0.91, 0.90); transform-origin: top center; }
+.portrait__spotlight img { transform: translate(-10%, 4%) scale(1.18); transform-origin: top center; }
 .portrait--peek .portrait__silhouette, .portrait--full .portrait__silhouette { opacity: 1; }
 .portrait--full .portrait__spotlight { mask-image: none; }
 
@@ -253,6 +253,6 @@
     padding-block: calc(var(--space-64) + var(--space-16)) calc(var(--space-48) + var(--space-8));
   }
   .hero__content { gap: var(--space-8); }
-  .hero__portrait { inline-size: min(13rem, 62vw); }
+  .hero__portrait { inline-size: min(16.5rem, 72vw); }
   .hero__specialties { padding-block: var(--space-8); }
 }
