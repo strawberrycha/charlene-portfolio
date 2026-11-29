@@ -11,6 +11,7 @@ html[data-theme="light"] {
   --loader-fill: var(--accent-text);
   --error: #C4201A;
   --nav-active: var(--soft-pink);
+  --on-accent: #0B0508;
   --soft-pink: #FFC2D6;
   --cream: #FFF5E8;
   --leaf: #798836;
