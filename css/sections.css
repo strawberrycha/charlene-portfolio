@@ -610,3 +610,20 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 .hero__specialties li {
   text-shadow: 0 0 5px var(--bg);
 }
+
+.hero > .hero__motion {
+  position: absolute;
+  inset: auto 16px 86px auto;
+  padding: 6px 0;
+  min-block-size: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 400 10px/1.4 var(--font-mono);
+  letter-spacing: 0.16em;
+  text-decoration: none;
+}
+.hero > .hero__motion:hover { color: var(--text); }
+@media (max-width: 74.999rem), (max-height: 719px) {
+  .hero > .hero__motion { position: static; }
+}
