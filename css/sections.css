@@ -482,3 +482,26 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 .hero .hero__socials :is(a,button) { color: var(--muted); font-size: 0.75rem; }
 .hero .hero__socials :is(a,button):hover { color: var(--text); }
 .link-toast { inset: auto var(--space-16) var(--space-16) auto; }
+
+.hero__portrait { inline-size: auto; }
+.portrait__stage {
+  inline-size: clamp(180px, 36svh, 440px);
+  aspect-ratio: 1;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  backdrop-filter: none;
+  transform: none;
+  transition: none;
+  overflow: visible;
+}
+.portrait__stage::before, .portrait::before { content: none; }
+.portrait__stage > img, .portrait__spotlight > img { inset: 0; }
+.portrait__silhouette { mask-position: center; mask-size: 100% 100%; }
+.portrait__spotlight {
+  mask-image: radial-gradient(circle at var(--reveal-x, 50%) var(--reveal-y, 50%),
+    currentColor 0 calc(var(--reveal-radius, 0px) * 0.65), transparent var(--reveal-radius, 0px));
+}
+.portrait--full .portrait__spotlight { mask-image: none; }
+.portrait__note { position: static; inline-size: auto; text-align: center; margin-block-start: 0; }
+@media (prefers-reduced-motion: reduce) { .portrait__spotlight { mask-image: none; } }

@@ -45,6 +45,7 @@
   - [x] Remove the desktop nav shortcut hint and frame around the strawberry.
   - [x] Refine the hero action pills and plain quick links, with a LinkedIn availability message.
   - [x] Coordinate the centered theme reveal, fallback, saved choice, and mode toast.
+  - [x] Float the portrait and use an alpha-clipped, debounced pink spotlight with a keyboard toggle.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.
