@@ -58,6 +58,7 @@
     <script type="module" src="./js/entrance.js"></script>
     <script type="module" src="./js/hero-scroll.js"></script>
     <script type="module" src="./js/back-to-top.js"></script>
+    <script type="module" src="./js/keyboard.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -104,6 +105,17 @@
       </div>
     </div>
     <div class="visually-hidden" id="loading-status" aria-live="polite"></div>
+    <div class="keyboard-skip" aria-label="Quick jump" hidden>
+      <span>Quick Jump (Tab + Enter)</span>
+        <button type="button" data-key-jump="0">Home</button>
+        <button type="button" data-key-jump="1">Projects</button>
+        <button type="button" data-key-jump="2">Tech Stack</button>
+        <button type="button" data-key-jump="3">Highlights</button>
+        <button type="button" data-key-jump="4">Gallery</button>
+        <button type="button" data-key-jump="5">Credentials</button>
+        <button type="button" data-key-jump="6">Resume</button>
+      <button type="button" data-key-open>All Shortcuts (?)</button>
+    </div>
     <button class="nav-veil" type="button" tabindex="-1" aria-hidden="true" hidden></button>
     <nav class="site-nav" aria-label="Portfolio">
       <a class="site-nav__logo" href="#home" aria-label="Home"><img src="./assets/brand/logo.svg" alt="" width="34" height="34"></a>
@@ -169,6 +181,10 @@
             <li><button class="hero__quick-jump" type="button" data-quick-jump hidden><kbd>Ctrl K</kbd> Quick Jump</button></li>
           </ul>
         </div>
+        <button class="keyboard-launcher" type="button" data-key-open hidden>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1m-12 3h12"/></svg>
+          <span>Keyboard Nav</span><kbd>Tab / ?</kbd>
+        </button>
         <a class="hero__scroll" href="#projects">SCROLL</a>
         <div class="hero__playback" aria-label="Playback controls" role="group">
           <button class="hero__motion" type="button" data-motion-toggle aria-label="Pause background animation" aria-pressed="false" hidden>
@@ -232,5 +248,29 @@
     <output class="theme-toast" id="theme-toast" aria-live="polite"></output>
     <a class="back-to-top" href="#home" hidden><span aria-hidden="true">↑</span><span class="visually-hidden">Back to top</span></a>
     <output class="theme-toast link-toast" id="link-toast" aria-live="polite"></output>
+    <div class="keyboard-status" aria-label="Keyboard status" hidden>
+      <strong data-key-section></strong><span data-key-focus></span><kbd>Tab · [ / ]</kbd>
+      <button type="button" data-key-open>Shortcuts</button>
+    </div>
+    <dialog class="keyboard-help" id="keyboard-help" aria-labelledby="keyboard-title">
+      <header><h2 id="keyboard-title">Keyboard shortcuts</h2><button type="button" data-key-close aria-label="Close keyboard shortcuts">Close</button></header>
+      <div class="keyboard-help__sections">
+        <button type="button" data-key-jump="0"><span>Home</span><kbd>Alt 0</kbd></button>
+        <button type="button" data-key-jump="1"><span>Projects</span><kbd>Alt 1</kbd></button>
+        <button type="button" data-key-jump="2"><span>Tech Stack</span><kbd>Alt 2</kbd></button>
+        <button type="button" data-key-jump="3"><span>Highlights</span><kbd>Alt 3</kbd></button>
+        <button type="button" data-key-jump="4"><span>Gallery</span><kbd>Alt 4</kbd></button>
+        <button type="button" data-key-jump="5"><span>Credentials</span><kbd>Alt 5</kbd></button>
+        <button type="button" data-key-jump="6"><span>Resume</span><kbd>Alt 6</kbd></button>
+      </div>
+      <dl>
+        <div><dt>Tab / Shift Tab</dt><dd>Move focus forward or back</dd></div>
+        <div><dt>Enter / Space</dt><dd>Activate a focused control</dd></div>
+        <div><dt>Arrow keys</dt><dd>Move within command results</dd></div>
+        <div><dt>[ / ]</dt><dd>Previous or next section</dd></div>
+        <div><dt>Ctrl K / ⌘K</dt><dd>Open the command palette</dd></div>
+        <div><dt>? / Esc</dt><dd>Open help or dismiss an open dialog</dd></div>
+      </dl>
+    </dialog>
   </body>
 </html>
