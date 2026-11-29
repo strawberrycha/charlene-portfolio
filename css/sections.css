@@ -635,3 +635,25 @@ html[data-loader] .hero__playback { visibility: hidden; }
   .home-shell > .hero__specialties { inset: auto; }
   .hero { gap: 6px; }
 }
+
+.hero__playback:has(.record-dock) { padding: 4px; }
+.record-dock { inline-size: 228px; justify-content: space-between; gap: 7px; padding: 1px 5px; }
+.record-art { inline-size: 72px; block-size: 40px; }
+.record-disc, .record-sleeve { inline-size: 40px; block-size: 40px; }
+.record-sleeve img { width: 23px; height: 23px; }
+.record-disc {
+  inset-inline-start: 11px;
+  border-color: var(--muted);
+  background:
+    conic-gradient(from 15deg, transparent 14%, color-mix(in srgb, var(--surface) 15%, transparent) 22%, transparent 30%, transparent 61%, color-mix(in srgb, var(--surface) 12%, transparent) 67%, transparent 74%),
+    repeating-radial-gradient(circle, var(--disc) 0 2px, color-mix(in srgb, var(--disc) 85%, var(--muted)) 2px 3px);
+  transition: translate 500ms var(--ease-motion);
+}
+.record-disc span { inline-size: 14px; block-size: 14px; }
+.record-disc span::after { content: ""; width: 3px; height: 3px; border-radius: 50%; background: var(--disc); }
+.record-dock--playing .record-disc { translate: 17px 0; transform: none; animation: record-turn 3s linear infinite; }
+.record-dock--playing .record-disc span { animation: none; }
+.record-copy { font-size: 0.71rem; }
+.record-copy span { font-size: 0.63rem; }
+.hero__playback .music { inline-size: 32px; min-block-size: 32px; flex: none; }
+@media (prefers-reduced-motion: reduce) { .record-disc, .record-dock--playing .record-disc { animation: none; transition: none; } }

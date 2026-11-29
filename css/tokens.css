@@ -14,6 +14,7 @@ html[data-theme="light"] {
   --pill-ring: linear-gradient(115deg, var(--accent-fill), var(--soft-pink) 72%, var(--logo-leaf));
   --nav-active: var(--soft-pink);
   --on-accent: #0B0508;
+  --disc: #523D4E;
   --accent-soft: #FFB3CB;
   --accent: #FF5C93;
   --accent-deep: #E8336F;
@@ -53,6 +54,7 @@ html[data-theme="light"] {
 html[data-theme="dark"] {
   color-scheme: dark;
   --leaf: #A3B84A;
+  --disc: #382735;
   --nav-active: color-mix(in srgb, var(--accent-fill) 21%, var(--surface));
   --bg: #0A0809;
   --surface: #141011;
