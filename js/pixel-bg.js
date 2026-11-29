@@ -52,9 +52,9 @@ export function startGlyphBackground(hero) {
     const { stepX, stepY, tileW, tileH, baseOpacity } = metrics;
     const spark = sparks.get(index);
     const reveal = reduced.matches ? 1 : clamp((age - revealAt) / 0.28);
-    const breeze = Math.sin(x * 0.019 + y * 0.012 - age * 0.63)
-      * Math.cos(y * 0.021 - x * 0.008 + age * 0.36);
-    const pulse = Math.sin(age * 1.8 + phase);
+    const breeze = Math.sin(x * 0.019 + y * 0.012 - age * 0.315)
+      * Math.cos(y * 0.021 - x * 0.008 + age * 0.18);
+    const pulse = Math.sin(age * 0.9 + phase);
     const activity = spark ? clamp((spark.until - age) / spark.duration) ** 1.7 : 0;
     const rest = filled ? baseOpacity * (0.86 + breeze * 0.21 + pulse * 0.12) : 0;
     const intensity = clamp((rest + activity * (spark?.strength || 0)) * reveal * edge);
@@ -161,7 +161,7 @@ export function startGlyphBackground(hero) {
         const cell = cells[index];
         const falloff = clamp(1 - Math.hypot(cell.x - pointer.x, cell.y - pointer.y) / radius);
         if (Math.random() < falloff ** 2 * (2 + pointer.speed * 10) * elapsed) {
-          ignite(index, 0.12 + falloff * 0.28, 0.28 + falloff * 0.25);
+          ignite(index, 0.08 + falloff * 0.16, 0.45 + falloff * 0.4);
         }
       }
     }
@@ -178,9 +178,9 @@ export function startGlyphBackground(hero) {
           walker.steps = 0;
           break;
         }
-        ignite(cell, walker.branch ? 0.36 : 0.62, 0.65);
+        ignite(cell, walker.branch ? 0.29 : 0.53, 1.04);
         walker.steps--;
-        walker.next += 0.018;
+        walker.next += 0.030;
         if (!walker.branch && walker.steps > 3 && walkers.length < 32 && Math.random() < 0.25) {
           walkers.push({
             ...walker, row: walker.row + (Math.random() < 0.5 ? -1 : 1),
@@ -199,9 +199,9 @@ export function startGlyphBackground(hero) {
     previous = now;
     age += elapsed;
     if (age >= introDuration) {
-      const events = cells.length * elapsed * 0.075;
+      const events = cells.length * elapsed * 0.045;
       for (let event = 0; event < Math.floor(events + Math.random()); event++) {
-        ignite(Math.floor(Math.random() * cells.length), 0.18 + Math.random() * 0.24, 0.55);
+        ignite(Math.floor(Math.random() * cells.length), 0.18 + Math.random() * 0.24, 0.88);
       }
       wakePointer(elapsed);
       moveWalkers();
@@ -240,11 +240,11 @@ export function startGlyphBackground(hero) {
     const row = Math.floor(y / metrics.stepY);
     const index = indexAt(column, row);
     if (index < 0) return;
-    ignite(index, 0.75, 0.8);
+    ignite(index, 0.66, 1.28);
     for (const direction of [-1, 1]) {
       if (walkers.length >= 32) break;
       walkers.push({
-        column, row, direction, next: age + 0.018, branch: false,
+        column, row, direction, next: age + 0.030, branch: false,
         steps: Math.min(26, Math.max(8, Math.round(metrics.columns * 0.23)))
       });
     }
