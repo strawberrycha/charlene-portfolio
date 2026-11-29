@@ -36,6 +36,7 @@
   - [x] Build the framed portrait and an exactly aligned, luminance-mapped pink reveal.
   - [x] Use muted glyphs, strawberry flashes, the horizon beam, and reduced-motion-aware scroll pass-through.
   - [x] Apply the strawberry gradient to the transform-based scroll indicator.
+  - [x] Refine the capped strawberry seed trail with a gentle drifting exit.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Replace sample counts with real portfolio stats.

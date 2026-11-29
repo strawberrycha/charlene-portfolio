@@ -21,9 +21,10 @@ addEventListener('pointermove', event => {
   const seed = seeds[cursor++ % seeds.length];
   seed.getAnimations().forEach(animation => animation.cancel());
   const position = 'translate(' + x + 'px, ' + y + 'px)';
+  const drift = 'translate(' + (x - 5) + 'px, ' + (y + 9) + 'px)';
   seed.animate([
     { transform: position + ' scale(1)', opacity: 0.65 },
-    { transform: position + ' scale(0.3)', opacity: 0 }
-  ], { duration: 420, easing: 'ease-out' });
+    { transform: drift + ' scale(0.25)', opacity: 0 }
+  ], { duration: 510, easing: 'ease-out' });
 }, { passive: true });
 fine.addEventListener('change', () => seeds.forEach(seed => seed.getAnimations().forEach(animation => animation.cancel())));
