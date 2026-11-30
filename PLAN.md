@@ -93,7 +93,7 @@
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
   - [ ] TODO: phone mode revision
-  - [ ] TODO: Full light-mode check.
+  - [x] Verify the Home light mode at four viewport sizes, capture the loader and interactive states, and compare the unchanged dark styling.
   - [ ] Optional: Add a royalty-free recording and its attribution.
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
