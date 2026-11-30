@@ -89,6 +89,7 @@
   - [x] Update the five rotating role phrases and their accessible fallback.
   - [x] Apply the pale pink palette to the light theme and preserve the dark token values.
   - [x] Apply the deeper dusty pink light palette and reduce resting light glyph opacity.
+  - [x] Update the hero actions, background control and scroll cue.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

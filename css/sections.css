@@ -784,3 +784,7 @@ html[data-theme="light"] .portrait__stage::before {
   content: "";
   background: radial-gradient(ellipse, color-mix(in srgb, var(--accent-soft) 12%, transparent), transparent 70%);
 }
+
+.hero .hero__scroll { text-decoration: none; }
+.hero__scroll svg { display: block; margin: 2px auto 0; }
+.hero .hero__scroll:is(:hover, :focus-visible) { color: var(--text); text-decoration: none; }
