@@ -1,6 +1,6 @@
 # Charlene's Portfolio
 
-A one-page portfolio for Charlene Mae Tibor Adille (CHA). The strawberry-inspired design uses a pink-dominant palette with white and black, in light and dark modes.
+Learning IT by building it. A one-page portfolio for Charlene Mae Tibor Adille (CHA). The strawberry-inspired design uses a pink-dominant palette with white and black, in light and dark modes.
 
 The planned section order is Home, Projects, Tech Stack, Highlights, Gallery, Credentials, and Resume. The page uses plain HTML, CSS, and JavaScript with relative resource paths. No build step is required. The loading screen plays on every load, reload, and back/forward cache restore.
 

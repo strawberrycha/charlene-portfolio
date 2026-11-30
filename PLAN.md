@@ -83,6 +83,7 @@
   - [x] Replace the Hush artwork and soften the glyph grid with a shorter pointer wake.
   - [x] Point deployment and share URLs to the Vercel domain root.
   - [x] Update portrait captions, role areas and the Resume city placeholder.
+  - [x] Use the generic IT tagline and regenerate the share card.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

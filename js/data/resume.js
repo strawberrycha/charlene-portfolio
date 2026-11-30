@@ -1,6 +1,6 @@
 export const resume = {
   name: 'Charlene Mae Tibor Adille',
-  role: 'BSIT Student · Data Analytics · Cybersecurity',
+  role: 'BSIT Student · Information Technology',
   school: 'Bicol University Polangui',
   github: '@strawberrycha',
   githubUrl: 'https://github.com/strawberrycha',
