@@ -80,6 +80,7 @@
   - [x] Scatter the glyph wake, smooth speed and presence, and slow character changes.
   - [x] Check both themes at five viewport sizes, loader replay, the two keyboard pause controls, Alt+6, reduced motion, and the no-JavaScript fallback.
   - [x] Add a repeatable check for transparent portrait headroom.
+  - [x] Replace the Hush artwork and soften the glyph grid with a shorter pointer wake.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.

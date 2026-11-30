@@ -2,6 +2,10 @@ const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=<>/?';
 const fontSize = 18;
 const palette = ['--bg-glyph', '--bg-glyph-hot-1', '--bg-glyph-hot-2', '--bg-glyph-leaf', '--accent-deep'];
 const introDuration = 1.4;
+const glyphOpacity = .55;
+const wakeAttack = .28;
+const wakeHold = .12;
+const wakeFade = .55;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const between = (min, max) => min + Math.random() * (max - min);
 const ease = value => value * value * (3 - 2 * value);
@@ -69,11 +73,11 @@ export function startGlyphBackground(hero) {
       : 0;
     const rest = filled ? baseOpacity * (0.86 + breeze * 0.21 + pulse * 0.12) : 0;
     const wake = wakes.get(index);
-    const hover = wake ? wake.strength * ease(clamp((age - wake.start) / .35)) * ease(clamp((wake.end - age) / 1.4)) : 0;
+    const hover = wake ? wake.strength * ease(clamp((age - wake.start) / wakeAttack)) * ease(clamp((wake.end - age) / wakeFade)) : 0;
     const ambient = Math.min(behindText ? 0.14 : spark?.peak ?? 0, spark?.strength ?? 0) * activity;
     const light = Math.max(ambient, Math.min(behindText ? .08 : .50, hover));
-    const baseLevel = Math.round(rest * (1 - Math.max(activity, hover)) * reveal * edge * 128);
-    const flashLevel = Math.round(light * reveal * edge * 128);
+    const baseLevel = Math.round(rest * (1 - Math.max(activity, hover)) * reveal * edge * glyphOpacity * 128);
+    const flashLevel = Math.round(light * reveal * edge * glyphOpacity * 128);
     const color = flashLevel ? (hover > ambient ? wake.color : spark?.color ?? 0) : 0;
     const displayedGlyph = hover > .08 && !behindText ? wake.glyph : glyph;
     const stamp = ((color * 129 + flashLevel) * 129 + baseLevel) * glyphs.length + displayedGlyph;
@@ -233,7 +237,7 @@ export function startGlyphBackground(hero) {
         if (!falloff || chance <= .16 + cell.threshold * .68 + noise) continue;
         wakes.set(index, {
           start: age,
-          end: age + 2.05,
+          end: age + wakeAttack + wakeHold + wakeFade,
           next: age + between(.5, 1),
           glyph: cell.glyph,
           strength: (.24 + .26 * Math.sqrt(falloff)) * (.88 + .12 * sample.stir),
