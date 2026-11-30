@@ -81,6 +81,7 @@
   - [x] Check both themes at five viewport sizes, loader replay, the two keyboard pause controls, Alt+6, reduced motion, and the no-JavaScript fallback.
   - [x] Add a repeatable check for transparent portrait headroom.
   - [x] Replace the Hush artwork and soften the glyph grid with a shorter pointer wake.
+  - [x] Point deployment and share URLs to the Vercel domain root.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
@@ -95,7 +96,7 @@
 - [ ] Phase 8 — Resume
 - [ ] Phase 9 — QA + polish + deploy
   - [x] Commit pending artwork and glyph changes, remove the superseded Hush file, and review ignored files.
-  - [x] Add GitHub Pages metadata and verify the portfolio under the local repository subpath.
-  - [ ] Enable GitHub Pages and verify the production build.
+  - [x] Add GitHub Pages metadata and verify the portfolio under the former local preview subpath.
+  - [ ] Verify the Vercel production build.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.

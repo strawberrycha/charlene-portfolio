@@ -2,21 +2,21 @@
 
 A one-page portfolio for Charlene Mae Tibor Adille (CHA). The strawberry-inspired design uses a pink-dominant palette with white and black, in light and dark modes.
 
-The planned section order is Home, Projects, Tech Stack, Highlights, Gallery, Credentials, and Resume. The page uses plain HTML, CSS, and JavaScript with relative resource paths for GitHub Pages. No build step is required. The loading screen plays on every load, reload, and back/forward cache restore.
+The planned section order is Home, Projects, Tech Stack, Highlights, Gallery, Credentials, and Resume. The page uses plain HTML, CSS, and JavaScript with relative resource paths. No build step is required. The loading screen plays on every load, reload, and back/forward cache restore.
 
 See [PLAN.md](PLAN.md) for progress, [DESIGN.md](DESIGN.md) for tokens, and [AGENTS.md](AGENTS.md) for contributor instructions.
 
 GitHub repository: [strawberrycha/charlene-portfolio](https://github.com/strawberrycha/charlene-portfolio)
 
-GitHub Pages URL: [Charlene's Portfolio](https://strawberrycha.github.io/charlene-portfolio/)
+Live site: [Charlene's Portfolio](https://strawberrycha.vercel.app/)
 
 ## Local preview
 
-From the parent directory, run `python -m http.server 8000` and open [the portfolio preview](http://localhost:8000/charlene-portfolio/).
+From the repository root, run `python -m http.server 8000` and open [the portfolio preview](http://localhost:8000/).
 
 ## Deployment
 
-In GitHub Pages settings, select **Deploy from a branch**, then **main** and **/ (root)**. The project includes a custom 404 page, a sitemap, and a `.nojekyll` file for direct static hosting.
+Vercel serves the site at the domain root and deploys pushes to `main`. The repository includes a custom 404 page, robots.txt, and a sitemap.
 
 ## Credits and licenses
 
