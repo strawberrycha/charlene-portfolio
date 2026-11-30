@@ -70,7 +70,7 @@ for (const [title, entries] of resume.sections) {
   const list = document.createElement('ul');
   heading.textContent = title;
   if (!entries) list.classList.add('resume__skills');
-  for (const entry of entries || site.specialties) {
+  for (const entry of entries || site.interests) {
     const item = document.createElement('li');
     item.textContent = entry;
     list.append(item);

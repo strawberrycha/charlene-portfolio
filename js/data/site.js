@@ -1,17 +1,17 @@
 export const site = Object.freeze({
-  specialties: [
+  interests: [
     'Data Analysis', 'Web Development', 'Presentation and Public Speaking',
     'Content Creation and Video Editing', 'Technical Documentation and Research',
-    'Systems Analysis and Design', 'Cybersecurity (Aspiring)'
+    'Systems Analysis and Design', 'Cybersecurity'
   ],
-  roles: ['Student', 'Analyst', 'Developer', 'Creator', 'Speaker', 'Researcher', 'Cyber Enthusiast'],
+  roles: ['Data', 'Web', 'Video', 'Systems', 'Security', 'Research', 'Speaking'],
   location: 'Albay, PH',
-  email: 'your.email@example.com',
+  email: 'charlenemaetiboradille@gmail.com',
   linkedIn: null
 });
 
-const specialties = document.querySelector('.hero__specialties ul');
-specialties?.replaceChildren(...site.specialties.map(text => {
+const interests = document.querySelector('.hero__interests ul');
+interests?.replaceChildren(...site.interests.map(text => {
   const item = document.createElement('li');
   item.textContent = text;
   return item;

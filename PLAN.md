@@ -16,7 +16,7 @@
   - [x] Implement the interactive canvas pixel/glyph background.
   - [x] Check hero spacing, hierarchy, and animation at 375, 768, and 1440 px in both themes. Verify pointer, touch, pause, reduced motion, and the plain background fallback.
   - [x] Add the floating navigation and persistent theme toggle.
-  - [x] Build the home headline, actions, socials, and specialties.
+  - [x] Build the home headline, actions, socials, and skills and interests.
   - [x] Prepare the studio cutout with a softened shoulder edge.
   - [x] Add user-initiated generated ambient music and a live audio meter.
   - [x] Recolor the glyph atlas with theme-specific pinks and occasional green flashes.
@@ -37,19 +37,19 @@
   - [x] Label and separate the six future sections with strawberry glow rules.
   - [x] Add a keyboard-accessible return to Home after the hero.
   - [x] Refine the command palette as a translucent editorial overlay while preserving keyboard navigation.
-  - [x] Refine the compact playback dock and preserve reachable specialties on short and narrow screens.
+  - [x] Refine the compact playback dock and preserve reachable skills and interests on short and narrow screens.
   - [x] Verify all six requested widths in both themes, loader hand-off, keyboard controls, reduced motion, no-JavaScript readability, and the desktop interaction frame sample.
   - [x] Remove the desktop nav shortcut hint and frame around the strawberry.
   - [x] Refine the hero action pills and plain quick links, with a LinkedIn availability message.
   - [x] Coordinate the centered theme reveal, fallback, saved choice, and mode toast.
   - [x] Float the portrait and use a debounced pink spotlight with a keyboard toggle.
-  - [x] Fit the desktop composition in one viewport and move specialties into a strip on constrained screens.
+  - [x] Fit the desktop composition in one viewport and move skills and interests into a strip on constrained screens.
   - [x] Add section shortcuts, focus status, a first-Tab quick jump, and an accessible shortcuts dialog.
   - [x] Add the original strawberry record dock and a 108 BPM major-key synth with an optional licensed recording.
   - [x] Verify the revision at six viewport sizes in both themes, including short desktop heights, theme transitions, keyboard workflows, and motion fallbacks.
   - [x] Remove decorative icon shapes and document the iconography rule.
   - [x] Slow drift and glitches while softening pointer wakes and click tears.
-  - [x] Show specialties directly on the glyph field without a panel.
+  - [x] Show skills and interests directly on the glyph field without a panel.
   - [x] Move the text-only background pause control into the hero.
   - [x] Pin playback and the keyboard controls, and swap the keyboard pill for the focus HUD.
   - [x] Shrink the dock and use theme-aware plum vinyl with a plain label and center hole.
@@ -61,7 +61,7 @@
   - [x] Hold the keyboard HUD to one row with compact visible names and full-name tooltips.
   - [x] Verify Revision 5 at all five sizes in both themes, with 30 seconds of glyph observation per theme, pause and loader replay, and motion fallbacks.
   - [x] Anchor the compact theme notice to the measured nav edge.
-  - [x] Define the seven specialties and roles, location, and contact settings.
+  - [x] Define the seven skills and interests and role areas, location, and contact settings.
   - [x] Fit the Hush cutout to the studio portrait and share the spotlight state.
   - [x] Keep the horizon and section dividers as the separation below Home.
   - [x] Add a rotating accessible role line with shared motion pause.
@@ -72,10 +72,10 @@
   - [x] Increase glyph size and draw a distinct, soft pointer trail with reduced intensity behind text.
   - [x] Add the share-card source, 1200 × 630 PNG, favicon sizes and social metadata.
   - [x] Check both theme notices at five viewport sizes, loader replay, static reduced-motion and no-JavaScript states, email copy and Resume keyboard dismissal and print.
+  - [x] Set the real email, update Skills & Interests and regenerate the share card.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
-  - [ ] TODO: Replace the placeholder email.
   - [ ] TODO: Confirm Albay, PH.
   - [ ] TODO: phone mode revision
   - [ ] TODO: Full light-mode check.
