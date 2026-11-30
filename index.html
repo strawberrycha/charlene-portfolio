@@ -129,6 +129,7 @@
         <li><a data-nav-section href="#resume"><span class="site-nav__index" aria-hidden="true">07</span><span class="site-nav__label">Resume</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
         <li class="site-nav__drawer-actions">
           <a href="#resume">Resume</a>
+          <a data-email-link href="mailto:your.email@example.com">Email</a>
           <button type="button" data-drawer-command aria-label="Open commands">Ctrl K</button>
           <button class="site-nav__hello" type="button" data-action="say-hi" aria-disabled="true">Say hi <span class="hello-arrow" aria-hidden="true">↗</span></button>
         </li>
@@ -172,6 +173,17 @@
             <a class="hero-button hero-button--solid" href="#projects">See Projects</a>
             <a class="hero-button" href="#resume">Resume</a>
             <button class="hero-button hero-button--accent" type="button" data-action="say-hi" aria-disabled="true">Say hi</button>
+          </div>
+          <div class="hero-email">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a data-email-link href="mailto:your.email@example.com">your.email@example.com</a>
+            <span class="hero-email__divider" aria-hidden="true"></span>
+            <button type="button" data-copy-email aria-label="Copy email address" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <svg class="email-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>
+            </button>
+            <span class="email-feedback" aria-hidden="true" hidden></span>
+            <span class="visually-hidden" role="status"></span>
           </div>
           <ul class="hero__socials" aria-label="Social links">
             <li><a href="https://github.com/strawberrycha" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a></li>

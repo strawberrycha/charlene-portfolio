@@ -1,3 +1,5 @@
+import { copyEmail } from './email.js';
+
 const dialog = document.querySelector('#command-palette');
 const search = dialog.querySelector('input');
 const list = dialog.querySelector('[role="listbox"]');
@@ -21,6 +23,7 @@ const socialCommands = [...document.querySelectorAll('.hero__socials a')].map(li
   action: () => link.click()
 }));
 const commands = [...sectionCommands,
+  { category: 'Contact', label: 'Copy email', action: () => copyEmail() },
   { category: 'Appearance', label: 'Toggle theme', action: () => theme.click() },
   { category: 'Playback', label: 'Play or pause music', action: () => music.click() },
   { category: 'Playback', label: 'Pause or play background animation', action: () => document.querySelector('[data-motion-toggle]').click() },
