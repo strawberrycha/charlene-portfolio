@@ -123,11 +123,17 @@
 
 .hero-button--solid { background: var(--accent-fill); color: var(--on-accent); border-color: var(--on-accent); }
 .hero-button--accent { color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) {
 .hero-button:hover { background: var(--nav-active); color: var(--text); }
+}
+.hero-button:focus-visible { background: var(--nav-active); color: var(--text); }
 .hero-button:active { transform: translateY(1px); }
 .hero__socials { list-style: none; padding: 0; margin: 0; gap: var(--space-16); }
 .hero__socials a { color: var(--text); font-size: 0.85rem; display: inline-block; padding-block: var(--space-4); }
+@media (hover: hover) and (pointer: fine) {
 .hero__socials a:hover { color: var(--accent-text); }
+}
+.hero__socials a:focus-visible { color: var(--accent-text); }
 .hero__socials a[aria-disabled] { color: var(--muted); text-decoration: none; pointer-events: none; }
 .hero__socials small { font-size: inherit; }
 
@@ -235,7 +241,10 @@
 .hero__playback .hero__motion { inline-size: 40px; }
 .hero__playback .music { padding-inline: var(--space-16); }
 .hero__playback :is(.hero__motion, .music)[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) {
 .hero__playback :is(.hero__motion, .music):hover { background: var(--nav-active); }
+}
+.hero__playback :is(.hero__motion, .music):focus-visible { background: var(--nav-active); }
 .hero__motion .playback-play,
 .hero__motion[aria-pressed="true"] .playback-pause,
 .music .playback-pause,
@@ -271,9 +280,14 @@
 }
 html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-gradient); }
 .hero__actions .hero-button { padding: 12px clamp(13px, 2vw, 28px); font-weight: 500; }
+@media (hover: hover) and (pointer: fine) {
 .hero__actions .hero-button:hover { scale: 1.05; }
+}
 .hero .hero__socials a, .hero__quick-jump { color: var(--muted); font-size: 0.75rem; }
+@media (hover: hover) and (pointer: fine) {
 .hero .hero__socials a:not([aria-disabled]):hover, .hero__quick-jump:hover { color: var(--text); }
+}
+.hero .hero__socials a:not([aria-disabled]):focus-visible, .hero__quick-jump:focus-visible { color: var(--text); }
 .hero__quick-jump {
   display: inline-flex; gap: var(--space-4); align-items: center; padding: var(--space-4);
   min-block-size: 28px; border: 0; background: transparent; cursor: pointer;
@@ -282,7 +296,8 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 .hero__quick-jump kbd { font-family: var(--font-mono); }
 .hero__scroll { color: var(--muted); font-size: 10px; letter-spacing: 0.25em; text-decoration: none; }
 
-@media (prefers-reduced-motion: reduce) { .hero__actions .hero-button:hover { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { @media (hover: hover) and (pointer: fine) { .hero__actions .hero-button:hover { scale: 1; }
+  } }
 
 .hero__portrait { inline-size: clamp(16rem, 30svh, 23rem); }
 .portrait__stage {
@@ -296,7 +311,11 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   overflow: hidden;
   cursor: crosshair;
 }
-.portrait__stage:hover, .portrait:focus-within .portrait__stage { border-color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) {
+.portrait__stage:hover { border-color: var(--accent-text); }
+}
+.portrait__stage:focus-visible { border-color: var(--accent-text); }
+.portrait:focus-within .portrait__stage { border-color: var(--accent-text); }
 .portrait__stage::before {
   inset: 0;
   background-image: linear-gradient(var(--stroke) 1px, transparent 1px),
@@ -363,7 +382,9 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 }
 .hero__playback :is(.hero__motion, .music) { min-block-size: 40px; }
 .hero__playback .music { gap: var(--space-8); }
+@media (hover: hover) and (pointer: fine) {
 .hero__playback .music:hover svg { color: var(--text); }
+}
 .hero__playback:not(:has(button:not([hidden]))) { display: none; }
 .hero__interests { max-inline-size: min(100%, 19rem); }
 .hero__interests ul { font-size: 0.79rem; line-height: 1.55; }
@@ -388,7 +409,13 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 .hero__actions .hero-button { padding: 9px clamp(16px, 2vw, 26px); min-block-size: 42px; }
 .hero__actions .hero-button:not(.hero-button--solid) { color: var(--text); background: var(--surface); }
 .hero__actions .hero-button--accent { background: var(--bg) !important; }
+@media (hover: hover) and (pointer: fine) {
 .hero__actions .hero-button:hover {
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--accent-gradient) border-box !important;
+  border-color: transparent;
+}
+}
+.hero__actions .hero-button:focus-visible {
   background: linear-gradient(var(--surface), var(--surface)) padding-box, var(--accent-gradient) border-box !important;
   border-color: transparent;
 }
@@ -398,7 +425,10 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 }
 .hero__social-button { font: inherit; padding: var(--space-4) 0; min-height: 28px; border: none; background: transparent; cursor: pointer; }
 .hero .hero__socials :is(a,button) { color: var(--muted); font-size: 0.75rem; }
+@media (hover: hover) and (pointer: fine) {
 .hero .hero__socials :is(a,button):hover { color: var(--text); }
+}
+.hero .hero__socials :is(a,button):focus-visible { color: var(--text); }
 .link-toast { inset: auto var(--space-16) var(--space-16) auto; }
 
 .hero__portrait { inline-size: auto; }
@@ -657,7 +687,10 @@ html[data-loader] .hero__playback { visibility: hidden; }
   translate: var(--magnet-x, 0) var(--magnet-y, 0);
 }
 .hero-email a:any-link { color: inherit; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
 .hero-email a:hover { color: var(--text); }
+}
+.hero-email a:focus-visible { color: var(--text); }
 .hero-email__divider { block-size: 14px; border-inline-start: 1px solid var(--stroke); }
 [data-copy-email] {
   display: inline-grid;
@@ -671,7 +704,10 @@ html[data-loader] .hero__playback { visibility: hidden; }
   color: inherit;
   cursor: pointer;
 }
+@media (hover: hover) and (pointer: fine) {
 [data-copy-email]:hover { background: color-mix(in srgb, var(--stroke) 40%, transparent); }
+}
+[data-copy-email]:focus-visible { background: color-mix(in srgb, var(--stroke) 40%, transparent); }
 [data-copy-email][hidden], .email-feedback[hidden], [data-copy-email] .email-check,
 [data-copy-email][data-copied] svg:first-child { display: none; }
 [data-copy-email][data-copied] .email-check { display: block; color: var(--accent-text); }
@@ -725,7 +761,10 @@ html[data-loader] .hero__playback { visibility: hidden; }
   justify-items: center;
   gap: 10px;
 }
+@media (hover: hover) and (pointer: fine) {
 .hero__motion-controls .hero__motion:hover { color: var(--text); }
+}
+.hero__motion-controls .hero__motion:focus-visible { color: var(--text); }
 .hero__motion-controls .hero__motion:focus-visible { border-radius: 8px; outline-offset: 3px; }
 @media (min-width: 75rem) and (min-height: 760px) {
   .hero__motion-controls {
@@ -772,7 +811,12 @@ html[data-loader] .hero__playback { visibility: hidden; }
 
 html[data-theme="light"] .hero__content h1 span { background-image: var(--accent-gradient); }
 html[data-theme="light"] .hero__actions .hero-button--accent { background: var(--surface) !important; }
+@media (hover: hover) and (pointer: fine) {
 html[data-theme="light"] .hero__actions .hero-button:hover {
+  background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, var(--accent-gradient) border-box !important;
+}
+}
+html[data-theme="light"] .hero__actions .hero-button:focus-visible {
   background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, var(--accent-gradient) border-box !important;
 }
 html[data-theme="light"] .hero__actions .hero-button:not(.hero-button--solid):not(:hover) {
@@ -787,4 +831,8 @@ html[data-theme="light"] .portrait__stage::before {
 
 .hero .hero__scroll { text-decoration: none; }
 .hero__scroll svg { display: block; margin: 2px auto 0; }
-.hero .hero__scroll:is(:hover, :focus-visible) { color: var(--text); text-decoration: none; }
+.hero .hero__scroll:focus-visible { color: var(--text); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+.hero .hero__scroll:hover { color: var(--text); text-decoration: none; }
+}
+.hero .hero__scroll:focus-visible { color: var(--text); text-decoration: none; }

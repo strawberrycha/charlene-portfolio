@@ -44,6 +44,19 @@ list.querySelector('[data-drawer-command]').addEventListener('click', () => {
 nav.classList.add('site-nav--ready');
 menu.addEventListener('click', () => setMenu(!drawer.open, drawer.open));
 drawer.querySelector('[data-drawer-close]').addEventListener('click', () => setMenu(false, true));
+drawer.addEventListener('keydown', event => {
+  if (event.key !== 'Tab') return;
+  const actions = [...drawer.querySelectorAll('a[href], button')].filter(item => !item.hidden && item.checkVisibility());
+  const first = actions[0];
+  const last = actions.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first?.focus();
+  }
+});
 drawer.addEventListener('cancel', event => {
   event.preventDefault();
   setMenu(false, true);

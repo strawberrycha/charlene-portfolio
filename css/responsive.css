@@ -208,3 +208,30 @@ html.drawer-open { overflow: hidden; }
   .loader__skip { min-block-size: 44px; min-inline-size: 44px; }
   .loader__track, .loader__status { inline-size: min(calc(100vw - 2 * var(--space-gutter)), 22rem); }
 }
+
+html[data-loader] .site-skip { visibility: hidden; }
+@media (pointer: coarse) {
+  .site-nav .site-nav__logo { min-inline-size: 44px; min-block-size: 44px; }
+}
+@media (hover: hover) and (pointer: fine) and (max-width: 1023px) {
+  .keyboard-launcher:not([hidden]), .keyboard-status:not([hidden]) { display: inline-flex; }
+  body:has(.keyboard-status:not([hidden])) .keyboard-launcher { display: none; }
+}
+
+@media (pointer: coarse) {
+  .hero__actions .hero-button { min-block-size: 44px; }
+}
+@media (max-width: 1099px) {
+  .hero__role.hero__role-measure { min-block-size: 0; }
+  .hero__pass { padding-inline: max(var(--space-gutter), env(safe-area-inset-left)) max(var(--space-gutter), env(safe-area-inset-right)); }
+  .section-placeholder { padding-block-end: var(--space-section); }
+}
+@media (max-width: 480px) {
+  .hero__actions .hero-button { min-block-size: 48px; inline-size: 100%; }
+}
+
+@media (max-width: 1099px) {
+  html { scroll-padding-block-end: var(--space-96); }
+  :is(.hero__pass, .section-placeholder) :is(a,button):focus-visible { scroll-margin-block-end: var(--space-64); }
+  .section-placeholder { padding-inline: max(var(--space-gutter), env(safe-area-inset-left)) max(var(--space-gutter), env(safe-area-inset-right)); }
+}

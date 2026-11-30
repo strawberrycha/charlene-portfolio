@@ -94,11 +94,22 @@
   - [x] Reflow the hero, role, contact controls and skills on phones and tablets.
   - [x] Add a modal menu drawer, responsive overlays and capability-based keyboard tool visibility.
   - [x] Add touch portrait toggling, adapt glyph work to device constraints and preserve user-initiated playback.
+  - [x] Verify responsive Home reflow and touch targets in Chromium.
+
+| Viewport widths or case | Themes | Result | Fixes or checks |
+| --- | --- | --- | --- |
+| 320, 360, 375, 390, 412, 430, 600 | Both | Pass | Single-column reflow, touch targets, capability-based visibility |
+| 768, 820, 1024 | Both | Pass | Compact composition and tablet touch targets |
+| 1280, 1440, 1920 | Both | Pass | Desktop layout and no horizontal scroll |
+| 844 × 390, 667 × 375 | Both | Pass | Landscape reflow and reachable controls |
+| 640 and 320 CSS px with text spacing | Both | Pass | Equivalent viewport widths for 200% and 400% zoom on a 1280 px window |
+| Phone drawer and Resume | Both | Pass | Focus and Escape, white paper, A4 PDF |
+| Fixed dock during page scrolling | Both | Partial | Safe-area placement and focus scroll padding. Content can still pass behind the dock. |
+
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
-  - [ ] TODO: phone mode revision
   - [x] Verify the Home light mode at four viewport sizes, capture the loader and interactive states, and compare the unchanged dark styling.
   - [ ] Optional: Add a royalty-free recording and its attribution.
 - [ ] Phase 3 — Projects

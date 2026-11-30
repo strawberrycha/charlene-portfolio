@@ -25,6 +25,7 @@ function reserveHeight() {
   if (!compact.matches) return;
   const copy = line.cloneNode(true);
   copy.removeAttribute('tabindex');
+  copy.style.removeProperty('--role-height');
   copy.classList.add('hero__role-measure');
   copy.setAttribute('aria-hidden', 'true');
   line.parentElement.append(copy);

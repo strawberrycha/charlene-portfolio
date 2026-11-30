@@ -82,7 +82,7 @@ for (const [title, entries] of resume.sections) {
 const close = select('[data-resume-close]');
 let returnFocus;
 export function openResume(opener = document.activeElement) {
-  if (root.dataset.loader || document.querySelector('dialog[open]')) return;
+  if (root.dataset.loader || document.querySelector('dialog[open]:not(.site-drawer)')) return;
   const menu = document.querySelector('[data-menu-toggle][aria-expanded="true"]');
   if (menu) menu.click();
   returnFocus = menu || opener;
