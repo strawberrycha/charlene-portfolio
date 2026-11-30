@@ -25,9 +25,9 @@ dialog.innerHTML = `
         <p data-resume-role></p>
       </div>
       <div class="resume__actions">
-        <button type="button" data-resume-print>${icon('printer')} Print / Save PDF</button>
-        <a data-resume-download download hidden>${icon('download')} Download PDF</a>
-        <button type="button" data-resume-close aria-label="Close resume" autofocus>${icon('close')}</button>
+        <button class="btn btn--solid" type="button" data-resume-print>${icon('printer')} Print / Save PDF</button>
+        <a class="btn btn--surface" data-resume-download download hidden>${icon('download')} Download PDF</a>
+        <button class="btn btn--outline btn--icon" type="button" data-resume-close aria-label="Close resume" autofocus>${icon('close')}</button>
       </div>
     </header>
     <ul class="resume__contact">

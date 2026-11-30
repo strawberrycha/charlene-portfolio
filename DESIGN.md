@@ -120,3 +120,7 @@ The role line rotates through Data Analytics, Web Development, Content Creation,
 - Both themes and reduced motion work. Fixed elements clear each other and content remains reachable.
 
 The dusty-pink light palette above is the approved final palette for all future sections.
+
+## Shared buttons
+
+Use the shared pill button for future actions. Its solid, surface, outline and tile variants use the theme tokens, gradient ring, minimum 44 px target and visible keyboard outline. Use muted ink for the resting boundary when decorative stroke colors cannot reach 3:1. Fine pointers get hover and magnetic motion, and reduced motion removes scaling. Icon controls retain their compact shapes.

@@ -106,6 +106,7 @@
 | Phone drawer and Resume | Both | Pass | Focus and Escape, white paper, A4 PDF |
 | Fixed dock during page scrolling | Both | Partial | Safe-area placement and focus scroll padding. Content can still pass behind the dock. |
 
+  - [x] Add the shared button system, with a contrasting resting boundary and consistent focus treatment.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.
