@@ -87,6 +87,7 @@
   - [x] Give the actions, email and socials even spacing and keep the two pause controls together.
   - [x] Align the supplied Hush cutout and replace the radial mask with a dithered pixel dissolve.
   - [x] Update the five rotating role phrases and their accessible fallback.
+  - [x] Apply the pale pink palette to the light theme and preserve the dark token values.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

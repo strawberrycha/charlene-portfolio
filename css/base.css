@@ -88,3 +88,10 @@ a:focus-visible {
 }
 
 #theme-toast { block-size: 30px; padding: 5px 14px; }
+
+html[data-theme="light"] { scrollbar-color: var(--stroke-strong) var(--bg); }
+html[data-theme="light"] ::selection {
+  background: color-mix(in srgb, var(--accent) 25%, var(--bg));
+  color: var(--text);
+}
+html[data-theme="light"] #theme-toast { box-shadow: 0 6px 20px var(--shadow-color); }

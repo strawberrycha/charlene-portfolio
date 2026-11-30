@@ -769,3 +769,18 @@ html[data-loader] .hero__playback { visibility: hidden; }
 
 .hero__contact { display: grid; justify-items: center; gap: var(--space-8); }
 .hero__motion-controls { align-content: start; grid-auto-rows: min-content; row-gap: 10px; }
+
+html[data-theme="light"] .hero__content h1 span { background-image: var(--accent-gradient); }
+html[data-theme="light"] .hero__actions .hero-button--accent { background: var(--surface) !important; }
+html[data-theme="light"] .hero__actions .hero-button:hover {
+  background: linear-gradient(var(--surface-2), var(--surface-2)) padding-box, var(--accent-gradient) border-box !important;
+}
+html[data-theme="light"] .hero__actions .hero-button:not(.hero-button--solid):not(:hover) {
+  border-color: var(--stroke);
+  box-shadow: none;
+}
+html[data-theme="light"] .hero-email { background: var(--surface); }
+html[data-theme="light"] .portrait__stage::before {
+  content: "";
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--accent-soft) 12%, transparent), transparent 70%);
+}

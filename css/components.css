@@ -726,3 +726,22 @@ body:has(.keyboard-status:not([hidden])) .keyboard-launcher { display: none; }
   .resume__paper :is(li, header, h3) { break-inside: avoid; }
   .resume__paper h3 { break-after: avoid; }
 }
+
+html[data-theme="light"] .site-nav {
+  background-color: color-mix(in srgb, var(--surface) 85%, transparent);
+  border-color: var(--stroke);
+}
+html[data-theme="light"] .site-nav--scrolled { box-shadow: 0 12px 30px var(--shadow-color); }
+html[data-theme="light"] .site-nav a[aria-current] { background: var(--surface-2); }
+html[data-theme="light"] :is(.site-nav__menu, .theme-toggle__track) {
+  background: var(--surface);
+  border-color: var(--stroke-strong);
+}
+html[data-theme="light"] .command-palette { box-shadow: 0 25px 70px var(--shadow-color); }
+html[data-theme="light"] :is(.command-palette, .keyboard-help, .resume)::backdrop {
+  background: color-mix(in srgb, var(--text) 65%, transparent);
+}
+html[data-theme="light"] .loader__logo-ghost { opacity: .30; }
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] .loader__logo-ghost { opacity: 0; }
+}

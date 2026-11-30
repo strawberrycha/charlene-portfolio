@@ -4,15 +4,25 @@ Use a pink-dominant strawberry palette with white and black. Define all tokens i
 
 ## Light
 
-- `--bg` is `#FBF6F5`.
-- `--surface` is `#FFFFFF`.
-- `--text` is `#0B0508`.
-- `--muted` is `#6F5F66`.
-- `--stroke` is `#EADBDF`.
-- `--accent-text` is `#BF0A3F`.
-- `--accent-fill` is `#FF5C93`.
-- `--error` is `#C4201A`.
+| Token | Value |
+| --- | --- |
+| Background | #FCE9F0 |
+| Surface | #FFF5F8 |
+| Pressed and active surface | #F9DCE7 |
+| Text | #2A1119 |
+| Muted | #704C5A |
+| Stroke | #EFC2D2 |
+| Strong stroke | #D98BA6 |
+| Accent text and focus | #A80F45 |
+| Graphic accent | #E8336F |
+| Accent gradient | #C8165A to #E8336F |
+| Soft accent | #F7A8C4 |
+| Leaf marker | #5F6E22 |
+| Glyph texture | #B8607E |
+| Tinted shadow | rgba(168, 15, 69, 0.12) |
+| Error | #C4201A |
 
+Use pale surfaces for the navigation, pills and docks, and reserve the pressed tint for active states. Use the deeper berry for small accent text and focus outlines. Keep graphic pinks for the headline, rings, and decorative marks. The Resume paper stays white. Keep the glyph opacity caps and use a low-opacity accent glow behind the portrait.
 ## Dark
 
 - `--bg` is `#0A0809`.
@@ -30,7 +40,7 @@ Use a pink-dominant strawberry palette with white and black. Define all tokens i
 - Cream (`--cream`) is `#FFF5E8`.
 - Leaf (`--leaf`) is `#798836` and is reserved for the loader ready marker.
 
-Use brand crimson `#BF0A3F` as the light-mode accent-text token. Feedback states use dedicated semantic colors. Errors use `--error` with an icon and plain text. Verify actual foreground and background pairs for WCAG 2.2 AA, especially on accent fills and behind text over media.
+Feedback states use dedicated semantic colors. Errors use `--error` with an icon and plain text. Verify actual foreground and background pairs for WCAG 2.2 AA, especially on accent fills and behind text over media.
 
 ## Spacing, shape, and motion
 
@@ -53,7 +63,7 @@ Fade in from 0 to 250 ms. Advance progress from 250 to 3350 ms, then show the re
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--logo-berry` | `#E8336F` | `#FF5C93` |
+| `--logo-berry` | `#E02A66` | `#FF5C93` |
 | `--logo-leaf` | `#798836` | `#798836` |
 | `--logo-seed` | `#FFF5E8` | `#FFF5E8` |
 
