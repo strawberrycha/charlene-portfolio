@@ -66,8 +66,13 @@
   - [x] Hold the keyboard HUD to one row with compact visible names and full-name tooltips.
   - [x] Verify Revision 5 at all five sizes in both themes, with 30 seconds of glyph observation per theme, pause and loader replay, and motion fallbacks.
   - [x] Anchor the compact theme notice to the measured nav edge.
+  - [x] Define the seven specialties and roles, location, and contact settings.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
+  - [ ] TODO: Replace the placeholder email.
+  - [ ] TODO: Confirm Albay, PH.
+  - [ ] TODO: phone mode revision
+  - [ ] TODO: Full light-mode check.
   - [ ] Optional: Add a royalty-free recording and its attribution.
   - [ ] TODO: Replace sample counts with real portfolio stats.
   - [ ] TODO: Replace marquee specialties with the final tech stack list.
