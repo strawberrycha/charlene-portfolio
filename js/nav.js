@@ -48,6 +48,7 @@ function setMenu(open, restoreFocus = false, animate = false) {
   if (open) {
     clearTimeout(closeTimer);
     drawer.classList.remove('site-drawer--closing');
+    drawer.style.setProperty('--drawer-top', (nav.getBoundingClientRect().bottom + 10) + 'px');
     root.classList.add('drawer-open');
     drawer.prepend(nav);
     panel.append(list);

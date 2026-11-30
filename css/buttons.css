@@ -88,3 +88,15 @@ html[data-theme] .hero__contact .hero__actions .btn--solid:focus-visible,
 @media (max-width: 639px) {
   html[data-theme] .hero__contact .hero__actions .btn { padding-inline: 22px; }
 }
+.site-drawer__panel .site-nav__drawer-actions .btn,
+.command-palette [data-command-close].btn {
+  min-block-size: 44px;
+  padding: var(--space-8) var(--space-16);
+  border: 2px solid transparent;
+  border-radius: var(--btn-radius);
+  background: linear-gradient(var(--btn-face), var(--btn-face)) padding-box, linear-gradient(var(--btn-edge), var(--btn-edge)) border-box;
+}
+.site-drawer__panel .site-nav__drawer-actions .site-nav__hello.btn {
+  background: linear-gradient(var(--btn-face), var(--btn-face)) padding-box, var(--accent-gradient) border-box;
+}
+.site-nav .site-nav__logo { border: 0; background: none; }

@@ -110,6 +110,16 @@
   - [x] Create the strawberry navigation pill, section indicator and animated floating drawer.
   - [x] Open the touch command palette from the menu and hide desktop-only hover controls on touch.
   - [x] Compact the phone dock, reserve scroll clearance and balance portrait captions.
+  - [x] Audit shared buttons, the compact navigation, touch palette and music clearance.
+
+| Navigation or button check | Themes | Result |
+| --- | --- | --- |
+| 320, 360, 390, 430, 768, 1024, 1440, and 844 × 390 | Both | No document overflow or nav-to-eyebrow overlap in Chromium |
+| Touch drawer and command palette | Both | 44 px page targets, Jump to opens the palette, results activate by tap, and focus returns on dismissal |
+| Touch-only visibility | Both | Quick Jump, Keyboard HUD and agent-hover pause are hidden |
+| Social links at 320, 360, 390 and 430 | Both | All three link targets clear the dock when scrolled into view |
+| Light button boundaries | Light | Muted edge 6.01:1 on page, 6.87:1 on surface. Focus edge at least 5.95:1 |
+
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.
