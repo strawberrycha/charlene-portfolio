@@ -16,7 +16,7 @@ From the repository root, run `python -m http.server 8000` and open [the portfol
 
 ## Deployment
 
-Vercel serves the site at the domain root and deploys pushes to `main`. The repository includes a custom 404 page, robots.txt, and a sitemap.
+Vercel serves the site at the domain root and deploys pushes to `main`. The repository includes a custom 404 page, robots.txt, and a sitemap. After deploying, verify that the homepage, stylesheet, script, font, share image, robots.txt, and sitemap return HTTP 200 and an unknown address returns the themed HTTP 404.
 
 ## Credits and licenses
 
