@@ -1,4 +1,5 @@
 const hero = document.querySelector('#home');
+const compact = matchMedia('(max-width: 1099px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const content = hero.querySelector('.hero__pass');
 const stage = hero.querySelector('.hero__glyphs');
@@ -7,7 +8,7 @@ let frame;
 let started = false;
 function draw() {
   frame = undefined;
-  if (reduced.matches || !started) {
+  if (compact.matches || reduced.matches || !started) {
     for (const layer of [content, stage]) layer.removeAttribute('style');
     hero.style.removeProperty('--horizon');
     position = 0;
@@ -31,3 +32,4 @@ document.addEventListener('loader:done', () => { started = true; schedule(); });
 addEventListener('scroll', schedule, { passive: true });
 addEventListener('resize', schedule);
 reduced.addEventListener('change', schedule);
+compact.addEventListener('change', schedule);

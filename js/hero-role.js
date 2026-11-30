@@ -20,7 +20,26 @@ show(0);
 function measure() {
   words.style.inlineSize = words.firstElementChild.getBoundingClientRect().width + 'px';
 }
-document.fonts.ready.then(measure);
+const compact = matchMedia('(max-width: 1099px)');
+function reserveHeight() {
+  if (!compact.matches) return;
+  const copy = line.cloneNode(true);
+  copy.removeAttribute('tabindex');
+  copy.classList.add('hero__role-measure');
+  copy.setAttribute('aria-hidden', 'true');
+  line.parentElement.append(copy);
+  const sample = copy.querySelector('.hero__role-words');
+  sample.style.removeProperty('inline-size');
+  let height = 0;
+  for (const role of site.roles) {
+    sample.firstElementChild.textContent = role;
+    height = Math.max(height, copy.offsetHeight);
+  }
+  copy.remove();
+  line.style.setProperty('--role-height', height + 'px');
+}
+document.fonts.ready.then(() => { measure(); reserveHeight(); });
+new ResizeObserver(reserveHeight).observe(line.parentElement);
 addEventListener('resize', measure);
 document.addEventListener('loader:done', sync);
 let onScreen = false;

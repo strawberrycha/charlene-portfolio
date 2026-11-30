@@ -91,6 +91,7 @@
   - [x] Apply the deeper dusty pink light palette and reduce resting light glyph opacity.
   - [x] Update the hero actions, background control and scroll cue.
   - [x] Add fluid responsive tokens, safe-area conventions and permanent RWD rules.
+  - [x] Reflow the hero, role, contact controls and skills on phones and tablets.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.
