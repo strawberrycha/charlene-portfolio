@@ -4,7 +4,7 @@ export const site = Object.freeze({
     'Content Creation and Video Editing', 'Technical Documentation and Research',
     'Systems Analysis and Design', 'Cybersecurity'
   ],
-  roles: ['Data', 'Web', 'Video', 'Systems', 'Cybersecurity', 'Research', 'Communication'],
+  roles: ['Data Analytics', 'Web Development', 'Content Creation', 'Video Editing', 'Cybersecurity'],
   email: 'charlenemaetiboradille@gmail.com',
   linkedIn: null
 });
