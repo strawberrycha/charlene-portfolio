@@ -106,5 +106,6 @@
   - [x] Commit pending artwork and glyph changes, remove the superseded Hush file, and review ignored files.
   - [x] Add GitHub Pages metadata and verify the portfolio under the former local preview subpath.
   - [x] Deploy to [Vercel](https://strawberrycha.vercel.app/) and verify the production routes, metadata, and browser interactions.
+  - [x] Verify the dusty pink deployment, contrast pairs, and unchanged dark rendering.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.
