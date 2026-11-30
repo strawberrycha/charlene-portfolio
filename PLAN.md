@@ -73,6 +73,7 @@
   - [x] Add the share-card source, 1200 × 630 PNG, favicon sizes and social metadata.
   - [x] Check both theme notices at five viewport sizes, loader replay, static reduced-motion and no-JavaScript states, email copy and Resume keyboard dismissal and print.
   - [x] Set the real email, update Skills & Interests and regenerate the share card.
+  - [x] Allow the italic headline punctuation to overhang its gradient box.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.

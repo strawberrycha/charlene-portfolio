@@ -766,3 +766,10 @@ html[data-loader] .hero__playback { visibility: hidden; }
 @media (max-width: 47.999rem) {
   .hero__pass { padding-block-start: max(112px, var(--space-96)); }
 }
+
+.hero__content h1 > span {
+  display: inline-block;
+  padding-inline-end: .16em;
+  margin-inline-end: -.16em;
+  overflow: visible;
+}
