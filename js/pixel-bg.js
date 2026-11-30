@@ -1,5 +1,5 @@
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=<>/?';
-const fontSize = 14;
+const fontSize = 18;
 const palette = ['--bg-glyph', '--bg-glyph-hot-1', '--bg-glyph-hot-2', '--bg-glyph-leaf'];
 const introDuration = 1.4;
 const clamp = (value) => Math.max(0, Math.min(1, value));
@@ -20,6 +20,7 @@ export function startGlyphBackground(hero) {
   const scheme = matchMedia('(prefers-color-scheme: dark)');
   const cells = [];
   const sparks = new Map();
+  const wakes = new Map();
   const walkers = [];
   const runs = [];
   let nextRun = introDuration + between(0.9, 1.6);
@@ -65,11 +66,15 @@ export function startGlyphBackground(hero) {
       ? ease(clamp(elapsed / spark.attack)) * ease(clamp((spark.until - age) / spark.release))
       : 0;
     const rest = filled ? baseOpacity * (0.86 + breeze * 0.21 + pulse * 0.12) : 0;
-    const light = Math.min(behindText ? 0.14 : spark?.peak ?? 0, spark?.strength ?? 0) * activity;
-    const baseLevel = Math.round(rest * (1 - activity) * reveal * edge * 128);
+    const wake = wakes.get(index);
+    const hover = wake ? wake.strength * ease(clamp((age - wake.start) / .18)) * ease(1 - clamp((age - wake.seen) / .9)) : 0;
+    const ambient = Math.min(behindText ? 0.14 : spark?.peak ?? 0, spark?.strength ?? 0) * activity;
+    const light = Math.max(ambient, Math.min(behindText ? .10 : .70, hover));
+    const baseLevel = Math.round(rest * (1 - Math.max(activity, hover)) * reveal * edge * 128);
     const flashLevel = Math.round(light * reveal * edge * 128);
-    const color = flashLevel ? spark.color : 0;
-    const stamp = (color * 129 + flashLevel) * 129 + baseLevel;
+    const color = flashLevel ? (hover > ambient ? wake.color : spark?.color ?? 0) : 0;
+    const displayedGlyph = hover > .08 ? wake.glyph : glyph;
+    const stamp = ((color * 129 + flashLevel) * 129 + baseLevel) * glyphs.length + displayedGlyph;
     if (stamp === level) return;
     cells[index].level = stamp;
 
@@ -79,7 +84,7 @@ export function startGlyphBackground(hero) {
 
     function paint(inkRow, opacity) {
       context.globalAlpha = opacity / 128;
-      context.drawImage(atlas, glyph * tileW, inkRow * tileH, tileW, tileH,
+      context.drawImage(atlas, displayedGlyph * tileW, inkRow * tileH, tileW, tileH,
         column * stepX, row * stepY, stepX, stepY);
     }
   }
@@ -92,8 +97,8 @@ export function startGlyphBackground(hero) {
     const ratio = Math.min(devicePixelRatio || 1, 2);
     const width = canvas.clientWidth || bounds.width;
     const height = canvas.clientHeight || bounds.height;
-    const tileW = Math.ceil((coarse.matches ? 12 : fontSize * 0.6) * ratio);
-    const tileH = Math.ceil((coarse.matches ? 17 : 15) * ratio);
+    const tileW = Math.ceil((coarse.matches ? 15 : fontSize * 0.6) * ratio);
+    const tileH = Math.ceil((coarse.matches ? 22 : 19) * ratio);
     const stepX = tileW / ratio;
     const stepY = tileH / ratio;
     const columns = Math.ceil(width / stepX);
@@ -111,6 +116,11 @@ export function startGlyphBackground(hero) {
     ink.font = font;
     ink.textAlign = 'center';
     ink.textBaseline = 'middle';
+    if (document.documentElement.dataset.theme === 'light') {
+      palette[1] = '--accent-deep';
+    } else {
+      palette[1] = '--bg-glyph-hot-1';
+    }
     palette.forEach((token, color) => {
       ink.fillStyle = style.getPropertyValue(token).trim();
       for (let index = 0; index < glyphs.length; index++) {
@@ -119,11 +129,12 @@ export function startGlyphBackground(hero) {
     });
 
     sparks.clear();
+    wakes.clear();
     walkers.length = 0;
     runs.length = 0;
     nextRun = Math.max(age, introDuration) + between(0.9, 1.6);
     const heroBounds = hero.getBoundingClientRect();
-    const textBounds = [...hero.querySelectorAll('#hero-title, .hero__eyebrow, .hero__name, .hero__socials')]
+    const textBounds = [...hero.querySelectorAll('#hero-title, .hero__eyebrow, .hero__name, .hero__role, .hero__actions, .hero-email, .hero__socials, .hero__specialties, .portrait__toggle, .hero__motion, .hero__scroll')]
       .map(element => element.getBoundingClientRect()).filter(box => box.width && box.height);
     cells.length = columns * rows;
     for (let index = 0; index < cells.length; index++) {
@@ -194,10 +205,10 @@ export function startGlyphBackground(hero) {
     return row * metrics.columns + column;
   }
 
-  function wakePointer(elapsed) {
-    if (!pointer || age - pointer.age > 0.3) return;
+  function wakePointer() {
+    if (!pointer) return;
     const { columns, rows, stepX, stepY } = metrics;
-    const radius = 140;
+    const radius = 160 + pointer.speed * Math.max(0, 1 - (age - pointer.age) / .25) * 26;
     const firstColumn = Math.max(0, Math.floor((pointer.x - radius) / stepX));
     const lastColumn = Math.min(columns - 1, Math.floor((pointer.x + radius) / stepX));
     const firstRow = Math.max(0, Math.floor((pointer.y - radius) / stepY));
@@ -207,9 +218,15 @@ export function startGlyphBackground(hero) {
         const index = row * columns + column;
         const cell = cells[index];
         const falloff = clamp(1 - Math.hypot(cell.x - pointer.x, cell.y - pointer.y) / radius);
-        if (Math.random() < falloff ** 2 * (0.7 + pointer.speed * 4) * elapsed) {
-          ignite(index, 0.065 + falloff * 0.10, 1.2 + falloff * 0.5);
+        if (!falloff) continue;
+        let wake = wakes.get(index);
+        if (!wake) {
+          wake = { start: age, next: age + between(.10, .166), glyph: cell.glyph,
+            color: Math.random() < .025 ? 3 : falloff > .48 ? 2 : 1 };
+          wakes.set(index, wake);
         }
+        wake.seen = age;
+        wake.strength = ease(falloff) * (.63 + pointer.speed * .07);
       }
     }
   }
@@ -251,12 +268,20 @@ export function startGlyphBackground(hero) {
         ignite(Math.floor(Math.random() * cells.length), between(0.14, 0.26), between(1.2, 2.0), between(0.25, 0.4), Math.random() < 1 / 24 ? 3 : 1);
       }
       updateRuns();
-      wakePointer(elapsed);
+      wakePointer();
       moveWalkers();
     }
     for (const [index, spark] of sparks) {
       draw(index);
       if (spark.until <= age) sparks.delete(index);
+    }
+    for (const [index, wake] of wakes) {
+      if (age >= wake.next && age - wake.seen < .9) {
+        wake.glyph = randomGlyph();
+        wake.next = age + between(.10, .166);
+      }
+      draw(index);
+      if (age - wake.seen >= .9) wakes.delete(index);
     }
     // Stagger the ambient pass by row. Active cells still update every frame.
     const stride = age < introDuration ? 3 : 8;

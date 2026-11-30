@@ -70,6 +70,7 @@
   - [ ] TODO: Replace the placeholder resume content and add assets/docs/Charlene-Mae-Adille-Resume.pdf.
   - [ ] TODO: Phone mode revision.
   - [x] Open the accessible print-ready Resume dialog from nav, hero, mobile and keyboard shortcuts.
+  - [x] Increase glyph size and draw a distinct, soft pointer trail with reduced intensity behind text.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
