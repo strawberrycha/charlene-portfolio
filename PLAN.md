@@ -108,6 +108,7 @@
 
   - [x] Add the shared button system, with a contrasting resting boundary and consistent focus treatment.
   - [x] Create the strawberry navigation pill, section indicator and animated floating drawer.
+  - [x] Open the touch command palette from the menu and hide desktop-only hover controls on touch.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

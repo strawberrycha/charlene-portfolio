@@ -146,7 +146,7 @@ html.drawer-open { overflow: hidden; }
   #theme-toast { max-inline-size: calc(100vw - var(--space-32)); white-space: normal; block-size: auto; min-block-size: 30px; }
 }
 @media (hover: none), (pointer: coarse) {
-  [data-keyboard-item], [data-keyboard-separator], .keyboard-launcher, .keyboard-status, .keyboard-skip, [data-drawer-command] { display: none !important; }
+  [data-keyboard-item], [data-keyboard-separator], .keyboard-launcher, .keyboard-status, .keyboard-skip { display: none !important; }
   .site-nav :is(button,a) { min-block-size: 44px; min-inline-size: 44px; }
   .hero__playback .music { inline-size: 44px; min-block-size: 44px; }
   .loader__skip { min-block-size: 44px; min-inline-size: 44px; }
@@ -343,4 +343,19 @@ html[data-loader] .site-skip { visibility: hidden; }
   .site-drawer__panel, .site-drawer--closing .site-drawer__panel, .site-drawer::backdrop { animation: drawer-scrim 120ms ease-out both; }
   .site-drawer--closing .site-drawer__panel, .site-drawer--closing::backdrop { animation-direction: reverse; }
   .site-drawer__panel .site-nav__links > li { animation: none !important; }
+}
+
+html:has(.command-palette[open]) { overflow: hidden; }
+@media (hover: none), (pointer: coarse) {
+  .hero__motion-controls [data-agent-hover-toggle] { display: none; }
+  .command-palette {
+    inline-size: min(calc(100vw - var(--space-32)), 35rem);
+    max-block-size: min(85dvh, calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)));
+    padding: var(--space-16);
+    overscroll-behavior: contain;
+  }
+  .command-palette input { font-size: 1rem; min-block-size: 48px; }
+  .command-palette [data-command-close] { min-block-size: 44px; }
+  .command-palette li[role="option"] { min-block-size: 48px; align-items: center; }
+  .command-palette__hint, .command-palette li[role="option"] span { display: none; }
 }

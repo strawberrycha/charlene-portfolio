@@ -1,3 +1,4 @@
+import { openCommandPalette } from './commands.js';
 import { switchTheme } from './theme.js';
 
 const nav = document.querySelector('.site-nav');
@@ -59,7 +60,7 @@ function setMenu(open, restoreFocus = false, animate = false) {
 }
 list.querySelector('[data-drawer-command]').addEventListener('click', () => {
   setMenu(false, true);
-  document.querySelector('[data-quick-jump]').click();
+  openCommandPalette(menu, true);
 });
 nav.classList.add('site-nav--ready');
 for (const trigger of [menu, brand]) {

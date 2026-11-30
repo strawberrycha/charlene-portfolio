@@ -30,7 +30,7 @@ const commands = [...sectionCommands,
   { category: 'Appearance', label: 'Toggle theme', action: () => theme.click() },
   { category: 'Playback', label: 'Play or pause music', action: () => music.click() },
   { category: 'Playback', label: 'Pause or play background animation', action: () => document.querySelector('[data-motion-toggle]').click() },
-  { category: 'Playback', label: 'Pause or play agent hover', action: () => document.querySelector('[data-agent-hover-toggle]').click() },
+  { category: 'Playback', label: 'Pause or play agent hover', fineOnly: true, action: () => document.querySelector('[data-agent-hover-toggle]').click() },
   { category: 'Profile', label: 'Open LinkedIn', action: () => document.querySelector('[data-linkedin]').click() },
   ...socialCommands
 ];
@@ -47,7 +47,7 @@ function select(index) {
 
 function render() {
   const query = search.value.trim().toLowerCase();
-  results = commands.filter(command => command.label.toLowerCase().includes(query));
+  results = commands.filter(command => (!command.fineOnly || finePointer.matches) && command.label.toLowerCase().includes(query));
   const groups = new Map();
   results.forEach((command, index) => {
     if (!groups.has(command.category)) {
@@ -79,14 +79,14 @@ function render() {
   select(results.findIndex(command => !command.disabled));
 }
 
-function open() {
-  if (!finePointer.matches || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
-  returnFocus = document.activeElement;
+export function openCommandPalette(trigger = document.activeElement, fromDrawer = false) {
+  if ((!finePointer.matches && !fromDrawer) || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
+  returnFocus = trigger;
   destination = undefined;
   search.value = '';
   dialog.showModal();
   render();
-  search.focus();
+  (finePointer.matches ? search : dialog.querySelector('[data-command-close]')).focus();
 }
 
 function execute(index) {
@@ -113,14 +113,14 @@ function move(direction) {
 const quickJump = document.querySelector('[data-quick-jump]');
 function syncInput() {
   quickJump.hidden = !finePointer.matches;
-  document.querySelectorAll('[data-keyboard-item], [data-keyboard-separator], [data-drawer-command]').forEach(element => {
+  document.querySelectorAll('[data-keyboard-item], [data-keyboard-separator]').forEach(element => {
     element.hidden = !finePointer.matches;
   });
   if (!finePointer.matches && dialog.open) dialog.close();
 }
 finePointer.addEventListener('change', syncInput);
 syncInput();
-quickJump.addEventListener('click', open);
+quickJump.addEventListener('click', () => openCommandPalette());
 dialog.querySelector('[data-command-close]').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
   const focusTarget = destination || (returnFocus instanceof HTMLElement && returnFocus !== document.body ? returnFocus : quickJump);
@@ -159,7 +159,7 @@ document.addEventListener('keydown', event => {
   if (finePointer.matches && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !document.documentElement.dataset.loader) {
     event.preventDefault();
     if (dialog.open) dialog.close();
-    else open();
+    else openCommandPalette();
   }
 });
 
