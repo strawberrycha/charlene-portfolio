@@ -183,11 +183,7 @@
   font: 400 0.7rem/1.5 var(--font-mono);
 }
 
-@media (min-width: 64rem) {
-}
 
-@media (prefers-reduced-motion: reduce) {
-}
 
 @media (max-width: 47.999rem) {
   .hero__pass {
@@ -407,7 +403,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 
 .hero__portrait { inline-size: auto; }
 .portrait__stage {
-  inline-size: clamp(180px, 36svh, 440px);
+  inline-size: clamp(200px, 40svh, 500px);
   aspect-ratio: 1;
   border: 0;
   background: transparent;
@@ -535,8 +531,6 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   letter-spacing: 0.16em;
   text-decoration: none;
 }
-@media (max-width: 74.999rem), (max-height: 719px) {
-}
 
 .hero__playback { position: fixed; z-index: 8; inset: auto 16px 16px auto; }
 html[data-loader] .hero__playback { visibility: hidden; }
@@ -568,8 +562,6 @@ html[data-loader] .hero__playback { visibility: hidden; }
 .hero__playback .music { inline-size: 32px; min-block-size: 32px; flex: none; }
 @media (prefers-reduced-motion: reduce) { .record-disc, .record-dock--playing .record-disc { animation: none; transition: none; } }
 
-@media (min-width: 48rem) and (max-width: 74.999rem), (min-width: 48rem) and (max-height: 719px) {
-}
 
 @media (min-width: 48rem) and (max-height: 719px) {
   .hero__pass { align-content: start; padding-block-start: 118px; }
@@ -754,4 +746,21 @@ html[data-loader] .hero__playback { visibility: hidden; }
 @media (48rem <= width < 75rem), (min-width: 48rem) and (max-height: 759px) {
   .hero__pass { grid-template-rows: auto auto; align-content: start; }
   .hero__motion-controls { grid-row: 2; }
+}
+
+.portrait__caption--left {
+  inset: 56% calc(100% + var(--space-24)) auto auto;
+  text-align: end;
+}
+@media (max-width: 1099px) {
+  .portrait__caption--left { display: none; }
+}
+@media (48rem <= width < 75rem), (min-width: 48rem) and (max-height: 759px) {
+  .hero__pass { padding-block-start: 112px; gap: var(--space-8); }
+  .hero__content { gap: var(--space-4); }
+  .portrait__stage { inline-size: clamp(160px, 29.5svh, 228px); }
+  .hero__motion-controls .hero__motion { min-block-size: 24px; padding-block: var(--space-4); }
+}
+@media (min-width: 48rem) and (max-height: 690px) {
+  .portrait__stage { inline-size: clamp(160px, 25svh, 170px); }
 }

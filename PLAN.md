@@ -76,10 +76,10 @@
   - [x] Allow the italic headline punctuation to overhang its gradient box.
   - [x] Use the university role line and ease between measured widths.
   - [x] Fit and verify the new Hush cutout, remove the lock, and add a keyboard-accessible hover pause.
+  - [x] Add the Albay and UTC+8 caption and enlarge the portrait with a compact desktop layout.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
-  - [ ] TODO: Confirm Albay, PH.
   - [ ] TODO: phone mode revision
   - [ ] TODO: Full light-mode check.
   - [ ] Optional: Add a royalty-free recording and its attribution.
