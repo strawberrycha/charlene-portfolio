@@ -83,6 +83,6 @@ The Hush interaction uses a single radius and pointer position with complementar
 
 ## Home hero and share card
 
-The role line reserves the width of its longest word, and the contact pill sits between the hero actions and socials. The portrait and Hush layers share the same stage and bottom fade. The content, motion control, skills and interests, and scroll link share one scroll effect. The canvas and horizon are separate layers.
+The role line eases between measured word widths, and the contact pill sits between the hero actions and socials. The portrait and Hush layers share the same stage and bottom fade. The content, motion control, skills and interests, and scroll link share one scroll effect. The canvas and horizon are separate layers.
 
 The Resume dialog uses the same light paper tokens in both themes and prints as black text on white paper with 12 mm margins. The share card uses the dark palette, self-hosted typography, and a central 1000 × 500 px safe area within a 1200 × 630 px image.

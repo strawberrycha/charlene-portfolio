@@ -4,32 +4,33 @@ const line = document.querySelector('.hero__role');
 const words = line.querySelector('.hero__role-words');
 const motion = document.querySelector('[data-motion-toggle]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-line.querySelector('[data-role-location]').textContent = site.location;
-const roles = site.roles.map((role, index) => {
+let active = -1;
+function show(index) {
+  if (active === index) return;
+  if (active !== -1) words.style.inlineSize = words.getBoundingClientRect().width + 'px';
+  active = index;
   const word = document.createElement('span');
-  word.textContent = role;
-  word.classList.toggle('is-active', index === 0);
-  return word;
-});
-words.replaceChildren(...roles);
-
-let active = 0;
+  word.textContent = site.roles[index];
+  words.replaceChildren(word);
+  const width = word.getBoundingClientRect().width;
+  if (words.style.inlineSize) void words.offsetWidth;
+  words.style.inlineSize = width + 'px';
+}
+show(0);
+function measure() {
+  words.style.inlineSize = words.firstElementChild.getBoundingClientRect().width + 'px';
+}
+document.fonts.ready.then(measure);
+addEventListener('resize', measure);
+document.addEventListener('loader:done', sync);
 let onScreen = false;
 let timer;
 function sync() {
   clearInterval(timer);
-  if (reduced.matches) {
-    roles[active].classList.remove('is-active');
-    active = 0;
-    roles[active].classList.add('is-active');
-  }
-  if (!onScreen || document.hidden || reduced.matches ||
+  if (reduced.matches) show(0);
+  if (document.documentElement.dataset.loader || !onScreen || document.hidden || reduced.matches ||
       line.matches(':hover, :focus-within') || motion?.getAttribute('aria-pressed') === 'true') return;
-  timer = setInterval(() => {
-    roles[active].classList.remove('is-active');
-    active = (active + 1) % roles.length;
-    roles[active].classList.add('is-active');
-  }, 2000);
+  timer = setInterval(() => show((active + 1) % site.roles.length), 2000);
 }
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {

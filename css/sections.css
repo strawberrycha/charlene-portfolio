@@ -676,19 +676,27 @@ html[data-loader] .hero__playback { visibility: hidden; }
   line-height: 1.2;
 }
 .hero__role-words {
-  display: inline-grid;
-  padding-inline: var(--space-4);
+  display: inline-block;
   color: var(--text);
-  font: italic 400 clamp(1rem, 2.9svh, 1.85rem)/1 var(--font-display);
+  font: italic 400 clamp(1.125rem, 2.55svh, 1.6rem)/1 var(--font-display);
+  transition: inline-size 400ms ease-out;
 }
-.hero__role-words > span { grid-area: 1 / 1; visibility: hidden; }
-.hero__role-words > .is-active { visibility: visible; animation: role-enter 400ms ease-out both; }
+.hero__role-words > span {
+  display: inline-block;
+  inline-size: max-content;
+  padding-inline: var(--space-4);
+  animation: role-enter 400ms ease-out both;
+}
 @keyframes role-enter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@media (min-width: 1100px) {
+  .hero__role { white-space: nowrap; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero__role-words > .is-active { animation: none; }
+  .hero__role-words { transition: none; }
+  .hero__role-words > span { animation: none; }
 }
 @media (min-width: 48rem) and (max-height: 759px) {
   .portrait__stage { inline-size: clamp(160px, 29svh, 220px); }
