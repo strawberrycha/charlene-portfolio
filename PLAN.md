@@ -75,6 +75,7 @@
   - [x] Set the real email, update Skills & Interests and regenerate the share card.
   - [x] Allow the italic headline punctuation to overhang its gradient box.
   - [x] Use the university role line and ease between measured widths.
+  - [x] Fit and verify the new Hush cutout, remove the lock, and add a keyboard-accessible hover pause.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.

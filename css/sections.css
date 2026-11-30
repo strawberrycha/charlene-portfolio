@@ -182,32 +182,8 @@
   color: var(--accent-text);
   font: 400 0.7rem/1.5 var(--font-mono);
 }
-.portrait--peek .portrait__chip, .portrait--full .portrait__chip { display: block; }
-
-.portrait__note, .portrait__toggle {
-  color: var(--muted);
-  font: 400 0.75rem/1.5 var(--font-mono);
-}
-
-.portrait__note {
-  display: block;
-  margin-block-start: var(--space-8);
-  transition: opacity var(--duration-hover);
-}
-.portrait__note--used { opacity: 0; }
-.portrait__toggle {
-  min-block-size: 28px;
-  background: var(--bg);
-  border: 0;
-  color: var(--accent-text);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  cursor: pointer;
-}
-.portrait__note[hidden], .portrait__toggle[hidden] { display: none; }
 
 @media (min-width: 64rem) {
-  .portrait__note { position: absolute; inset: 48% auto auto calc(100% + var(--space-24)); inline-size: 9rem; text-align: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -231,19 +207,6 @@
 .portrait--peek .portrait__stage { transition: none; }
 
 
-.portrait__toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-4);
-  min-block-size: 32px;
-  padding-inline: var(--space-8);
-  border: 1px solid var(--muted);
-  border-radius: 999px;
-  text-decoration: none;
-}
-
-.portrait__toggle:hover, .portrait__toggle[aria-pressed="true"] { background: var(--nav-active); }
 
 @media (prefers-reduced-motion: reduce) {
   .portrait__stage { transform: none; transition: none; }
@@ -456,7 +419,6 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 }
 .portrait__stage::before, .portrait::before { content: none; }
 .portrait__stage > img { inset: 0; }
-.portrait__note { position: static; inline-size: auto; text-align: center; margin-block-start: 0; }
 
 .home-shell { position: relative; }
 .hero__pass > .hero__interests {
@@ -473,8 +435,6 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 @media (min-width: 48rem) {
   .hero__pass { block-size: 100svh; min-block-size: 0; padding-block: 70px 46px; }
   .hero__scroll { position: absolute; inset: auto auto 14px; }
-  .portrait__toggle { min-block-size: 27px; }
-  .portrait__note { font-size: 0.67rem; }
 }
 @media (max-height: 759px) { .hero__eyebrow { display: none; } }
 @media (max-height: 639px) and (min-width: 48rem) {
@@ -563,9 +523,9 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   text-shadow: 0 0 5px var(--bg);
 }
 
-.hero__pass > .hero__motion {
-  position: absolute;
-  inset: auto 16px 86px auto;
+
+.hero__motion-controls .hero__motion {
+  position: static;
   padding: 6px 0;
   min-block-size: 28px;
   border: 0;
@@ -575,9 +535,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   letter-spacing: 0.16em;
   text-decoration: none;
 }
-.hero__pass > .hero__motion:hover { color: var(--text); }
 @media (max-width: 74.999rem), (max-height: 719px) {
-  .hero__pass > .hero__motion { position: static; }
 }
 
 .hero__playback { position: fixed; z-index: 8; inset: auto 16px 16px auto; }
@@ -611,7 +569,6 @@ html[data-loader] .hero__playback { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .record-disc, .record-dock--playing .record-disc { animation: none; transition: none; } }
 
 @media (min-width: 48rem) and (max-width: 74.999rem), (min-width: 48rem) and (max-height: 719px) {
-  .hero__pass > .hero__motion { position: absolute; inset: auto auto 47px; }
 }
 
 @media (min-width: 48rem) and (max-height: 719px) {
@@ -624,51 +581,51 @@ html[data-loader] .hero__playback { visibility: hidden; }
   .portrait__stage { inline-size: clamp(180px, min(33svh, 72vw), 330px); }
 }
 
-.portrait__stage { overflow: hidden; }
+.portrait__stage { overflow: visible; }
 .portrait__layer {
-  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  position: absolute;
+  inset: -8% 0 0;
+  overflow: hidden;
+  pointer-events: none;
   mask-image: linear-gradient(var(--text) 82%, transparent);
-  transition: opacity 350ms var(--ease-motion);
 }
+.portrait__layer img { position: absolute; inset-block-start: 7.4074%; }
 .portrait__hush { opacity: 0; }
 .portrait__hush img {
   transform-origin: top left;
-  transform: translate(8%, -3%) scale(.83);
+  transform: translate(7%, -.24%) scale(.858);
   mask-image: linear-gradient(var(--text) 88%, transparent);
 }
-.portrait--peek:not(.portrait--full) .portrait__main {
+.portrait--peek .portrait__main {
   mask-image: linear-gradient(var(--text) 82%, transparent), radial-gradient(circle at var(--mx, 50%) var(--my, 50%), transparent calc(var(--r, 0px) * .55), var(--text) var(--r, 0px));
   mask-composite: intersect;
 }
-.portrait--peek:not(.portrait--full) .portrait__hush {
+.portrait--peek .portrait__hush {
   opacity: 1;
   mask-image: linear-gradient(var(--text) 82%, transparent), radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--text) calc(var(--r, 0px) * .55), transparent var(--r, 0px));
   mask-composite: intersect;
-  transition: none;
 }
-.portrait--full .portrait__main { opacity: 0; }
-.portrait--full .portrait__hush { opacity: 1; }
-.portrait .portrait__toggle {
-  position: absolute; inset: 56% auto auto calc(100% + 24px);
-  display: block; inline-size: 144px; min-height: 30px; padding: 0;
-  text-align: start; border: 0; border-radius: 8px; text-decoration: none;
-  background: transparent; color: var(--muted); font: 400 10px/1.55 var(--font-mono);
-  text-transform: uppercase; letter-spacing: .15em;
+.portrait__caption {
+  position: absolute;
+  inset: 56% auto auto calc(100% + var(--space-24));
+  margin: 0;
+  inline-size: 144px;
+  text-align: start;
+  color: var(--muted);
+  font: 400 10px/1.55 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .15em;
 }
-.portrait .portrait__toggle:hover { color: var(--text); background: transparent; }
-.portrait .portrait__toggle[hidden] { display: none; }
 @media (max-width: 47.999rem) {
-  .portrait .portrait__toggle { position: static; text-align: center; margin-inline: auto; inline-size: auto; }
+  .portrait__caption { position: static; text-align: center; margin-inline: auto; inline-size: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .portrait--peek:not(.portrait--full) :is(.portrait__hush,.portrait__main) {
+  .portrait__layer, .portrait--peek :is(.portrait__main, .portrait__hush) {
     mask-image: linear-gradient(var(--text) 82%, transparent);
-    transition: opacity 350ms var(--ease-motion);
+    transition: opacity 150ms var(--ease-motion);
   }
   .portrait--peek .portrait__main { opacity: 0; }
-  .portrait--peek .portrait__hush { opacity: 1; }
 }
-
 .hero__role {
   margin: 0;
   color: var(--muted);
@@ -756,7 +713,6 @@ html[data-loader] .hero__playback { visibility: hidden; }
 
 @media (min-width: 75rem) and (min-height: 720px) {
   .hero__pass > .hero__interests { inset-block-end: 82px; }
-  .hero__pass > .hero__motion { inset-block-end: 92px; }
 }
 @media (48rem <= width < 75rem), (min-width: 48rem) and (max-height: 719px) {
   .hero__pass > .hero__interests {
@@ -764,7 +720,6 @@ html[data-loader] .hero__playback { visibility: hidden; }
     max-inline-size: min(23vw, 14rem); padding: 0;
   }
   .hero__interests ul { display: block; }
-  .hero__pass > .hero__motion { inset: auto var(--space-16) 86px auto; }
 }
 
 @media (48rem <= width < 75rem) and (min-height: 720px) {
@@ -780,4 +735,23 @@ html[data-loader] .hero__playback { visibility: hidden; }
   padding-inline-end: .16em;
   margin-inline-end: -.16em;
   overflow: visible;
+}
+
+.hero__motion-controls {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+}
+.hero__motion-controls .hero__motion:hover { color: var(--text); }
+.hero__motion-controls .hero__motion:focus-visible { border-radius: 8px; outline-offset: 3px; }
+@media (min-width: 75rem) and (min-height: 760px) {
+  .hero__motion-controls {
+    position: absolute;
+    inset: auto var(--space-16) 86px auto;
+    justify-items: end;
+  }
+}
+@media (48rem <= width < 75rem), (min-width: 48rem) and (max-height: 759px) {
+  .hero__pass { grid-template-rows: auto auto; align-content: start; }
+  .hero__motion-controls { grid-row: 2; }
 }

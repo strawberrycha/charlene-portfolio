@@ -29,6 +29,7 @@ const commands = [...sectionCommands,
   { category: 'Appearance', label: 'Toggle theme', action: () => theme.click() },
   { category: 'Playback', label: 'Play or pause music', action: () => music.click() },
   { category: 'Playback', label: 'Pause or play background animation', action: () => document.querySelector('[data-motion-toggle]').click() },
+  { category: 'Playback', label: 'Pause or play agent hover', action: () => document.querySelector('[data-agent-hover-toggle]').click() },
   { category: 'Profile', label: 'Open LinkedIn', action: () => document.querySelector('[data-linkedin]').click() },
   ...socialCommands
 ];

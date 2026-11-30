@@ -129,7 +129,7 @@ export function startGlyphBackground(hero) {
     runs.length = 0;
     nextRun = Math.max(age, introDuration) + between(0.9, 1.6);
     const heroBounds = hero.getBoundingClientRect();
-    const textBounds = [...hero.querySelectorAll('#hero-title, .hero__eyebrow, .hero__name, .hero__role, .hero__actions, .hero-email, .hero__socials, .hero__interests, .portrait__toggle, .hero__motion, .hero__scroll')]
+    const textBounds = [...hero.querySelectorAll('#hero-title, .hero__eyebrow, .hero__name, .hero__role, .hero__actions, .hero-email, .hero__socials, .hero__interests, .portrait__caption, .hero__motion-controls, .hero__scroll')]
       .map(element => element.getBoundingClientRect()).filter(box => box.width && box.height);
     cells.length = columns * rows;
     for (let index = 0; index < cells.length; index++) {
