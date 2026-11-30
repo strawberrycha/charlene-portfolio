@@ -94,5 +94,6 @@
 - [ ] Phase 7 — Credentials
 - [ ] Phase 8 — Resume
 - [ ] Phase 9 — QA + polish + deploy
+  - [x] Commit pending artwork and glyph changes, remove the superseded Hush file, and review ignored files.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.
