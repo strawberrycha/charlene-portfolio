@@ -33,17 +33,9 @@ const nav = document.querySelector('.site-nav');
 const toastElement = document.querySelector('#theme-toast');
 function measureToast() {
   const bottom = nav.getBoundingClientRect().bottom;
-  const selector = '.hero__eyebrow, #hero-title, .hero__name, .hero__socials, .stats h2, .section-divider';
-  const center = document.documentElement.clientWidth / 2;
-  const halfWidth = Math.max(165, toastElement.offsetWidth / 2);
-  const blockers = [...document.querySelectorAll(selector)].map(element => element.getBoundingClientRect())
-    .filter(box => box.height && box.right > center - halfWidth && box.left < center + halfWidth);
-  const collides = top => blockers.some(box => box.bottom > top - 8 && box.top < top + 40);
-  let top = bottom + 10;
-  if (collides(top)) top = bottom + 6;
-  for (const box of blockers.sort((a, b) => a.top - b.top)) {
-    if (box.bottom > top - 8 && box.top < top + 40) top = Math.ceil(box.bottom + 8);
-  }
+  const first = [...document.querySelectorAll('.hero__eyebrow, #hero-title')].find(element => element.getClientRects().length);
+  const room = first ? first.getBoundingClientRect().top - bottom : Infinity;
+  const top = bottom + (room >= 48 ? 10 : 6);
   root.style.setProperty('--theme-toast-top', top + 'px');
 }
 new ResizeObserver(measureToast).observe(nav);
