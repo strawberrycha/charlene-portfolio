@@ -33,7 +33,6 @@
   - [x] Install the new fonts, neutral palette, anchor easing, and circular theme transition.
   - [x] Refine the strawberry navigation, backdrop, and pointer-specific magnetic strengths.
   - [x] Add the editorial heading, loader-triggered entrance, and Quick Jump.
-  - [x] Build the framed portrait and a pink reveal.
   - [x] Use muted glyphs, strawberry flashes, the horizon beam, and reduced-motion-aware scroll pass-through.
   - [x] Apply the strawberry gradient to the transform-based scroll indicator.
   - [x] Refine the capped strawberry seed trail with a gentle drifting exit.
@@ -58,17 +57,17 @@
   - [x] Shrink the dock and use theme-aware plum vinyl with a plain label and center hole.
   - [x] Center the Strawberry Night and Strawberry Milk notifications below the nav.
   - [x] Group palette commands and add hover selection, keyboard cycling, and the requested Quick Jump label.
-  - [x] Restore and align the upper-body pink cutout, and use an opaque lens plus a separate lock state.
   - [x] Verify Revision 4 layouts in both themes, including the lens, touch drag, pinned HUD, toast, palette, dock states, reload, and motion fallbacks.
   - [x] Slow the glyph bed and add low-opacity sequential runs with eased cell envelopes.
-  - [x] Rebuild the waist-up cutout and share its centered, zoomed-out alignment between lens and lock.
   - [x] Measure the nav and keep the compact theme notice clear of hero text.
   - [x] Hold the keyboard HUD to one row with compact visible names and full-name tooltips.
   - [x] Verify Revision 5 at all five sizes in both themes, with 30 seconds of glyph observation per theme, pause and loader replay, and motion fallbacks.
   - [x] Anchor the compact theme notice to the measured nav edge.
   - [x] Define the seven specialties and roles, location, and contact settings.
+  - [x] Fit the Hush cutout to the studio portrait and share the spotlight state.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
+  - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
   - [ ] TODO: Replace the placeholder email.
   - [ ] TODO: Confirm Albay, PH.
   - [ ] TODO: phone mode revision

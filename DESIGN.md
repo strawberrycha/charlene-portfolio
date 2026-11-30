@@ -67,7 +67,6 @@ Use an interactive canvas pixel/glyph background as decoration behind the headli
 
 ## Home revision 3
 
-Keep the centered Home order. Use a transparent studio portrait and an aligned pink-outfit cutout, with an opaque circular lens and a separate lock state. The glyph field remains visible behind the hero. Limit strong flashes underneath text rather than adding a background veil. On desktop the hero fits one viewport, and the specialties move into a strip below 1200 px or 720 px of viewport height.
 
 The lower corners hold a keyboard shortcuts pill and an original strawberry record sleeve. Playback status is visible in text, and the sleeve animation becomes static under reduced motion.
 Keep iconography free of stars, sparkles, twinkles, and similar decorative glyphs or shapes, including in the background character set and record artwork.
@@ -80,4 +79,4 @@ Keep the music and keyboard controls pinned to opposite bottom corners. Let the 
 
 Keep the glyph bed at 0.13 base opacity. Individual pulses ease in for at least 250 ms and fade slowly. Short linked runs use strawberry pink, with occasional leaf green. Keep the lower cap behind hero text and preserve the static reduced-motion state.
 
-Use the same waist-up cutout and centered scale in the lens and the locked portrait. Reserve space for the 32 px theme notice between the floating nav and hero text. Keep the keyboard HUD to one row, with a shortened visible focus label and the full wording in its tooltip.
+The Hush interaction uses a single radius and pointer position with complementary masks and a shared bottom feather.

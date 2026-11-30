@@ -1,20 +1,18 @@
 const portrait = document.querySelector('[data-portrait]');
 const stage = portrait.querySelector('.portrait__stage');
 const toggle = portrait.querySelector('[data-reveal-toggle]');
-const note = portrait.querySelector('.portrait__note');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let visible = true;
 let hovering = false;
 let frame = 0;
 let leaveTimer;
-let point, target, stageSize;
+let point, target;
 let radius = 0;
 let previous;
 let down;
 let dragged = false;
 
 toggle.hidden = false;
-note.hidden = false;
 
 function queue() {
   if (!frame && visible && !reduced.matches) frame = requestAnimationFrame(draw);
@@ -28,11 +26,9 @@ function draw(now) {
   point.x += (target.x - point.x) * ease;
   point.y += (target.y - point.y) * ease;
   radius = Math.max(0, Math.min(1, radius + elapsed / (hovering ? 300 : -250)));
-  stage.style.setProperty('--reveal-x', point.x + '%');
-  stage.style.setProperty('--reveal-y', point.y + '%');
-  stage.style.setProperty('--lens-x', point.x * stageSize.width / 100 + 'px');
-  stage.style.setProperty('--lens-y', point.y * stageSize.height / 100 + 'px');
-  stage.style.setProperty('--reveal-radius', radius * 34 + 'cqw');
+  stage.style.setProperty('--mx', point.x + '%');
+  stage.style.setProperty('--my', point.y + '%');
+  stage.style.setProperty('--r', radius * 40 + 'cqw');
   if (radius === 0) portrait.classList.remove('portrait--peek');
   if ((hovering ? radius < 1 : radius > 0) || Math.hypot(target.x - point.x, target.y - point.y) > 0.12) queue();
   else previous = undefined;
@@ -45,12 +41,10 @@ function move(event) {
   clearTimeout(leaveTimer);
   const bounds = stage.getBoundingClientRect();
   if (!bounds.width || !bounds.height) return;
-  stageSize = bounds;
   target = { x: (event.clientX - bounds.left) / bounds.width * 100, y: (event.clientY - bounds.top) / bounds.height * 100 };
   if (!point || radius === 0) point = { ...target };
   hovering = true;
   portrait.classList.add('portrait--peek');
-  note.classList.add('portrait__note--used');
   queue();
 }
 
@@ -86,10 +80,9 @@ function toggleFull() {
     frame = 0;
     radius = 0;
     previous = undefined;
-    stage.style.setProperty('--reveal-radius', '0px');
+    stage.style.setProperty('--r', '0px');
     portrait.classList.remove('portrait--peek');
   }
-  note.classList.add('portrait__note--used');
 }
 toggle.addEventListener('click', toggleFull);
 stage.addEventListener('pointerup', () => { down = undefined; });
