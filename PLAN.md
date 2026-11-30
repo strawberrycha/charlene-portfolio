@@ -93,6 +93,7 @@
   - [x] Add fluid responsive tokens, safe-area conventions and permanent RWD rules.
   - [x] Reflow the hero, role, contact controls and skills on phones and tablets.
   - [x] Add a modal menu drawer, responsive overlays and capability-based keyboard tool visibility.
+  - [x] Add touch portrait toggling, adapt glyph work to device constraints and preserve user-initiated playback.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

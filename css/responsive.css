@@ -179,3 +179,32 @@ html.drawer-open { overflow: hidden; }
   .resume[open] { inline-size: auto; max-block-size: none; }
   .resume__header { position: static; }
 }
+
+.portrait__tap {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: var(--space-8);
+}
+.portrait__tap[hidden] { display: none; }
+@media (hover: none), (pointer: coarse) {
+  :where(button, a[href]) { -webkit-tap-highlight-color: var(--tap-highlight); user-select: none; }
+  .portrait__stage { touch-action: pan-y; }
+  :where(button, a[href]):active { color: var(--accent-text); }
+}
+@media (max-width: 640px) {
+  .loader__header {
+    padding: max(var(--space-8), env(safe-area-inset-top)) max(var(--space-16), env(safe-area-inset-right)) 0 max(var(--space-16), env(safe-area-inset-left));
+    align-items: center;
+    gap: var(--space-8);
+    font-size: .6875rem;
+  }
+  .loader__header > :first-child { min-inline-size: 0; }
+  .loader__skip { min-block-size: 44px; min-inline-size: 44px; }
+  .loader__track, .loader__status { inline-size: min(calc(100vw - 2 * var(--space-gutter)), 22rem); }
+}

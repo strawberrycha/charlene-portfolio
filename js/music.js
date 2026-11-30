@@ -120,6 +120,9 @@ dock.hidden = false;
 button.hidden = false;
 button.addEventListener('click', async () => {
   if (pending) return;
+  if (playing && audio?.state !== "running") {
+    try { await audio.resume(); return; } catch { error.hidden = false; return; }
+  }
   error.hidden = true;
   if (playing) {
     playing = false;

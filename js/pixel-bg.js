@@ -1,3 +1,5 @@
+import { finePointer } from './input-mode.js';
+
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=<>/?';
 const fontSize = 18;
 const palette = ['--bg-glyph', '--bg-glyph-hot-1', '--bg-glyph-hot-2', '--bg-glyph-leaf', '--accent-deep'];
@@ -21,6 +23,8 @@ export function startGlyphBackground(hero) {
   const pause = hero.querySelector('[data-motion-toggle]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const coarse = matchMedia('(pointer: coarse)');
+  const connection = navigator.connection;
+  const staticMode = () => reduced.matches || Boolean(connection?.saveData);
   const scheme = matchMedia('(prefers-color-scheme: dark)');
   const cells = [];
   const sparks = new Map();
@@ -43,7 +47,7 @@ export function startGlyphBackground(hero) {
   let font;
 
   function running() {
-    return !waitingForLoader && visible && !document.hidden && !reduced.matches && !paused;
+    return !waitingForLoader && visible && !document.hidden && !staticMode() && !paused;
   }
 
   function schedule() {
@@ -54,7 +58,7 @@ export function startGlyphBackground(hero) {
       previous = null;
       pointer = wakeSample = undefined;
     }
-    pause.hidden = reduced.matches;
+    pause.hidden = false;
     pause.setAttribute('aria-pressed', String(paused));
     pause.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
     pause.textContent = paused ? 'PLAY BACKGROUND' : 'PAUSE BACKGROUND';
@@ -64,7 +68,7 @@ export function startGlyphBackground(hero) {
     const { column, row, glyph, filled, phase, revealAt, x, y, edge, behindText, level } = cells[index];
     const { stepX, stepY, tileW, tileH, baseOpacity } = metrics;
     const spark = sparks.get(index);
-    const reveal = reduced.matches ? 1 : clamp((age - revealAt) / 0.28);
+    const reveal = staticMode() ? 1 : clamp((age - revealAt) / 0.28);
     const breeze = Math.sin(x * 0.019 + y * 0.012 - age * 0.189)
       * Math.cos(y * 0.021 - x * 0.008 + age * 0.108);
     const pulse = Math.sin(age * 0.54 + phase);
@@ -101,7 +105,7 @@ export function startGlyphBackground(hero) {
     const bounds = canvas.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
     font = `${fontSize}px ${style.getPropertyValue('--font-mono').trim()}`;
-    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const ratio = Math.min(devicePixelRatio || 1, coarse.matches ? 1.5 : 2);
     const width = canvas.clientWidth || bounds.width;
     const height = canvas.clientHeight || bounds.height;
     const tileW = Math.ceil((coarse.matches ? 15 : fontSize * 0.6) * ratio);
@@ -300,7 +304,7 @@ export function startGlyphBackground(hero) {
       if (age >= wake.end) wakes.delete(index);
     }
     // Stagger the ambient pass by row. Active cells still update every frame.
-    const stride = age < introDuration ? 3 : 8;
+    const stride = age < introDuration ? 3 : coarse.matches ? 12 : 8;
     for (let row = rowOffset % stride; row < metrics.rows; row += stride) {
       const start = row * metrics.columns;
       for (let offset = 0; offset < metrics.columns; offset++) draw(start + offset);
@@ -315,7 +319,7 @@ export function startGlyphBackground(hero) {
   }
 
   hero.addEventListener('pointermove', (event) => {
-    if (!running() || event.pointerType === 'touch') return;
+    if (!running() || !finePointer.matches || event.pointerType === 'touch') return;
     const point = localPoint(event);
     pointer = point;
   }, { passive: true });
@@ -353,7 +357,14 @@ export function startGlyphBackground(hero) {
     schedule();
   });
 
-  new ResizeObserver(reset).observe(canvas);
+  let resizeTimer;
+  function resize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(reset, 100);
+  }
+  new ResizeObserver(resize).observe(canvas);
+  screen.orientation?.addEventListener('change', resize);
+  connection?.addEventListener('change', reset);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();

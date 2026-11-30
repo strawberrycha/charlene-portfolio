@@ -1,6 +1,9 @@
+import { finePointer } from './input-mode.js';
+
 const hero = document.querySelector('#home');
 const portrait = hero.querySelector('[data-portrait]');
 const stage = portrait.querySelector('.portrait__stage');
+const tap = stage.querySelector('.portrait__tap');
 const canvas = stage.querySelector('canvas');
 const layers = [...stage.querySelectorAll('.portrait__layer')];
 const toggle = hero.querySelector('[data-agent-hover-toggle]');
@@ -14,9 +17,10 @@ const hash = seed => {
 };
 const cells = [];
 const dirty = [];
-let sources, context, frame, previous, pointer, point, touch, leaveTimer;
+let sources, context, frame, previous, pointer, point, leaveTimer;
 let visible = true;
 let paused = false;
+let revealed = false;
 let speed = 0;
 let elapsed = 0;
 
@@ -91,7 +95,8 @@ function draw(now) {
   const delta = previous === undefined ? 16.7 : Math.min(40, now - previous);
   previous = now;
   elapsed += delta;
-  const active = pointer && !paused;
+  const active = pointer && !paused && finePointer.matches;
+  const full = revealed && !paused && !finePointer.matches;
   if (active) {
     point ??= { ...pointer };
     const follow = 1 - .85 ** (delta / 16.7);
@@ -106,7 +111,7 @@ function draw(now) {
   dirty.length = 0;
   const reach = .38 * (1 + .2 * speed);
   for (const cell of cells) {
-    let target = false;
+    let target = full;
     if (active) {
       const distance = Math.hypot(cell.cx - point.x, cell.cy - point.y);
       const noise = Math.sin(cell.cx * 23 + elapsed * .001) * Math.cos(cell.cy * 19 - elapsed * .0007);
@@ -172,32 +177,38 @@ function stop(delay) {
   leaveTimer = setTimeout(clearPointer, delay);
 }
 
-stage.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') move(event); });
-stage.addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') stop(80); });
-stage.addEventListener('pointerdown', event => {
-  if (event.pointerType === 'touch' && event.isPrimary) touch = { id: event.pointerId, x: event.clientX, y: event.clientY };
-});
-stage.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'touch') { move(event); return; }
-  if (touch?.id !== event.pointerId) return;
-  if (!touch.dragged && Math.hypot(event.clientX - touch.x, event.clientY - touch.y) < 7) return;
-  touch.dragged = true;
-  move(event);
-});
-for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-  stage.addEventListener(type, event => {
-    if (touch?.id !== event.pointerId) return;
-    if (touch.dragged) stop(0);
-    touch = undefined;
-  });
+stage.addEventListener('pointerenter', event => { if (finePointer.matches && event.pointerType !== 'touch') move(event); });
+stage.addEventListener('pointerleave', () => { if (finePointer.matches) stop(80); });
+stage.addEventListener('pointermove', event => { if (finePointer.matches && event.pointerType !== 'touch') move(event); });
+
+function syncTap() {
+  tap.hidden = finePointer.matches;
+  tap.setAttribute('aria-pressed', String(revealed));
+  if (reduced.matches && !finePointer.matches) portrait.classList.toggle('portrait--peek', revealed && !paused);
+  queue();
 }
+tap.addEventListener('click', () => {
+  if (paused || finePointer.matches) return;
+  revealed = !revealed;
+  syncTap();
+});
+finePointer.addEventListener('change', () => {
+  revealed = false;
+  clearPointer();
+  syncTap();
+});
 toggle.addEventListener('click', () => {
   paused = !paused;
   toggle.setAttribute('aria-pressed', String(paused));
   toggle.textContent = paused ? 'PLAY AGENT HOVER' : 'PAUSE AGENT HOVER';
-  if (paused) clearPointer();
+  if (paused) {
+    revealed = false;
+    clearPointer();
+  }
+  tap.setAttribute('aria-disabled', String(paused));
+  syncTap();
 });
-
+syncTap();
 function suspend() {
   cancelAnimationFrame(frame);
   frame = previous = undefined;
@@ -209,6 +220,6 @@ new IntersectionObserver(([entry]) => {
   else queue();
 }).observe(hero);
 document.addEventListener('visibilitychange', () => { if (document.hidden) suspend(); else queue(); });
-reduced.addEventListener('change', () => { clearPointer(); prepare(); });
+reduced.addEventListener('change', () => { clearPointer(); prepare(); syncTap(); });
 new ResizeObserver(prepare).observe(stage);
 Promise.all(layers.map(layer => layer.firstElementChild.decode())).then(prepare, () => {});
