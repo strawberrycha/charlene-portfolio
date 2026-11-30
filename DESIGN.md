@@ -6,23 +6,23 @@ Use a pink-dominant strawberry palette with white and black. Define all tokens i
 
 | Token | Value |
 | --- | --- |
-| Background | #FCE9F0 |
-| Surface | #FFF5F8 |
-| Pressed and active surface | #F9DCE7 |
+| Background | #F3D5E1 |
+| Surface | #FAE6EE |
+| Pressed and active surface | #EBBFD1 |
 | Text | #2A1119 |
-| Muted | #704C5A |
-| Stroke | #EFC2D2 |
-| Strong stroke | #D98BA6 |
-| Accent text and focus | #A80F45 |
+| Muted | #6A4453 |
+| Stroke | #E3B1C4 |
+| Strong stroke | #C98099 |
+| Accent text and focus | #9E0E41 |
 | Graphic accent | #E8336F |
-| Accent gradient | #C8165A to #E8336F |
-| Soft accent | #F7A8C4 |
-| Leaf marker | #5F6E22 |
-| Glyph texture | #B8607E |
-| Tinted shadow | rgba(168, 15, 69, 0.12) |
+| Accent gradient | #BF1257 to #E02A66 |
+| Soft accent | #F29BB9 |
+| Leaf marker | #566421 |
+| Glyph texture | #A8566F |
+| Tinted shadow | rgba(158, 14, 65, 0.14) |
 | Error | #C4201A |
 
-Use pale surfaces for the navigation, pills and docks, and reserve the pressed tint for active states. Use the deeper berry for small accent text and focus outlines. Keep graphic pinks for the headline, rings, and decorative marks. The Resume paper stays white. Keep the glyph opacity caps and use a low-opacity accent glow behind the portrait.
+Use pale surfaces for the navigation, pills and docks, and reserve the pressed tint for active states. Use the deeper berry for small accent text and focus outlines. Keep graphic pinks for the headline, rings, and decorative marks. The Resume paper stays white. Reduce the resting light glyph opacity by 15% and keep the existing flash and run caps and use a low-opacity accent glow behind the portrait.
 ## Dark
 
 - `--bg` is `#0A0809`.
@@ -63,7 +63,7 @@ Fade in from 0 to 250 ms. Advance progress from 250 to 3350 ms, then show the re
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `--logo-berry` | `#E02A66` | `#FF5C93` |
+| `--logo-berry` | `#D82460` | `#FF5C93` |
 | `--logo-leaf` | `#798836` | `#798836` |
 | `--logo-seed` | `#FFF5E8` | `#FFF5E8` |
 
