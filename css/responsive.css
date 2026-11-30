@@ -359,3 +359,22 @@ html:has(.command-palette[open]) { overflow: hidden; }
   .command-palette li[role="option"] { min-block-size: 48px; align-items: center; }
   .command-palette__hint, .command-palette li[role="option"] span { display: none; }
 }
+
+@media (max-width: 1099px) {
+  .portrait__caption, .hero__role { text-wrap: balance; }
+}
+@media (max-width: 640px) and (pointer: coarse) {
+  html { scroll-padding-block-end: calc(80px + env(safe-area-inset-bottom)); }
+  .hero__pass, main > .section-placeholder:last-child { padding-block-end: calc(68px + env(safe-area-inset-bottom)); }
+  .hero__playback {
+    inset-inline-end: calc(12px + env(safe-area-inset-right));
+    inset-block-end: calc(12px + env(safe-area-inset-bottom));
+  }
+  .hero__playback:has(.record-dock) { padding: 2px; }
+  .record-dock { inline-size: min(12rem, calc(100vw - 28px)); gap: 4px; padding: 0 2px; }
+  .record-art { inline-size: 56px; block-size: 36px; }
+  .record-disc, .record-sleeve { inline-size: 36px; block-size: 36px; }
+  .record-copy { white-space: nowrap; font-size: .75rem; }
+  .record-copy [data-record-state] { display: none; }
+  .hero__playback .music { inline-size: 44px; min-block-size: 44px; }
+}
