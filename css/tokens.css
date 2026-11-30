@@ -133,3 +133,15 @@ html[data-theme="dark"] {
   --paper-error: #A51C16;
   --paper-ink: #000000;
 }
+
+:root {
+  --step-0: clamp(1rem, .95rem + .2vw, 1.125rem);
+  --step-1: clamp(1.25rem, 1rem + .9vw, 2rem);
+  --step-2: clamp(2rem, 1rem + 4vw, 4rem);
+  --step-3: clamp(2.25rem, 10vw, 6rem);
+  --space-gutter: clamp(var(--space-16), 4vw, var(--space-48));
+  --space-section: clamp(var(--space-48), 8vw, var(--space-96));
+  --container-max: 88rem;
+  --touch-target: 44px;
+  --tap-highlight: color-mix(in srgb, var(--accent) 22%, transparent);
+}

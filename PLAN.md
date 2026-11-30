@@ -90,6 +90,7 @@
   - [x] Apply the pale pink palette to the light theme and preserve the dark token values.
   - [x] Apply the deeper dusty pink light palette and reduce resting light glyph opacity.
   - [x] Update the hero actions, background control and scroll cue.
+  - [x] Add fluid responsive tokens, safe-area conventions and permanent RWD rules.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

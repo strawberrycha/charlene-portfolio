@@ -104,3 +104,19 @@ Keep the paired portrait captions level and give both cutouts equal transparent 
 The Hush hover renders the aligned cutouts into a single canvas using square, dithered cells. The offscreen layers share a bottom fade from 82% to 100%. The main photograph remains available as an image with alt text. Reduced motion uses a whole-portrait crossfade.
 
 The role line rotates through Data Analytics, Web Development, Content Creation, Video Editing, and Cybersecurity. Reduced motion shows Data Analytics.
+
+## Responsive rules
+
+- Use mobile-first breakpoints chosen by content fit, starting at 360, 480, 640, 768, 1024, 1280 and 1536 px as needed. Keep zoom and both orientations available. Use the shared container, fluid type and spacing tokens, and safe-area insets.
+- Use flexible media with intrinsic dimensions. Keep flex and grid items shrinkable and wrap long text. Never conceal horizontal overflow on the document. Use vh as a fallback for svh or dvh and let short screens scroll.
+- Keep phone body text and form fields at least 16 px, compact labels at least 11 px, controls at least 44 × 44 px, and neighboring targets 8 px apart. Match hover affordances with keyboard focus and touch active states. Apply hover effects only on fine hover pointers.
+- Check reflow at 320 CSS px, 200% zoom, 400% zoom on a 1280 px window, and with WCAG text-spacing overrides. Respect reduced motion, including a shortened static loader.
+- Use the approved light and dark theme tokens for all future sections. Pure white in light mode is reserved for Resume paper. Keep the existing content, error, iconography and flash rules.
+
+### Definition of done
+
+- No horizontal scroll at 320 px. Text and media remain readable in either orientation and at zoom.
+- Interactive targets meet 44 px on touch, and keyboard focus and touch activation both work.
+- Both themes and reduced motion work. Fixed elements clear each other and content remains reachable.
+
+The dusty-pink light palette above is the approved final palette for all future sections.
