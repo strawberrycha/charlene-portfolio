@@ -77,6 +77,9 @@
   - [x] Use the university role line and ease between measured widths.
   - [x] Fit and verify the new Hush cutout, remove the lock, and add a keyboard-accessible hover pause.
   - [x] Add the Albay and UTC+8 caption and enlarge the portrait with a compact desktop layout.
+  - [x] Scatter the glyph wake, smooth speed and presence, and slow character changes.
+  - [x] Check both themes at five viewport sizes, loader replay, the two keyboard pause controls, Alt+6, reduced motion, and the no-JavaScript fallback.
+  - [x] Add a repeatable check for transparent portrait headroom.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.

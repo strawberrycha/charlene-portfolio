@@ -63,7 +63,7 @@ The loader plays on every full load, reload, and back/forward cache restore. SKI
 
 ## Hero background
 
-Use an interactive canvas pixel/glyph background as decoration behind the headline. The canvas uses the local DM Mono face. The glyph bed uses muted mauve-gray. Flashes use the strawberry accents, with leaf green used for roughly one in ten. Fade the outer edges and veil the headline area with the background color. Keep text at 4.5:1 contrast or higher, including during flashes. Provide a pause control and keep a static grid under reduced motion.
+Use an interactive canvas pixel/glyph background as decoration behind the headline. The canvas uses the local JetBrains Mono face. The glyph bed uses muted mauve-gray. Flashes use the strawberry accents, with leaf green used for roughly one in ten. Fade the outer edges and veil the headline area with the background color. Keep text at 4.5:1 contrast or higher, including during flashes. Provide a pause control and keep a static grid under reduced motion.
 
 ## Home revision 3
 
@@ -86,3 +86,7 @@ The Hush interaction uses a single radius and pointer position with complementar
 The role line eases between measured word widths, and the contact pill sits between the hero actions and socials. The portrait and Hush layers share the same stage and bottom fade. The content, motion control, skills and interests, and scroll link share one scroll effect. The canvas and horizon are separate layers.
 
 The Resume dialog uses the same light paper tokens in both themes and prints as black text on white paper with 12 mm margins. The share card uses the dark palette, self-hosted typography, and a central 1000 × 500 px safe area within a 1200 × 630 px image.
+
+## Home revision 8
+
+Keep the paired portrait captions level and give both cutouts equal transparent headroom. The Hush reveal responds to mouse hover or touch drag, and its independent pause button sits with the background animation control. The background uses a 120 px pointer wake with scattered cells, a 350 ms entrance, a 300 ms hold, and a 1.4 s fade. Lit characters change at 500–1000 ms intervals, with lower brightness behind text.

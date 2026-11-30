@@ -764,3 +764,7 @@ html[data-loader] .hero__playback { visibility: hidden; }
 @media (min-width: 48rem) and (max-height: 690px) {
   .portrait__stage { inline-size: clamp(160px, 25svh, 170px); }
 }
+
+@media (max-width: 47.999rem) {
+  .hero__motion-controls { grid-auto-flow: column; }
+}

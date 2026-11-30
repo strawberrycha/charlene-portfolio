@@ -34,6 +34,8 @@ export function startGlyphBackground(hero) {
   let age = 0;
   let rowOffset = 0;
   let pointer;
+  let wakeSample;
+  let nextWakeSample = 0;
   let font;
 
   function running() {
@@ -46,7 +48,7 @@ export function startGlyphBackground(hero) {
       cancelAnimationFrame(request);
       request = 0;
       previous = null;
-      pointer = undefined;
+      pointer = wakeSample = undefined;
     }
     pause.hidden = reduced.matches;
     pause.setAttribute('aria-pressed', String(paused));
@@ -67,13 +69,13 @@ export function startGlyphBackground(hero) {
       : 0;
     const rest = filled ? baseOpacity * (0.86 + breeze * 0.21 + pulse * 0.12) : 0;
     const wake = wakes.get(index);
-    const hover = wake ? wake.strength * ease(clamp((age - wake.start) / .18)) * ease(1 - clamp((age - wake.seen) / .9)) : 0;
+    const hover = wake ? wake.strength * ease(clamp((age - wake.start) / .35)) * ease(clamp((wake.end - age) / 1.4)) : 0;
     const ambient = Math.min(behindText ? 0.14 : spark?.peak ?? 0, spark?.strength ?? 0) * activity;
-    const light = Math.max(ambient, Math.min(behindText ? .10 : .70, hover));
+    const light = Math.max(ambient, Math.min(behindText ? .08 : .50, hover));
     const baseLevel = Math.round(rest * (1 - Math.max(activity, hover)) * reveal * edge * 128);
     const flashLevel = Math.round(light * reveal * edge * 128);
     const color = flashLevel ? (hover > ambient ? wake.color : spark?.color ?? 0) : 0;
-    const displayedGlyph = hover > .08 ? wake.glyph : glyph;
+    const displayedGlyph = hover > .08 && !behindText ? wake.glyph : glyph;
     const stamp = ((color * 129 + flashLevel) * 129 + baseLevel) * glyphs.length + displayedGlyph;
     if (stamp === level) return;
     cells[index].level = stamp;
@@ -144,7 +146,7 @@ export function startGlyphBackground(hero) {
           x + heroBounds.left - stepX / 2 <= box.right && y + heroBounds.top + stepY / 2 >= box.top &&
           y + heroBounds.top - stepY / 2 <= box.bottom),
         edge: clamp(Math.min(x, width - x, y, height - y) / edgeWidth),
-        glyph: randomGlyph(), phase: Math.random() * 6.28,
+        threshold: Math.random(), glyph: randomGlyph(), phase: Math.random() * 6.28,
         filled: Math.random() < (coarse.matches ? 0.68 : 0.9),
         revealAt: distance * (introDuration - 0.28), level: -1
       };
@@ -200,32 +202,46 @@ export function startGlyphBackground(hero) {
     return row * metrics.columns + column;
   }
 
-  function wakePointer() {
-    if (!pointer) return;
-    const { columns, rows, stepX, stepY } = metrics;
-    const radius = 160 + pointer.speed * Math.max(0, 1 - (age - pointer.age) / .25) * 26;
-    const firstColumn = Math.max(0, Math.floor((pointer.x - radius) / stepX));
-    const lastColumn = Math.min(columns - 1, Math.floor((pointer.x + radius) / stepX));
-    const firstRow = Math.max(0, Math.floor((pointer.y - radius) / stepY));
-    const lastRow = Math.min(rows - 1, Math.floor((pointer.y + radius) / stepY));
-    for (let row = firstRow; row <= lastRow; row++) {
-      for (let column = firstColumn; column <= lastColumn; column++) {
+  function wakePointer(elapsed) {
+    if (!pointer || elapsed <= 0) return;
+    wakeSample ??= { x: pointer.x, y: pointer.y, stir: 0, presence: 0 };
+    const sample = wakeSample;
+    const follow = 1 - Math.exp(-elapsed / .07);
+    const dx = (pointer.x - sample.x) * follow;
+    const dy = (pointer.y - sample.y) * follow;
+    sample.x += dx;
+    sample.y += dy;
+    sample.stir += (clamp(Math.hypot(dx, dy) / elapsed / 1350) - sample.stir) * (1 - Math.exp(-elapsed / .15));
+    sample.presence += (1 - sample.presence) * (1 - Math.exp(-elapsed / .25));
+    if (age < nextWakeSample) return;
+    nextWakeSample = age + .065;
+    const { columns, rows, stepX, stepY, lightTheme } = metrics;
+    const radius = 120 * (1 + .25 * sample.stir);
+    const left = Math.max(0, Math.floor((sample.x - radius) / stepX));
+    const right = Math.min(columns - 1, Math.floor((sample.x + radius) / stepX));
+    const top = Math.max(0, Math.floor((sample.y - radius) / stepY));
+    const bottom = Math.min(rows - 1, Math.floor((sample.y + radius) / stepY));
+    for (let row = top; row <= bottom; row++) {
+      for (let column = left; column <= right; column++) {
         const index = row * columns + column;
+        if (wakes.has(index)) continue;
         const cell = cells[index];
-        const falloff = clamp(1 - Math.hypot(cell.x - pointer.x, cell.y - pointer.y) / radius);
-        if (!falloff) continue;
-        let wake = wakes.get(index);
-        if (!wake) {
-          wake = { start: age, next: age + between(.10, .166), glyph: cell.glyph,
-            color: Math.random() < .025 ? 3 : falloff > .48 ? 2 : metrics.lightTheme ? 4 : 1 };
-          wakes.set(index, wake);
-        }
-        wake.seen = age;
-        wake.strength = ease(falloff) * (.63 + pointer.speed * .07);
+        if (!cell.filled) continue;
+        const falloff = ease(clamp(1 - Math.hypot(cell.x - sample.x, cell.y - sample.y) / radius));
+        const noise = Math.sin(cell.phase + age * .48) * .11;
+        const chance = falloff * sample.presence * (.76 + .12 * sample.stir);
+        if (!falloff || chance <= .16 + cell.threshold * .68 + noise) continue;
+        wakes.set(index, {
+          start: age,
+          end: age + 2.05,
+          next: age + between(.5, 1),
+          glyph: cell.glyph,
+          strength: (.24 + .26 * Math.sqrt(falloff)) * (.88 + .12 * sample.stir),
+          color: Math.random() < 1 / 15 ? 3 : falloff > .55 ? 2 : lightTheme ? 4 : 1
+        });
       }
     }
   }
-
   function moveWalkers() {
     for (let index = walkers.length - 1; index >= 0; index--) {
       const walker = walkers[index];
@@ -263,7 +279,7 @@ export function startGlyphBackground(hero) {
         ignite(Math.floor(Math.random() * cells.length), between(0.14, 0.26), between(1.2, 2.0), between(0.25, 0.4), Math.random() < 1 / 24 ? 3 : 1);
       }
       updateRuns();
-      wakePointer();
+      wakePointer(elapsed);
       moveWalkers();
     }
     for (const [index, spark] of sparks) {
@@ -271,12 +287,12 @@ export function startGlyphBackground(hero) {
       if (spark.until <= age) sparks.delete(index);
     }
     for (const [index, wake] of wakes) {
-      if (age >= wake.next && age - wake.seen < .9) {
+      if (age >= wake.next && wake.end - age > .25) {
         wake.glyph = randomGlyph();
-        wake.next = age + between(.10, .166);
+        wake.next = age + between(.5, 1);
       }
       draw(index);
-      if (age - wake.seen >= .9) wakes.delete(index);
+      if (age >= wake.end) wakes.delete(index);
     }
     // Stagger the ambient pass by row. Active cells still update every frame.
     const stride = age < introDuration ? 3 : 8;
@@ -296,11 +312,9 @@ export function startGlyphBackground(hero) {
   hero.addEventListener('pointermove', (event) => {
     if (!running() || event.pointerType === 'touch') return;
     const point = localPoint(event);
-    const speed = pointer ? Math.hypot(point.x - pointer.x, point.y - pointer.y) /
-      Math.max(8, event.timeStamp - pointer.time) : 0;
-    pointer = { ...point, speed: clamp(speed), time: event.timeStamp, age };
+    pointer = point;
   }, { passive: true });
-  hero.addEventListener('pointerleave', () => { pointer = undefined; });
+  hero.addEventListener('pointerleave', () => { pointer = wakeSample = undefined; });
   hero.addEventListener('click', (event) => {
     if (!running() || !metrics || !event.detail || event.target.closest('button, a')) return;
     const { x, y } = localPoint(event);
