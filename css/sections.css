@@ -775,3 +775,6 @@ html[data-loader] .hero__playback { visibility: hidden; }
 }
 .hero__role-words { text-align: end; white-space: nowrap; }
 .hero__role-words > span { padding-inline-end: 0; }
+
+.hero__contact { display: grid; justify-items: center; gap: var(--space-8); }
+.hero__motion-controls { align-content: start; grid-auto-rows: min-content; row-gap: 10px; }
