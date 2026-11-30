@@ -768,3 +768,10 @@ html[data-loader] .hero__playback { visibility: hidden; }
 @media (max-width: 47.999rem) {
   .hero__motion-controls { grid-auto-flow: column; }
 }
+
+.portrait__caption--right { inline-size: 150px; letter-spacing: .10em; text-wrap: pretty; }
+@media (max-width: 47.999rem) {
+  .portrait__caption--right { inline-size: auto; }
+}
+.hero__role-words { text-align: end; white-space: nowrap; }
+.hero__role-words > span { padding-inline-end: 0; }

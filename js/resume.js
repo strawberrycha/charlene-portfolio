@@ -47,7 +47,7 @@ dialog.innerHTML = `
 const select = selector => dialog.querySelector(selector);
 for (const [selector, value] of Object.entries({
   '#resume-name': resume.name, '[data-resume-role]': resume.role,
-  '[data-resume-school]': resume.school, '[data-resume-location]': site.location,
+  '[data-resume-school]': resume.school, '[data-resume-location]': '[Placeholder] Current city',
   '[data-resume-email]': site.email, '[data-resume-github]': resume.github
 })) select(selector).textContent = value;
 select('[data-resume-email]').href = 'mailto:' + site.email;

@@ -4,8 +4,7 @@ export const site = Object.freeze({
     'Content Creation and Video Editing', 'Technical Documentation and Research',
     'Systems Analysis and Design', 'Cybersecurity'
   ],
-  roles: ['Data', 'Web', 'Video', 'Systems', 'Security', 'Research', 'Speaking'],
-  location: 'Albay, PH',
+  roles: ['Data', 'Web', 'Video', 'Systems', 'Cybersecurity', 'Research', 'Communication'],
   email: 'charlenemaetiboradille@gmail.com',
   linkedIn: null
 });
