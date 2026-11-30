@@ -90,3 +90,5 @@ The Resume dialog uses the same light paper tokens in both themes and prints as 
 ## Home revision 8
 
 Keep the paired portrait captions level and give both cutouts equal transparent headroom. The Hush reveal responds to mouse hover or touch drag, and its independent pause button sits with the background animation control. The background uses a 120 px pointer wake with scattered cells, a 280 ms entrance, a 120 ms hold, and a 550 ms fade. The canvas renders both resting glyphs and highlights at 55% of their calculated opacity, with a lower cap behind text.
+
+The Hush hover renders the aligned cutouts into a single canvas using square, dithered cells. The offscreen layers share a bottom fade from 82% to 100%. The main photograph remains available as an image with alt text. Reduced motion uses a whole-portrait crossfade.

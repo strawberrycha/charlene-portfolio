@@ -8,7 +8,7 @@
 </style>
 <main>
   <h1>Portrait headroom check</h1>
-  <p role="status">Checking the top 2% of both aligned portrait layers.</p>
+  <p role="status">Checking the top 2% and shoulder fit of both aligned portrait layers.</p>
 </main>
 <script type="module">
   const status = document.querySelector('[role="status"]');
@@ -35,6 +35,10 @@
       await image.decode();
       const box = layer.getBoundingClientRect();
       const art = image.getBoundingClientRect();
+      if (layer.classList.contains('portrait__hush') &&
+          (art.left < box.left - 1 || art.right > box.right + 1)) {
+        throw new Error('The Hush shoulders extend beyond the stage.');
+      }
       canvas.width = Math.ceil(box.width);
       canvas.height = Math.ceil(box.height);
       context.drawImage(image, art.left - box.left, art.top - box.top, art.width, art.height);
@@ -44,7 +48,7 @@
         throw new Error(image.getAttribute('src') + ' has visible pixels in the reserved headroom.');
       }
     }
-    status.textContent = 'Pass. The top 2% of both layers is transparent.';
+    status.textContent = 'Pass. The top 2% of both layers is transparent and the Hush shoulders fit.';
     status.dataset.result = 'pass';
   } catch (error) {
     status.textContent = 'Check failed. ' + error.message;

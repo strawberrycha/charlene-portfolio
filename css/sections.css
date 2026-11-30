@@ -585,18 +585,11 @@ html[data-loader] .hero__playback { visibility: hidden; }
 .portrait__hush { opacity: 0; }
 .portrait__hush img {
   transform-origin: top left;
-  transform: translate(4.1%, -1.2%) scale(.913);
+  transform: translate(5.1%, 1.6%) scale(.889);
   mask-image: linear-gradient(var(--text) 88%, transparent);
 }
-.portrait--peek .portrait__main {
-  mask-image: linear-gradient(var(--text) 82%, transparent), radial-gradient(circle at var(--mx, 50%) var(--my, 50%), transparent calc(var(--r, 0px) * .55), var(--text) var(--r, 0px));
-  mask-composite: intersect;
-}
-.portrait--peek .portrait__hush {
-  opacity: 1;
-  mask-image: linear-gradient(var(--text) 82%, transparent), radial-gradient(circle at var(--mx, 50%) var(--my, 50%), var(--text) calc(var(--r, 0px) * .55), transparent var(--r, 0px));
-  mask-composite: intersect;
-}
+.portrait__canvas { position: absolute; inset: -8% 0 0; inline-size: 100%; block-size: 108%; pointer-events: none; }
+.portrait--canvas .portrait__layer { opacity: 0; }
 .portrait__caption {
   position: absolute;
   inset: 56% auto auto calc(100% + var(--space-24));
@@ -612,11 +605,9 @@ html[data-loader] .hero__playback { visibility: hidden; }
   .portrait__caption { position: static; text-align: center; margin-inline: auto; inline-size: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .portrait__layer, .portrait--peek :is(.portrait__main, .portrait__hush) {
-    mask-image: linear-gradient(var(--text) 82%, transparent);
-    transition: opacity 150ms var(--ease-motion);
-  }
+  .portrait__layer { transition: opacity 150ms var(--ease-motion); }
   .portrait--peek .portrait__main { opacity: 0; }
+  .portrait--peek .portrait__hush { opacity: 1; }
 }
 .hero__role {
   margin: 0;

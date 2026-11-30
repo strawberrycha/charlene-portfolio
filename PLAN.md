@@ -85,6 +85,7 @@
   - [x] Update portrait captions, role areas and the Resume city placeholder.
   - [x] Use the generic IT tagline and regenerate the share card.
   - [x] Give the actions, email and socials even spacing and keep the two pause controls together.
+  - [x] Align the supplied Hush cutout and replace the radial mask with a dithered pixel dissolve.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.
