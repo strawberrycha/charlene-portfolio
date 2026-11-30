@@ -1,6 +1,6 @@
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=<>/?';
 const fontSize = 18;
-const palette = ['--bg-glyph', '--bg-glyph-hot-1', '--bg-glyph-hot-2', '--bg-glyph-leaf'];
+const palette = ['--bg-glyph', '--bg-glyph-hot-1', '--bg-glyph-hot-2', '--bg-glyph-leaf', '--accent-deep'];
 const introDuration = 1.4;
 const clamp = (value) => Math.max(0, Math.min(1, value));
 const between = (min, max) => min + Math.random() * (max - min);
@@ -108,7 +108,7 @@ export function startGlyphBackground(hero) {
     canvas.width = Math.ceil(width * ratio);
     canvas.height = Math.ceil(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    metrics = { width, height, columns, rows, tileW, tileH, stepX, stepY, baseOpacity: Number(style.getPropertyValue('--bg-glyph-opacity')) };
+    metrics = { width, height, columns, rows, tileW, tileH, stepX, stepY, lightTheme: document.documentElement.dataset.theme === 'light', baseOpacity: Number(style.getPropertyValue('--bg-glyph-opacity')) };
 
     atlas.width = tileW * glyphs.length;
     atlas.height = tileH * palette.length;
@@ -116,11 +116,6 @@ export function startGlyphBackground(hero) {
     ink.font = font;
     ink.textAlign = 'center';
     ink.textBaseline = 'middle';
-    if (document.documentElement.dataset.theme === 'light') {
-      palette[1] = '--accent-deep';
-    } else {
-      palette[1] = '--bg-glyph-hot-1';
-    }
     palette.forEach((token, color) => {
       ink.fillStyle = style.getPropertyValue(token).trim();
       for (let index = 0; index < glyphs.length; index++) {
@@ -222,7 +217,7 @@ export function startGlyphBackground(hero) {
         let wake = wakes.get(index);
         if (!wake) {
           wake = { start: age, next: age + between(.10, .166), glyph: cell.glyph,
-            color: Math.random() < .025 ? 3 : falloff > .48 ? 2 : 1 };
+            color: Math.random() < .025 ? 3 : falloff > .48 ? 2 : metrics.lightTheme ? 4 : 1 };
           wakes.set(index, wake);
         }
         wake.seen = age;

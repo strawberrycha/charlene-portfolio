@@ -80,3 +80,9 @@ Keep the music and keyboard controls pinned to opposite bottom corners. Let the 
 Keep the glyph bed at 0.13 base opacity. Individual pulses ease in for at least 250 ms and fade slowly. Short linked runs use strawberry pink, with occasional leaf green. Keep the lower cap behind hero text and preserve the static reduced-motion state.
 
 The Hush interaction uses a single radius and pointer position with complementary masks and a shared bottom feather.
+
+## Home hero and share card
+
+The role line reserves the width of its longest word, and the contact pill sits between the hero actions and socials. The portrait and Hush layers share the same stage and bottom fade. The content, motion control, specialties, and scroll link share one scroll effect. The canvas and horizon are separate layers.
+
+The Resume dialog uses the same light paper tokens in both themes and prints as black text on white paper with 12 mm margins. The share card uses the dark palette, self-hosted typography, and a central 1000 × 500 px safe area within a 1200 × 630 px image.

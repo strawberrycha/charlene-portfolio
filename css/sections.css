@@ -6,7 +6,7 @@
   color: var(--text);
 }
 
-.hero__pass { display: grid; place-items: center; padding-inline: var(--space-24); }
+.hero__pass { position: relative; display: grid; place-items: center; padding-inline: var(--space-24); }
 
 .hero__glyphs,
 .hero::before {
@@ -374,7 +374,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   transform: scaleX(var(--horizon, 0.14));
   pointer-events: none;
 }
-.hero__pass:focus-within { opacity: 1 !important; filter: none !important; }
+.hero__pass:has(:focus-visible) { opacity: 1 !important; filter: none !important; }
 
 .section-divider {
   display: flex;
@@ -631,7 +631,11 @@ html[data-loader] .hero__playback { visibility: hidden; }
   transition: opacity 350ms var(--ease-motion);
 }
 .portrait__hush { opacity: 0; }
-.portrait__hush img { transform-origin: top left; transform: translate(8%, -3%) scale(.83); }
+.portrait__hush img {
+  transform-origin: top left;
+  transform: translate(8%, -3%) scale(.83);
+  mask-image: linear-gradient(var(--text) 88%, transparent);
+}
 .portrait--peek:not(.portrait--full) .portrait__main {
   mask-image: linear-gradient(var(--text) 82%, transparent), radial-gradient(circle at var(--mx, 50%) var(--my, 50%), transparent calc(var(--r, 0px) * .55), var(--text) var(--r, 0px));
   mask-composite: intersect;
@@ -740,4 +744,25 @@ html[data-loader] .hero__playback { visibility: hidden; }
 @media (min-width: 48rem) and (max-height: 759px) {
   .hero__content { gap: var(--space-4); }
   .portrait__stage { inline-size: clamp(160px, 27svh, 210px); }
+}
+
+@media (min-width: 75rem) and (min-height: 720px) {
+  .hero__pass > .hero__specialties { inset-block-end: 82px; }
+  .hero__pass > .hero__motion { inset-block-end: 92px; }
+}
+@media (48rem <= width < 75rem), (min-width: 48rem) and (max-height: 719px) {
+  .hero__pass > .hero__specialties {
+    position: absolute; inset: auto auto 82px var(--space-16);
+    max-inline-size: min(23vw, 14rem); padding: 0;
+  }
+  .hero__specialties ul { display: block; }
+  .hero__pass > .hero__motion { inset: auto var(--space-16) 86px auto; }
+}
+
+@media (48rem <= width < 75rem) and (min-height: 720px) {
+  .hero__pass { align-content: start; padding-block-start: 112px; }
+  .hero__content { gap: clamp(var(--space-8), 1.25svh, var(--space-16)); }
+}
+@media (max-width: 47.999rem) {
+  .hero__pass { padding-block-start: max(112px, var(--space-96)); }
 }

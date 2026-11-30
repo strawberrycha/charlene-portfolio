@@ -679,7 +679,7 @@ body:has(.keyboard-status:not([hidden])) .keyboard-launcher { display: none; }
   --text: var(--paper-text);
   --accent-text: var(--paper-accent);
 }
-.resume[open] { animation: resume-in 250ms var(--ease) both; }
+.resume[open] { animation: resume-in 250ms var(--ease-motion) both; }
 .resume::backdrop { background: color-mix(in srgb, var(--paper-text) 65%, transparent); backdrop-filter: blur(7px); }
 @keyframes resume-in { from { opacity: 0; scale: .98; } to { opacity: 1; scale: 1; } }
 .resume__paper { padding: clamp(24px, 5vw, 56px); }

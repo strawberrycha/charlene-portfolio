@@ -68,9 +68,10 @@
   - [x] Add the placeholder contact pill and shared email copy feedback.
   - [x] Apply one shared scroll pass to all Home content and keep the canvas and fixed controls separate.
   - [ ] TODO: Replace the placeholder resume content and add assets/docs/Charlene-Mae-Adille-Resume.pdf.
-  - [ ] TODO: Phone mode revision.
   - [x] Open the accessible print-ready Resume dialog from nav, hero, mobile and keyboard shortcuts.
   - [x] Increase glyph size and draw a distinct, soft pointer trail with reduced intensity behind text.
+  - [x] Add the share-card source, 1200 × 630 PNG, favicon sizes and social metadata.
+  - [x] Check both theme notices at five viewport sizes, loader replay, static reduced-motion and no-JavaScript states, email copy and Resume keyboard dismissal and print.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.

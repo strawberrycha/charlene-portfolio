@@ -13,3 +13,5 @@ Intended deployment: [Charlene's Portfolio on GitHub Pages](https://strawberrych
 Inline icons are from [Lucide](https://lucide.dev/license). The repository includes the [ISC and Feather attribution notices](docs/lucide-LICENSE.txt).
 
 Strawberry Beats is generated in the browser. An optional loop at assets/audio/cha-theme.mp3 replaces the synth automatically. If you supply a royalty-free recording, verify the license for website playback and include any required attribution.
+
+After deploying, refresh the cached share card in [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) and [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). If the repository name or domain changes, update the canonical URL, `og:url`, `og:image`, and `twitter:image`.

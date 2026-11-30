@@ -78,7 +78,7 @@ function render() {
 }
 
 function open() {
-  if (dialog.open || document.documentElement.dataset.loader) return;
+  if (document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
   returnFocus = document.activeElement;
   destination = undefined;
   search.value = '';
