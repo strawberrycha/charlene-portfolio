@@ -41,16 +41,11 @@ async function setup() {
   const wet = audio.createGain();
   wet.gain.value = 0.11;
   filter.connect(reverb).connect(wet).connect(master);
-  try {
-    const response = await fetch('./assets/audio/cha-theme.mp3');
-    if (response.ok) {
-      file = new Audio();
-      file.src = './assets/audio/cha-theme.mp3';
-      file.loop = true;
-      audio.createMediaElementSource(file).connect(master);
-    }
-  } catch {
-    // The local recording is optional.
+  const recording = button.dataset.recording;
+  if (recording) {
+    file = new Audio(recording);
+    file.loop = true;
+    audio.createMediaElementSource(file).connect(master);
   }
 }
 

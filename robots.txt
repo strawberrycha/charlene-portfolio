@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://strawberrycha.github.io/charlene-portfolio/sitemap.xml

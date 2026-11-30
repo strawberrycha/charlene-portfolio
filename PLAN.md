@@ -95,5 +95,7 @@
 - [ ] Phase 8 — Resume
 - [ ] Phase 9 — QA + polish + deploy
   - [x] Commit pending artwork and glyph changes, remove the superseded Hush file, and review ignored files.
+  - [x] Add GitHub Pages metadata and verify the portfolio under the local repository subpath.
+  - [ ] Enable GitHub Pages and verify the production build.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.
