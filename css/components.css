@@ -268,7 +268,7 @@ html[data-loader] :is(.site-nav, .music, .scroll-progress, .seed-trail) { visibi
     border: 1px solid var(--muted);
   }
   .site-nav--open .site-nav__links { display: flex; }
-  .site-nav__links a { display: flex; }
+  .site-nav__links :is(a, [data-resume-open]) { display: flex; }
 }
 
 .music {
@@ -390,7 +390,7 @@ html[data-loader] :is(.site-nav, .music, .scroll-progress, .seed-trail) { visibi
 .hero-button:hover { scale: 1.035; }
 .hero-button:active { scale: 0.98; transform: none; }
 
-.site-nav__links a, .theme-toggle, [data-action="say-hi"], .hero-button, .hero__socials a {
+.site-nav__links :is(a, [data-resume-open]), .theme-toggle, [data-action="say-hi"], .hero-button, .hero__socials a {
   translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
 }
 
@@ -495,7 +495,7 @@ html[data-loader] :is(.site-nav, .music, .scroll-progress, .seed-trail) { visibi
 
 html[data-loader] .nav-veil { visibility: hidden; }
 @media (min-width: 64rem) {
-  .site-nav__links a { padding: 8px 14px; }
+  .site-nav__links :is(a, [data-resume-open]) { padding: 8px 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -661,3 +661,68 @@ body:has(.keyboard-status:not([hidden])) .keyboard-launcher { display: none; }
 .keyboard-status[hidden] { display: none; }
 @media (max-width: 79.999rem) { .keyboard-status kbd { display: none; } }
 @media (max-width: 47.999rem) { .keyboard-status { display: none; } }
+
+.resume-open { overflow: hidden; }
+.resume {
+  inline-size: min(56rem, calc(100% - 32px));
+  max-block-size: min(90svh, 65rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--space-24);
+  background: var(--paper);
+  color: var(--paper-text);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  color-scheme: light;
+  --error: var(--paper-error);
+  --surface: var(--paper);
+  --text: var(--paper-text);
+  --accent-text: var(--paper-accent);
+}
+.resume[open] { animation: resume-in 250ms var(--ease) both; }
+.resume::backdrop { background: color-mix(in srgb, var(--paper-text) 65%, transparent); backdrop-filter: blur(7px); }
+@keyframes resume-in { from { opacity: 0; scale: .98; } to { opacity: 1; scale: 1; } }
+.resume__paper { padding: clamp(24px, 5vw, 56px); }
+.resume__header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-16); }
+.resume__eyebrow { color: var(--paper-accent); text-transform: uppercase; font: .72rem/1.5 var(--font-mono); letter-spacing: .12em; }
+.resume h2 { margin: var(--space-8) 0; font: italic 400 clamp(2.25rem, 6vw, 4.75rem)/1 var(--font-display); }
+.resume h3 { margin: 0 0 var(--space-8); font: 400 1.65rem/1.2 var(--font-display); }
+.resume__header p { margin: 0; }
+.resume__actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-8); }
+.resume__actions :is(button,a) {
+  display: inline-flex; align-items: center; gap: var(--space-8);
+  min-block-size: 36px; padding: 0 var(--space-16); border: 1px solid var(--paper-text);
+  border-radius: 999px; background: var(--paper-text); color: var(--paper); text-decoration: none; cursor: pointer;
+}
+.resume__actions [hidden] { display: none; }
+.resume__actions [data-resume-close] { padding-inline: 9px; background: var(--paper); color: var(--paper-text); }
+.resume__contact { list-style: none; display: flex; flex-wrap: wrap; padding: var(--space-16) 0; gap: var(--space-8) var(--space-16); border-block: 1px solid var(--paper-stroke); }
+.resume__contact li { position: relative; display: flex; align-items: center; gap: var(--space-4); color: var(--paper-muted); }
+.resume__contact a, .resume__contact button { color: inherit; text-decoration: none; }
+.resume__contact [data-resume-linkedin] { border: 0; padding: 0; background: transparent; cursor: pointer; font: inherit; }
+.resume__contact :is(a, button):hover { color: var(--paper-accent); }
+.resume :is(a, button):focus-visible { outline: 2px solid var(--paper-accent); outline-offset: 3px; }
+.resume__sections section { padding-block: var(--space-16); border-block-end: 1px solid var(--paper-stroke); }
+.resume__sections ul { margin: 0; padding-inline-start: var(--space-16); }
+.resume__sections .resume__skills { display: flex; flex-wrap: wrap; list-style: none; gap: var(--space-8); padding: 0; }
+.resume__skills li { border: 1px solid var(--paper-stroke); border-radius: 999px; padding: var(--space-4) var(--space-8); }
+.site-nav__links [data-resume-open] { font: inherit; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  .resume[open] { animation-name: resume-fade; }
+  @keyframes resume-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+@page { margin: 12mm; }
+@media print {
+  html.resume-open, html.resume-open body { overflow: visible; background: var(--paper); }
+  body:has(.resume[open]) > :not(.resume) { display: none !important; }
+  .resume[open] {
+    position: static; inline-size: auto; max-inline-size: none; max-block-size: none; margin: 0;
+    overflow: visible; border-radius: 0; color: var(--paper-ink); background: var(--paper);
+    box-shadow: none; animation: none;
+  }
+  .resume::backdrop, .resume__actions, .resume button, .resume .email-feedback { display: none !important; }
+  .resume__paper { padding: 0; }
+  .resume__paper * { color: var(--paper-ink) !important; }
+  .resume__paper :is(li, header, h3) { break-inside: avoid; }
+  .resume__paper h3 { break-after: avoid; }
+}

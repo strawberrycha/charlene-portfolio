@@ -1,3 +1,5 @@
+import { openResume } from './resume.js';
+
 const sections = [...document.querySelectorAll('[data-nav-section]')];
 const help = document.querySelector('#keyboard-help');
 const launcher = document.querySelector('.keyboard-launcher');
@@ -46,6 +48,11 @@ function open(trigger) {
 }
 
 function jump(index) {
+  if (index === sections.length) {
+    if (help.open) { destination = index; help.close(); }
+    else openResume(document.activeElement === document.body ? launcher : document.activeElement);
+    return;
+  }
   const link = sections[index];
   if (!link) return;
   if (help.open) {

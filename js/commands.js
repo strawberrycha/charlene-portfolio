@@ -1,3 +1,4 @@
+import { openResume } from './resume.js';
 import { copyEmail } from './email.js';
 
 const dialog = document.querySelector('#command-palette');
@@ -23,6 +24,7 @@ const socialCommands = [...document.querySelectorAll('.hero__socials a')].map(li
   action: () => link.click()
 }));
 const commands = [...sectionCommands,
+  { category: 'Contact', label: 'Resume / CV', action: () => openResume(returnFocus) },
   { category: 'Contact', label: 'Copy email', action: () => copyEmail() },
   { category: 'Appearance', label: 'Toggle theme', action: () => theme.click() },
   { category: 'Playback', label: 'Play or pause music', action: () => music.click() },

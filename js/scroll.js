@@ -24,3 +24,4 @@ addEventListener('click', event => {
 for (const type of ['wheel', 'touchstart', 'keydown']) {
   addEventListener(type, () => cancelAnimationFrame(frame), { passive: true });
 }
+document.addEventListener('resume:open', () => cancelAnimationFrame(frame));
