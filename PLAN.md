@@ -21,9 +21,7 @@
   - [x] Add user-initiated generated ambient music and a live audio meter.
   - [x] Recolor the glyph atlas with theme-specific pinks and occasional green flashes.
   - [x] Add the scroll progress bar.
-  - [x] Add the stats strip and reduced-motion count fallback.
   - [x] Add the capped desktop pixel-seed cursor trail.
-  - [x] Add the skills marquee with pause and reduced-motion support.
   - [x] Add the keyboard-accessible command palette.
   - [x] Verify the Home layout, keyboard and touch interactions, and motion fallbacks in Chrome.
   - [x] Add the pink-side spotlight, lens ring, subtle tilt, and keyboard pill.
@@ -65,6 +63,7 @@
   - [x] Anchor the compact theme notice to the measured nav edge.
   - [x] Define the seven specialties and roles, location, and contact settings.
   - [x] Fit the Hush cutout to the studio portrait and share the spotlight state.
+  - [x] Keep the horizon and section dividers as the separation below Home.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
@@ -73,8 +72,6 @@
   - [ ] TODO: phone mode revision
   - [ ] TODO: Full light-mode check.
   - [ ] Optional: Add a royalty-free recording and its attribution.
-  - [ ] TODO: Replace sample counts with real portfolio stats.
-  - [ ] TODO: Replace marquee specialties with the final tech stack list.
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [ ] Phase 5 — Highlights
