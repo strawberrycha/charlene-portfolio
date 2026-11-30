@@ -5,8 +5,10 @@ const toggle = nav.querySelector('[data-theme-toggle]');
 const menu = nav.querySelector('[data-menu-toggle]');
 const links = [...nav.querySelectorAll('[data-nav-section]')];
 const root = document.documentElement;
-const veil = document.querySelector('.nav-veil');
-veil.addEventListener('click', () => setMenu(false, true));
+const drawer = document.querySelector('#portfolio-menu');
+const list = nav.querySelector('.site-nav__links');
+const slot = list.nextElementSibling;
+const menuLayout = matchMedia('(max-width: 959px)');
 function updateNavDepth() { nav.classList.toggle('site-nav--scrolled', scrollY > 100); }
 addEventListener('scroll', updateNavDepth, { passive: true });
 updateNavDepth();
@@ -22,33 +24,42 @@ toggle.addEventListener('click', event => switchTheme(root.dataset.theme === 'da
 new MutationObserver(syncTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
 function setMenu(open, restoreFocus = false) {
+  if (open === drawer.open) return;
   menu.setAttribute('aria-expanded', String(open));
-  veil.hidden = !open;
-  nav.classList.toggle('site-nav--open', open);
-  if (restoreFocus) menu.focus();
+  root.classList.toggle('drawer-open', open);
+  if (open) {
+    drawer.append(list);
+    drawer.showModal();
+    drawer.querySelector('[data-drawer-close]').focus();
+  } else {
+    drawer.close();
+    nav.insertBefore(list, slot);
+    if (restoreFocus) menu.focus({ preventScroll: true });
+  }
 }
-nav.querySelector('[data-drawer-command]').addEventListener('click', () => {
+list.querySelector('[data-drawer-command]').addEventListener('click', () => {
   setMenu(false, true);
   document.querySelector('[data-quick-jump]').click();
 });
 nav.classList.add('site-nav--ready');
-menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') === 'false'));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('site-nav--open')) setMenu(false, true);
+menu.addEventListener('click', () => setMenu(!drawer.open, drawer.open));
+drawer.querySelector('[data-drawer-close]').addEventListener('click', () => setMenu(false, true));
+drawer.addEventListener('cancel', event => {
+  event.preventDefault();
+  setMenu(false, true);
 });
-document.addEventListener('click', event => {
-  if (!nav.contains(event.target) && nav.classList.contains('site-nav--open')) {
-    setMenu(false, nav.contains(document.activeElement));
-  }
+drawer.addEventListener('click', event => {
+  if (event.target === drawer) setMenu(false, true);
 });
-nav.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
+list.addEventListener('click', event => {
+  const link = event.target.closest('a');
   if (!link) return;
-  setMenu(false);
-  document.querySelector(link.hash)?.focus({ preventScroll: true });
+  setMenu(false, !link.hash);
+  if (link.hash) document.querySelector(link.hash)?.focus({ preventScroll: true });
 });
-matchMedia('(min-width: 48rem)').addEventListener('change', () => setMenu(false));
-
+menuLayout.addEventListener('change', () => {
+  if (!menuLayout.matches) setMenu(false);
+});
 const sections = links.map(link => document.querySelector(link.hash));
 const visible = new Map();
 const observer = new IntersectionObserver(entries => {

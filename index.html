@@ -137,10 +137,10 @@
         <button type="button" data-key-jump="6">Resume</button>
       <button type="button" data-key-open>All Shortcuts (?)</button>
     </div>
-    <button class="nav-veil" type="button" tabindex="-1" aria-hidden="true" hidden></button>
+    <a class="site-skip" href="#home">Skip to content</a>
     <nav class="site-nav" aria-label="Portfolio">
       <a class="site-nav__logo" href="#home" aria-label="Home"><img src="./assets/brand/logo.svg" alt="" width="34" height="34"></a>
-      <button class="site-nav__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="portfolio-links"><span>Menu</span><span class="site-nav__menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      <button class="site-nav__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="portfolio-menu"><span>Menu</span><span class="site-nav__menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
       <ul class="site-nav__links" id="portfolio-links">
         <li><a data-nav-section href="#home" aria-current="location"><span class="site-nav__index" aria-hidden="true">01</span><span class="site-nav__label">Home</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
         <li><a data-nav-section href="#projects"><span class="site-nav__index" aria-hidden="true">02</span><span class="site-nav__label">Projects</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
@@ -167,6 +167,9 @@
         <button class="site-nav__hello" type="button" data-action="say-hi" aria-disabled="true">Say hi <span class="hello-arrow" aria-hidden="true">↗</span></button>
       </div>
     </nav>
+    <dialog class="site-drawer" id="portfolio-menu" aria-labelledby="portfolio-menu-title">
+      <header class="site-drawer__header"><h2 id="portfolio-menu-title">Portfolio</h2><button type="button" data-drawer-close autofocus>Close</button></header>
+    </dialog>
     <main>
       <div class="home-shell">
       <section class="hero" id="home" tabindex="-1" data-glyph-hero aria-labelledby="hero-title">
@@ -216,8 +219,8 @@
             <li><button class="hero__social-button" type="button" data-linkedin>LinkedIn <span aria-hidden="true">↗</span></button></li>
             <li class="social-separator" aria-hidden="true">·</li>
             <li><a href="https://www.facebook.com/charlene.adille.3" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">Facebook <span aria-hidden="true">↗</span></a></li>
-            <li class="social-separator" aria-hidden="true">·</li>
-            <li><button class="hero__quick-jump" type="button" data-quick-jump title="Ctrl K on Windows" hidden><kbd>⌘K</kbd> Quick Jump</button></li>
+            <li class="social-separator" data-keyboard-separator aria-hidden="true">·</li>
+            <li data-keyboard-item><button class="hero__quick-jump" type="button" data-quick-jump title="Ctrl K on Windows" hidden><kbd>⌘K</kbd> Quick Jump</button></li>
           </ul>
           </div>
         </div>

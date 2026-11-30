@@ -40,9 +40,10 @@ function showLoader() {
     }
   }, options);
 
+  const staticLoader = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fadeIn = 250;
   const readyHold = 300;
-  const exitAt = 3650;
+  const exitAt = staticLoader ? 700 : 3650;
   const fillDuration = exitAt - fadeIn - readyHold;
   const barSteps = 40;
   const logoSteps = 10;
@@ -67,7 +68,7 @@ function showLoader() {
   const earliestExit = setTimeout(() => {
     if (assetsReady) exit();
   }, exitAt);
-  const deadline = setTimeout(exit, 5000 - exitDuration);
+  const deadline = setTimeout(exit, staticLoader ? 1100 : 5000 - exitDuration);
   frame = requestAnimationFrame(update);
   cancelRun = reset;
 

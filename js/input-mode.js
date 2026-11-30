@@ -1,0 +1,1 @@
+export const finePointer = matchMedia('(hover: hover) and (pointer: fine)');

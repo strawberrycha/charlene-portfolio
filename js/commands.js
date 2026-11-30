@@ -1,3 +1,4 @@
+import { finePointer } from './input-mode.js';
 import { openResume } from './resume.js';
 import { copyEmail } from './email.js';
 
@@ -79,7 +80,7 @@ function render() {
 }
 
 function open() {
-  if (document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
+  if (!finePointer.matches || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
   returnFocus = document.activeElement;
   destination = undefined;
   search.value = '';
@@ -110,7 +111,15 @@ function move(direction) {
 }
 
 const quickJump = document.querySelector('[data-quick-jump]');
-quickJump.hidden = false;
+function syncInput() {
+  quickJump.hidden = !finePointer.matches;
+  document.querySelectorAll('[data-keyboard-item], [data-keyboard-separator], [data-drawer-command]').forEach(element => {
+    element.hidden = !finePointer.matches;
+  });
+  if (!finePointer.matches && dialog.open) dialog.close();
+}
+finePointer.addEventListener('change', syncInput);
+syncInput();
 quickJump.addEventListener('click', open);
 dialog.querySelector('[data-command-close]').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => {
@@ -147,7 +156,7 @@ dialog.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('keydown', event => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !document.documentElement.dataset.loader) {
+  if (finePointer.matches && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !document.documentElement.dataset.loader) {
     event.preventDefault();
     if (dialog.open) dialog.close();
     else open();

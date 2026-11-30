@@ -1,3 +1,4 @@
+import { finePointer } from './input-mode.js';
 import { openResume } from './resume.js';
 
 const sections = [...document.querySelectorAll('[data-nav-section]')];
@@ -11,7 +12,15 @@ let destination;
 let keyboard = false;
 let firstTab = true;
 
-[launcher, skip].forEach(element => { element.hidden = false; });
+function syncInput() {
+  [launcher, skip].forEach(element => { element.hidden = !finePointer.matches; });
+  if (!finePointer.matches) {
+    status.hidden = true;
+    if (help.open) help.close();
+  }
+}
+finePointer.addEventListener('change', syncInput);
+syncInput();
 
 function currentIndex() {
   const focusId = document.activeElement.closest('section[id]')?.id;
@@ -20,7 +29,7 @@ function currentIndex() {
 }
 
 function describe() {
-  if (!keyboard || document.documentElement.dataset.loader || document.querySelector('dialog[open]')) {
+  if (!finePointer.matches || !keyboard || document.documentElement.dataset.loader || document.querySelector('dialog[open]')) {
     status.hidden = true;
     return;
   }
@@ -39,7 +48,7 @@ function describe() {
 }
 
 function open(trigger) {
-  if (help.open || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
+  if (!finePointer.matches || help.open || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
   opener = trigger;
   destination = undefined;
   status.hidden = true;
@@ -87,7 +96,7 @@ document.addEventListener('pointerdown', event => {
 document.addEventListener('loader:start', () => { firstTab = true; status.hidden = true; });
 document.addEventListener('loader:done', describe);
 document.addEventListener('keydown', event => {
-  if (document.documentElement.dataset.loader) return;
+  if (!finePointer.matches || document.documentElement.dataset.loader) return;
   if (event.key === 'Tab' && firstTab && !event.shiftKey) {
     firstTab = false;
     if (skip.checkVisibility() && (document.activeElement === document.body || document.activeElement.id === 'home')) {
