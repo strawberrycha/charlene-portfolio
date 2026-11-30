@@ -585,7 +585,7 @@ html[data-loader] .hero__playback { visibility: hidden; }
 .portrait__hush { opacity: 0; }
 .portrait__hush img {
   transform-origin: top left;
-  transform: translate(7%, -.24%) scale(.858);
+  transform: translate(4.1%, -1.2%) scale(.913);
   mask-image: linear-gradient(var(--text) 88%, transparent);
 }
 .portrait--peek .portrait__main {
