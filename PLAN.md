@@ -107,6 +107,7 @@
 | Fixed dock during page scrolling | Both | Partial | Safe-area placement and focus scroll padding. Content can still pass behind the dock. |
 
   - [x] Add the shared button system, with a contrasting resting boundary and consistent focus treatment.
+  - [x] Create the strawberry navigation pill, section indicator and animated floating drawer.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

@@ -141,7 +141,8 @@
     <a class="site-skip" href="#home">Skip to content</a>
     <nav class="site-nav" aria-label="Portfolio">
       <a class="site-nav__logo" href="#home" aria-label="Home"><img src="./assets/brand/logo.svg" alt="" width="34" height="34"></a>
-      <button class="site-nav__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="portfolio-menu"><span>Menu</span><span class="site-nav__menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+      <button class="site-nav__brand" type="button" data-brand-menu aria-controls="portfolio-menu" aria-expanded="false">Cha <span aria-hidden="true">·</span> <span data-active-section>Home</span></button>
+      <button class="site-nav__menu" type="button" data-menu-toggle aria-expanded="false" aria-controls="portfolio-menu" aria-label="Open navigation menu"><span data-menu-label>Menu</span><span class="site-nav__menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
       <ul class="site-nav__links" id="portfolio-links">
         <li><a data-nav-section href="#home" aria-current="location"><span class="site-nav__index" aria-hidden="true">01</span><span class="site-nav__label">Home</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
         <li><a data-nav-section href="#projects"><span class="site-nav__index" aria-hidden="true">02</span><span class="site-nav__label">Projects</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
@@ -151,10 +152,10 @@
         <li><a data-nav-section href="#credentials"><span class="site-nav__index" aria-hidden="true">06</span><span class="site-nav__label">Credentials</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
         <li><button type="button" data-resume-open><span class="site-nav__index" aria-hidden="true">07</span><span class="site-nav__label">Resume</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></button></li>
         <li class="site-nav__drawer-actions">
-          <button type="button" data-resume-open>Resume / CV</button>
+          <button type="button" class="btn btn--tile" data-resume-open>Resume / CV <span aria-hidden="true">↗</span></button>
           <a data-email-link href="mailto:charlenemaetiboradille@gmail.com">Email</a>
-          <button type="button" data-drawer-command aria-label="Open commands">Ctrl K</button>
-          <button class="site-nav__hello btn btn--compact btn--surface" type="button" data-action="say-hi" aria-disabled="true">Say hi <span class="hello-arrow" aria-hidden="true">↗</span></button>
+          <button type="button" class="btn btn--tile" data-drawer-command>Jump to</button>
+          <button class="site-nav__hello btn btn--tile btn--surface" type="button" data-action="say-hi" aria-disabled="true">Say hi — Start a conversation <span class="hello-arrow" aria-hidden="true">↗</span></button>
         </li>
       </ul>
       <div class="site-nav__actions">
@@ -168,8 +169,10 @@
         <button class="site-nav__hello btn btn--compact btn--surface" type="button" data-action="say-hi" aria-disabled="true">Say hi <span class="hello-arrow" aria-hidden="true">↗</span></button>
       </div>
     </nav>
-    <dialog class="site-drawer" id="portfolio-menu" aria-labelledby="portfolio-menu-title">
-      <header class="site-drawer__header"><h2 id="portfolio-menu-title">Portfolio</h2><button type="button" data-drawer-close autofocus>Close</button></header>
+    <dialog class="site-drawer" id="portfolio-menu" aria-label="Mobile navigation menu">
+      <div class="site-drawer__panel">
+        <header class="site-drawer__header"><span>Portfolio &#39;26 · Navigation</span><span>@strawberrycha</span></header>
+      </div>
     </dialog>
     <main>
       <div class="home-shell">
