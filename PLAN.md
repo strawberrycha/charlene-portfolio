@@ -66,6 +66,7 @@
   - [x] Keep the horizon and section dividers as the separation below Home.
   - [x] Add a rotating accessible role line with shared motion pause.
   - [x] Add the placeholder contact pill and shared email copy feedback.
+  - [x] Apply one shared scroll pass to all Home content and keep the canvas and fixed controls separate.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.

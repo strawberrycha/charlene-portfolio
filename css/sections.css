@@ -1,13 +1,12 @@
 .hero {
   position: relative;
   isolation: isolate;
-  display: grid;
-  place-items: center;
-  padding-inline: var(--space-24);
   overflow: hidden;
   background: var(--bg);
   color: var(--text);
 }
+
+.hero__pass { display: grid; place-items: center; padding-inline: var(--space-24); }
 
 .hero__glyphs,
 .hero::before {
@@ -54,7 +53,7 @@
 }
 
 @media (min-width: 48rem) {
-  .hero {
+  .hero__pass {
     padding-inline: var(--space-48);
   }
 
@@ -62,7 +61,7 @@
 
 .section-placeholder { min-block-size: 65svh; }
 
-.hero {
+.hero__pass {
   min-block-size: 100svh;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
@@ -151,7 +150,7 @@
 .hero__motion { font-size: 0.75rem; min-block-size: 34px; padding-inline: var(--space-8); }
 
 @media (min-width: 64rem) {
-  .hero { padding-bottom: var(--space-48); }
+  .hero__pass { padding-bottom: var(--space-48); }
   .hero__specialties { position: absolute; inset: auto auto var(--space-32) var(--space-32); }
 }
 
@@ -215,7 +214,7 @@
 }
 
 @media (max-width: 47.999rem) {
-  .hero {
+  .hero__pass {
     gap: var(--space-16);
     padding-block: calc(var(--space-64) + var(--space-16)) calc(var(--space-48) + var(--space-8));
   }
@@ -289,11 +288,11 @@
 .hero__specialties li + li { margin-block-start: 3px; }
 
 @media (min-width: 64rem) {
-  .hero { padding-bottom: var(--space-64); }
+  .hero__pass { padding-bottom: var(--space-64); }
 }
 
 @media (max-width: 63.999rem) {
-  .hero { padding-bottom: var(--space-64); }
+  .hero__pass { padding-bottom: var(--space-64); }
 }
 .hero--queued .hero__content { visibility: hidden; }
 .hero__content .hero__eyebrow {
@@ -375,7 +374,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   transform: scaleX(var(--horizon, 0.14));
   pointer-events: none;
 }
-.hero__content:focus-within { opacity: 1 !important; filter: none !important; }
+.hero__pass:focus-within { opacity: 1 !important; filter: none !important; }
 
 .section-divider {
   display: flex;
@@ -415,7 +414,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   .hero__specialties ul { font-size: 0.72rem; }
 }
 @media (max-width: 47.999rem) {
-  .hero { padding-block-end: 76px; }
+  .hero__pass { padding-block-end: 76px; }
   .hero__specialties { inline-size: max-content; }
 }
 
@@ -460,7 +459,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 .portrait__note { position: static; inline-size: auto; text-align: center; margin-block-start: 0; }
 
 .home-shell { position: relative; }
-.home-shell > .hero__specialties {
+.hero__pass > .hero__specialties {
   position: absolute;
   z-index: 1;
   inset: auto auto 70px clamp(16px, 3vw, 48px);
@@ -472,7 +471,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 .hero__content h1 { font-size: clamp(2.75rem, min(8.5vw, 14svh), 7.5rem); }
 
 @media (min-width: 48rem) {
-  .hero { block-size: 100svh; min-block-size: 0; padding-block: 70px 46px; }
+  .hero__pass { block-size: 100svh; min-block-size: 0; padding-block: 70px 46px; }
   .hero__scroll { position: absolute; inset: auto auto 14px; }
   .portrait__toggle { min-block-size: 27px; }
   .portrait__note { font-size: 0.67rem; }
@@ -483,7 +482,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   .hero__content { gap: var(--space-8); }
 }
 @media (max-width: 74.999rem), (max-height: 719px) {
-  .home-shell > .hero__specialties {
+  .hero__pass > .hero__specialties {
     position: static;
     max-inline-size: none;
     inline-size: auto;
@@ -499,7 +498,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   .hero__specialties li + li { margin: 0; }
 }
 @media (max-width: 47.999rem) {
-  .hero { min-block-size: 100svh; }
+  .hero__pass { min-block-size: 100svh; }
   .hero__scroll { margin-block-end: var(--space-8); }
 }
 
@@ -542,7 +541,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 .hero__playback .music { inline-size: 38px; min-block-size: 38px; padding: 0; }
 .hero__playback .hero__motion { inline-size: 35px; min-block-size: 35px; padding: 0; }
 @media (max-width: 47.999rem) {
-  .hero { padding-block-end: 90px; }
+  .hero__pass { padding-block-end: 90px; }
   .hero__playback { max-inline-size: calc(100vw - 32px); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -554,7 +553,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   .hero__content { inline-size: fit-content; max-inline-size: min(100%, 44rem); }
 }
 
-.home-shell > .hero__specialties {
+.hero__pass > .hero__specialties {
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -564,7 +563,7 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   text-shadow: 0 0 5px var(--bg);
 }
 
-.hero > .hero__motion {
+.hero__pass > .hero__motion {
   position: absolute;
   inset: auto 16px 86px auto;
   padding: 6px 0;
@@ -576,17 +575,17 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
   letter-spacing: 0.16em;
   text-decoration: none;
 }
-.hero > .hero__motion:hover { color: var(--text); }
+.hero__pass > .hero__motion:hover { color: var(--text); }
 @media (max-width: 74.999rem), (max-height: 719px) {
-  .hero > .hero__motion { position: static; }
+  .hero__pass > .hero__motion { position: static; }
 }
 
 .hero__playback { position: fixed; z-index: 8; inset: auto 16px 16px auto; }
 html[data-loader] .hero__playback { visibility: hidden; }
-.home-shell > .hero__specialties { inset-block-end: 76px; inset-inline-start: 16px; }
+.hero__pass > .hero__specialties { inset-block-end: 76px; inset-inline-start: 16px; }
 @media (max-width: 74.999rem), (max-height: 719px) {
-  .home-shell > .hero__specialties { inset: auto; }
-  .hero { gap: 6px; }
+  .hero__pass > .hero__specialties { inset: auto; }
+  .hero__pass { gap: 6px; }
 }
 
 .hero__playback:has(.record-dock) { padding: 4px; }
@@ -612,11 +611,11 @@ html[data-loader] .hero__playback { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .record-disc, .record-dock--playing .record-disc { animation: none; transition: none; } }
 
 @media (min-width: 48rem) and (max-width: 74.999rem), (min-width: 48rem) and (max-height: 719px) {
-  .hero > .hero__motion { position: absolute; inset: auto auto 47px; }
+  .hero__pass > .hero__motion { position: absolute; inset: auto auto 47px; }
 }
 
 @media (min-width: 48rem) and (max-height: 719px) {
-  .hero { align-content: start; padding-block-start: 118px; }
+  .hero__pass { align-content: start; padding-block-start: 118px; }
   .portrait__stage { inline-size: clamp(180px, 32svh, 440px); }
 }
 

@@ -1,6 +1,6 @@
 const hero = document.querySelector('#home');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const content = hero.querySelector('.hero__content');
+const content = hero.querySelector('.hero__pass');
 const stage = hero.querySelector('.hero__glyphs');
 let position = 0;
 let frame;
