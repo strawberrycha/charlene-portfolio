@@ -121,6 +121,7 @@
 | Light button boundaries | Light | Muted edge 6.01:1 on page, 6.87:1 on surface. Focus edge at least 5.95:1 |
 
   - [x] Update the browser tab and social preview titles.
+  - [x] Give the Home hero an elastic portrait and put the scroll cue after the socials.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.
