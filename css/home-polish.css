@@ -89,7 +89,6 @@
 }
 @media (min-width: 1024px) and (max-height: 700px) {
   .hero__content h1 { font-size: clamp(3rem, 9.5svh, 4.5rem); }
-  .hero__content .hero__scroll { min-block-size: 32px; }
 }
 @media (max-height: 599px) {
   .hero .hero__content :is(.hero__scroll,.hero__eyebrow) { display: none; }
@@ -122,8 +121,7 @@ html[data-theme="light"] .hero__actions .btn--outline { --btn-face: var(--surfac
   text-shadow: 0 0 4px var(--bg);
 }
 .hero__pass .hero__motion-controls .hero__motion,
-.hero .hero__socials :is(a,button),
-.hero .hero__content .hero__scroll { min-inline-size: 24px; min-block-size: 24px; }
+.hero .hero__socials :is(a,button) { min-inline-size: 24px; min-block-size: 24px; }
 .hero .hero__socials :is(a,button):focus-visible { border-radius: 8px; }
 @media (min-width: 1100px) {
   .hero .portrait__caption {
@@ -131,4 +129,25 @@ html[data-theme="light"] .hero__actions .btn--outline { --btn-face: var(--surfac
     line-height: 1.55;
     max-inline-size: 150px;
   }
+}
+
+.site-nav .site-nav__actions .site-nav__hello.btn:not(:hover):not(:focus-visible) {
+  background: var(--btn-face) !important;
+}
+@media (min-width: 1024px) {
+  .keyboard-launcher, .keyboard-status, .hero__playback {
+    box-sizing: border-box;
+    block-size: 52px;
+    inset-block-end: 16px;
+  }
+}
+
+.hero .hero__content .hero__scroll:focus-visible { color: var(--text); }
+@media (hover: hover) and (pointer: fine) {
+  .hero .hero__content .hero__scroll:hover { color: var(--text); }
+}
+@media (pointer: coarse) {
+  .hero .hero__socials :is(a,button),
+  .hero .hero__content .hero__scroll,
+  .hero__pass .hero__motion-controls .hero__motion { min-inline-size: 44px; min-block-size: 44px; }
 }

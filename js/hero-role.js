@@ -42,7 +42,7 @@ function reserveHeight() {
 document.fonts.ready.then(() => { measure(); reserveHeight(); });
 new ResizeObserver(reserveHeight).observe(line.parentElement);
 addEventListener('resize', measure);
-document.addEventListener('loader:done', sync);
+new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ['data-loader'] });
 let onScreen = false;
 let timer;
 function sync() {

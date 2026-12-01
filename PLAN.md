@@ -125,6 +125,8 @@
   - [x] Distinguish the solid, graphite and outline hero actions with theme tokens.
   - [x] Show the phone number on Home, in Resume, and in the drawer, with shared copy feedback.
   - [x] Give compact hero controls sufficient target area and strengthen the supporting labels.
+  - [x] Align desktop docks, keep the idle navigation action quiet, and add the layout regression check.
+  - [x] Verify the elastic hero at eight desktop viewports in both themes and test the keyboard contact and scroll actions.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

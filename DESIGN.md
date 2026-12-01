@@ -124,3 +124,7 @@ The dusty-pink light palette above is the approved final palette for all future 
 ## Shared buttons
 
 Use the shared pill button for future actions. Its solid, surface, outline and tile variants use the theme tokens, gradient ring, minimum 44 px target and visible keyboard outline. Use muted ink for the resting boundary when decorative stroke colors cannot reach 3:1. Fine pointers get hover and magnetic motion, and reduced motion removes scaling. Icon controls retain their compact shapes.
+
+## Home layout rhythm
+
+Keep the desktop hero in a column with the portrait as its only elastic item. Put the plain 44 px scroll cue after the social links. Use 8 px between eyebrow, headline and portrait, and between name and role. Overlap the name with the transparent portrait fade by up to 16 px. At full height, allow 24 px before the actions and scroll cue and 16 px around the contact row. Reduce those gaps on short screens. Keep the primary action solid, the Resume action on the graphite button tokens, and the contact action on its theme-aware outline face.
