@@ -25,8 +25,9 @@ const socialCommands = [...document.querySelectorAll('.hero__socials a')].map(li
   action: () => link.click()
 }));
 const commands = [...sectionCommands,
-  { category: 'Contact', label: 'Resume / CV', action: () => openResume(returnFocus) },
+  { category: 'Contact', label: 'View Resume', action: () => openResume(returnFocus) },
   { category: 'Contact', label: 'Copy email', action: () => copyEmail() },
+  { category: 'Contact', label: 'Copy phone number', action: () => copyEmail(document.querySelector('.hero-phone button')) },
   { category: 'Appearance', label: 'Toggle theme', action: () => theme.click() },
   { category: 'Playback', label: 'Play or pause music', action: () => music.click() },
   { category: 'Playback', label: 'Pause or play background animation', action: () => document.querySelector('[data-motion-toggle]').click() },

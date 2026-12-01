@@ -5,10 +5,14 @@ for (const link of document.querySelectorAll('[data-email-link]')) {
   if (link.textContent.includes('@')) link.textContent = site.email;
 }
 
-async function writeEmail() {
+for (const link of document.querySelectorAll('[data-phone-link]')) {
+  link.href = 'tel:' + site.phone.tel;
+}
+
+async function writeContact(value) {
   if (navigator.clipboard) {
     try {
-      await navigator.clipboard.writeText(site.email);
+      await navigator.clipboard.writeText(value);
       return true;
     } catch {
       // Fall back when clipboard permissions are unavailable.
@@ -16,7 +20,7 @@ async function writeEmail() {
   }
   const field = document.createElement('textarea');
   field.className = 'visually-hidden';
-  field.value = site.email;
+  field.value = value;
   field.readOnly = true;
   const focused = document.activeElement;
   (document.querySelector('dialog[open]') || document.body).append(field);
@@ -35,12 +39,13 @@ export async function copyEmail(control = document.querySelector('.hero-email bu
   const status = group.querySelector('[role="status"]');
   clearTimeout(feedbackTimers.get(control));
   status.textContent = '';
-  const success = await writeEmail();
-  const failure = "Couldn't copy. Select the address and press Ctrl C.";
+  const phone = control.dataset.contactKind === 'phone';
+  const success = await writeContact(phone ? site.phone.display : site.email);
+  const failure = "Couldn't copy. Select the  and press Ctrl C.";
   control.toggleAttribute('data-copied', success);
   feedback.toggleAttribute('data-error', !success);
   feedback.textContent = success ? 'Copied' : '⚠ ' + failure;
-  status.textContent = success ? 'Email copied to clipboard' : failure;
+  status.textContent = success ? (phone ? 'Phone number copied to clipboard' : 'Email copied to clipboard') : failure;
   feedback.hidden = false;
   feedbackTimers.set(control, setTimeout(() => {
     control.removeAttribute('data-copied');

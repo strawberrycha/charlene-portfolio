@@ -10,6 +10,7 @@ const icons = {
   school: '<path d="m2 10 10-5 10 5-10 5-10-5Zm4 2v5c4 3 8 3 12 0v-5m4-2v6"/>',
   location: '<path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/>',
   mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-9 6a2 2 0 0 1-2 0L2 7"/>',
+  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72l.48 2.81a2 2 0 0 1-.45 2.11L7.86 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45l2.81.48a2 2 0 0 1 1.95 2.25z"/>',
   external: '<path d="M15 3h6v6M10 14 21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>'
 };
@@ -38,6 +39,11 @@ dialog.innerHTML = `
         <span class="email-feedback" aria-hidden="true" hidden></span>
         <span class="visually-hidden" role="status"></span>
       </li>
+      <li>${icon('phone')} <a data-resume-phone></a>
+        <button type="button" data-copy-email data-contact-kind="phone" aria-label="Copy phone number"></button>
+        <span class="email-feedback" aria-hidden="true" hidden></span>
+        <span class="visually-hidden" role="status"></span>
+      </li>
       <li><a data-resume-github target="_blank" rel="noopener noreferrer"></a> ${icon('external')}</li>
       <li><button type="button" data-resume-linkedin>LinkedIn</button> <span role="status"></span></li>
     </ul>
@@ -51,15 +57,18 @@ for (const [selector, value] of Object.entries({
   '[data-resume-email]': site.email, '[data-resume-github]': resume.github
 })) select(selector).textContent = value;
 select('[data-resume-email]').href = 'mailto:' + site.email;
+select('[data-resume-phone]').textContent = site.phone.display;
+select('[data-resume-phone]').href = 'tel:' + site.phone.tel;
 select('[data-resume-github]').href = resume.githubUrl;
 const download = select('[data-resume-download]');
 if (resume.pdfUrl) {
   download.href = resume.pdfUrl;
   download.hidden = false;
 }
-const copy = select('[data-copy-email]');
-copy.replaceChildren(...[...document.querySelectorAll('.hero-email button svg')].map(svg => svg.cloneNode(true)));
-copy.addEventListener('click', () => copyEmail(copy));
+for (const copy of dialog.querySelectorAll('[data-copy-email]')) {
+  copy.replaceChildren(...[...document.querySelectorAll('.hero-email:not(.hero-phone) button svg')].map(svg => svg.cloneNode(true)));
+  copy.addEventListener('click', () => copyEmail(copy));
+}
 select('[data-resume-linkedin]').addEventListener('click', event => {
   if (site.linkedIn) window.open(site.linkedIn, '_blank', 'noopener,noreferrer');
   else event.target.nextElementSibling.textContent = 'LinkedIn link coming soon';

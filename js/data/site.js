@@ -6,6 +6,7 @@ export const site = Object.freeze({
   ],
   roles: ['Data Analytics', 'Web Development', 'Content Creation', 'Video Editing', 'Cybersecurity'],
   email: 'charlenemaetiboradille@gmail.com',
+  phone: { display: '+63 967 207 0201', tel: '+639672070201' },
   linkedIn: null
 });
 

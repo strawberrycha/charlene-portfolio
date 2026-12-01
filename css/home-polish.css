@@ -102,3 +102,13 @@ html[data-theme] .hero__contact .hero__actions .btn {
 }
 .btn--graphite { --btn-face: var(--btn-gray-bg); --btn-edge: var(--btn-gray-border); }
 html[data-theme="light"] .hero__actions .btn--outline { --btn-face: var(--surface); }
+
+.hero__contact-methods {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+  max-inline-size: 100%;
+}
+.hero__contact-methods .hero-email { max-inline-size: 100%; }
+.hero-phone a { white-space: nowrap; }

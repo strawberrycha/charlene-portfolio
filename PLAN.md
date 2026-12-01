@@ -123,6 +123,7 @@
   - [x] Update the browser tab and social preview titles.
   - [x] Give the Home hero an elastic portrait and put the scroll cue after the socials.
   - [x] Distinguish the solid, graphite and outline hero actions with theme tokens.
+  - [x] Show the phone number on Home, in Resume, and in the drawer, with shared copy feedback.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.
