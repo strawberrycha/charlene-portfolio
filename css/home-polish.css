@@ -94,3 +94,11 @@
 @media (max-height: 599px) {
   .hero .hero__content :is(.hero__scroll,.hero__eyebrow) { display: none; }
 }
+.hero__contact .hero__actions { gap: var(--space-16); }
+html[data-theme] .hero__contact .hero__actions .btn {
+  padding-inline: clamp(16px, 2vw, 28px);
+  min-block-size: clamp(44px, 6svh, 56px);
+  font-size: 1rem;
+}
+.btn--graphite { --btn-face: var(--btn-gray-bg); --btn-edge: var(--btn-gray-border); }
+html[data-theme="light"] .hero__actions .btn--outline { --btn-face: var(--surface); }

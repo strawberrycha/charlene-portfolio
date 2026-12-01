@@ -3,6 +3,8 @@ html[data-theme="light"] {
   color-scheme: light;
   --bg: #F3D5E1;
   --surface: #FAE6EE;
+  --btn-gray-bg: #E9E2E3;
+  --btn-gray-border: var(--muted);
   --surface-2: #EBBFD1;
   --stroke-strong: #C98099;
   --shadow-color: rgba(158, 14, 65, 0.14);
@@ -71,6 +73,8 @@ html[data-theme="dark"] {
   --nav-active: color-mix(in srgb, var(--accent-fill) 21%, var(--surface));
   --bg: #0A0809;
   --surface: #141011;
+  --btn-gray-bg: #2A2427;
+  --btn-gray-border: var(--muted);
   --text: #F6F1F2;
   --muted: #9A8F94;
   --stroke: #231C1F;
