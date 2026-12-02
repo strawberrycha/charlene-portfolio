@@ -11,7 +11,7 @@ const block = (index, body) => {
   return `
         <div class="about-block" aria-labelledby="about-block-${index}">
           <header class="about-block__header">
-            <p class="about-eyebrow">02.${index} · ${escape(title)}</p>
+            <p class="about-eyebrow">01.${index} · ${escape(title)}</p>
             <h3 id="about-block-${index}">${escape(title)}</h3>
             <p>${escape(description)}</p>
           </header>${body}
@@ -20,8 +20,6 @@ const block = (index, body) => {
 const [introStart, introEmphasis, introText] = about.intro;
 sections.push(`
         <header class="about-intro">
-          <p class="about-heading">${escape(about.heading)}</p>
-          <p class="about-eyebrow">02.0 · Intro</p>
           <h2 id="about-heading">${escape(introStart)}<em>${escape(introEmphasis)}</em></h2>
           <p>${escape(introText)}</p>
         </header>`);
@@ -166,7 +164,8 @@ sections.push(`
 const page = await readFile(index, 'utf8');
 const section = `      <!-- highlights:start -->
       <section class="about-section" id="about" tabindex="-1" aria-labelledby="about-heading">
-        <div class="site-container">${sections.join('\n')}
+        <div class="site-container">
+        <p class="about-heading">${escape(about.heading)}</p>${sections.join('\n')}
         </div>
       </section>
       <!-- highlights:end -->`;

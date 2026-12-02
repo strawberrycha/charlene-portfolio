@@ -3,9 +3,9 @@ import { credentials } from './credentials.js';
 
 export const about = {
   intro: [
-    "IT student by course, ",
-    "people person by habit.",
-    "I started in ABM, graduated with honors, then took IT because the course really inspired me. I've been part of many organizations and I've led in a lot of them, and I'm happiest when I'm working with people. I like everything organized, and I give my full best in whatever I do."
+    "Senior IT Student ",
+    "exploring the IT Field.",
+    "I'm a fourth-year BSIT student with a growing interest in data analytics. I have an experience in full-stack web development and exploring application development during my free time. I also have foundational knowledge of cybersecurity. Coming from an ABM background, where I graduated with honors, I developed an appreciation for both business and technology. Beyond technical skills, I've held leadership roles in various student organizations, strengthening my communication, teamwork, and organizational skills. I enjoy working with people, learning new technologies, and taking on new challenges."
   ],
   blocks: [
     [
@@ -28,7 +28,7 @@ export const about = {
   traits: [
     [
       "Organized",
-      "I like everything in its place, though not to an extreme."
+      "I like everything organized. It gives me peace of mind."
     ],
     [
       "Full effort",

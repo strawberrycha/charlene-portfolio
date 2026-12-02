@@ -255,3 +255,7 @@
 }
 
 .about-id__interaction { position: relative; }
+
+.about-intro { text-align: center; margin-block-start: var(--space-24); }
+.about-intro h2 { max-width: 25ch; margin-inline: auto; }
+.about-intro > p:last-child { max-width: 62ch; margin-inline: auto; text-wrap: pretty; }
