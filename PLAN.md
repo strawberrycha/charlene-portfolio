@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — About and Career Highlights
+  - [x] Reorder the annotations and add the gaming doodle label.
   - [x] Center the revised intro and align the four numbered About blocks.
   - [x] Update the four highlights, technology data and school details, and remove leadership.
   - [x] Renumber the navigation with Home unnumbered and reset Home on loader completion.

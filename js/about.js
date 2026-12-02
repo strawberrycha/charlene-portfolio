@@ -71,7 +71,7 @@ const board = section.querySelector('.about-profile');
 const photo = board.querySelector('.about-profile__photo');
 const notes = [...board.querySelectorAll('.about-callouts li')];
 const lines = [...board.querySelectorAll('.about-connectors g')];
-const anchors = [[.46, .10], [.60, .86], [.52, .52], [.60, .24], [.74, .40], [.50, .70]];
+const anchors = [[.46, .10], [.52, .52], [.60, .86], [.60, .24], [.74, .40], [.50, .70]];
 
 function drawConnectors() {
   const area = board.getBoundingClientRect();

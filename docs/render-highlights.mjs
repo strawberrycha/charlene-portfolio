@@ -75,6 +75,7 @@ ${doodles.map((path, index) => `            <svg class="about-doodle about-doodl
           </figure>
 ${notes(about.photo.captions.slice(0, 3), 'left', 0)}
 ${notes(about.photo.captions.slice(3), 'right', 3)}
+          <p class="about-gaming"><svg viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M9 5h14q4 0 5 5l2 7q1 5-3 4l-6-5H11l-6 5q-4 1-3-4l2-7q1-5 5-5Zm1 4v6m-3-3h6m9-2h.1m3 3h.1"/></svg><span>${escape(about.gaming)}</span></p>
           <svg class="about-connectors" aria-hidden="true" focusable="false">
 ${about.photo.captions.map(() => '            <g><path pathLength="1"/><circle r="4"/></g>').join('\n')}
           </svg>

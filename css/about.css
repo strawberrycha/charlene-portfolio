@@ -259,3 +259,8 @@
 .about-intro { text-align: center; margin-block-start: var(--space-24); }
 .about-intro h2 { max-width: 25ch; margin-inline: auto; }
 .about-intro > p:last-child { max-width: 62ch; margin-inline: auto; text-wrap: pretty; }
+
+.about-gaming { display: flex; align-items: center; gap: var(--space-8); margin: 0; color: var(--accent-text); font: italic 1.125rem/1.25 var(--font-display); text-wrap: pretty; }
+.about-gaming svg { width: 28px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+@media (min-width: 768px) { .about-gaming { grid-column: 1; grid-row: 2; justify-self: end; max-width: 320px; margin-top: calc(-1 * var(--space-16)); } }
+@media (max-width: 767px) { .about-gaming { margin-top: var(--space-16); } .about-gaming svg { display: none; } }
