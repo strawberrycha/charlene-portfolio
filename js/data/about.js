@@ -1,6 +1,72 @@
 import { credentials } from './credentials.js';
 
 export const about = {
+  intro: [
+    "IT student by course, ",
+    "people person by habit.",
+    "I started in ABM, graduated with honors, then took IT because the course really inspired me. I've been part of many organizations and I've led in a lot of them, and I'm happiest when I'm working with people. I like everything organized, and I give my full best in whatever I do."
+  ],
+  blocks: [
+    [
+      "Highlights",
+      "A snapshot of my studies, projects and training."
+    ],
+    [
+      "A little more about me",
+      "The experiences behind what I do."
+    ],
+    [
+      "How I work",
+      "The habits I bring to my work."
+    ],
+    [
+      "Leadership & involvement",
+      "My roles at school and in the community."
+    ],
+    [
+      "Education",
+      "The schools and programs that shaped my path."
+    ]
+  ],
+  traits: [
+    [
+      "Organized",
+      "I like everything in its place, though not to an extreme."
+    ],
+    [
+      "Full effort",
+      "Whatever I handle, I give it my best."
+    ],
+    [
+      "Hardworking",
+      "I keep going until the work is done properly."
+    ],
+    [
+      "Good with people",
+      "Years of leading and working in groups taught me this."
+    ]
+  ],
+  leadership: [
+    [
+      "School organizations",
+      [
+        "College Student Council, Senior Counselor (PR Auxiliary), 2023 – Present",
+        "Techsystems Association, Public Information Officer and PR Committee Head, plus QA Tester and Documentation Officer, 2026 – 2027",
+        "Peer Counseling Organization, 3rd Year BSIT Representative",
+        "NSTP Ambassadress"
+      ]
+    ],
+    [
+      "Community and training",
+      [
+        "AKAP Youth, Busay Ligao Chapter",
+        "Parish youth commission",
+        "Barangay pastoral council",
+        "Basic Life Support"
+      ]
+    ]
+  ],
+  pageants: "Pageants 2018 – 2025 are in the Gallery",
   photo: {
     alt: 'Charlene smiling in a pink off-shoulder top with a red lanyard, gesturing with an open hand.',
     captions: [

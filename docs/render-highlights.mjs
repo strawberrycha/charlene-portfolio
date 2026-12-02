@@ -5,17 +5,35 @@ const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&l
 const number = value => String(value).padStart(2, '0');
 const index = new URL('../index.html', import.meta.url);
 const sections = [];
-
+const block = (index, body) => {
+  const [title, description] = about.blocks[index - 1];
+  return `
+        <div class="about-block" aria-labelledby="about-block-${index}">
+          <header class="about-block__header">
+            <p class="about-eyebrow">02.${index} · ${escape(title)}</p>
+            <h3 id="about-block-${index}">${escape(title)}</h3>
+            <p>${escape(description)}</p>
+          </header>${body}
+        </div>`;
+};
+const [introStart, introEmphasis, introText] = about.intro;
 sections.push(`
-        <h2 class="about-heading" id="highlights-heading">${escape(about.heading)}</h2>
+        <header class="about-intro">
+          <p class="about-heading">${escape(about.heading)}</p>
+          <p class="about-eyebrow">02.0 · Intro</p>
+          <h2 id="about-heading">${escape(introStart)}<em>${escape(introEmphasis)}</em></h2>
+          <p>${escape(introText)}</p>
+        </header>`);
+
+sections.push(block(1,`
         <ul class="about-stats">
 ${about.highlights.map(({ value, title, subtitle }, i) => `          <li class="about-stat">
             <p class="about-eyebrow">${number(i + 1)} · Highlight</p>
             <p class="about-stat__value"${typeof value === 'number' ? ` data-count="${value}"` : ''}>${escape(typeof value === 'number' ? number(value) : value)}</p>
-            <h3>${escape(title)}</h3>
+            <h4>${escape(title)}</h4>
             <p>${escape(subtitle)}</p>
           </li>`).join('\n')}
-        </ul>`);
+        </ul>`));
 
 const bends = [7, 21, 12, 24, 8, 20];
 const callouts = (items, side, offset) => `          <ul class="about-callouts about-callouts--${side}">
@@ -26,7 +44,7 @@ ${items.map(([lead, tail], i) => {
 }).join('\n')}
           </ul>`;
 
-sections.push(`
+sections.push(block(2,`
         <div class="about-profile">
           <picture class="about-profile__photo">
             <source srcset="./assets/images/cha-2-crop.webp" type="image/webp">
@@ -34,7 +52,17 @@ sections.push(`
           </picture>
 ${callouts(about.photo.captions.slice(0, 3), 'left', 0)}
 ${callouts(about.photo.captions.slice(3), 'right', 3)}
-        </div>`);
+        </div>`));
+
+sections.push(block(3, `
+          <ul class="about-subcards about-subcards--traits">
+${about.traits.map(([title, description]) => `            <li class="about-subcard"><h4 class="about-eyebrow">${escape(title)}</h4><p>${escape(description)}</p></li>`).join('\n')}
+          </ul>`));
+sections.push(block(4, `
+          <div class="about-subcards">
+${about.leadership.map(([title, entries]) => `            <div class="about-subcard"><h4 class="about-eyebrow">${escape(title)}</h4><ul>${entries.map(entry => `<li>${escape(entry)}</li>`).join('')}</ul></div>`).join('\n')}
+          </div>
+          <a class="about-text-link" href="#gallery">${escape(about.pageants)}</a>`));
 
 const logo = (await readFile(new URL('../assets/brand/logo.svg', import.meta.url), 'utf8')).trim()
   .replace('<svg ', '<svg aria-hidden="true" focusable="false" ')
@@ -63,7 +91,7 @@ const badge = `
 const education = about.education.entries;
 const graduationCap = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0zM22 10v6M6 12.5V17a6 3 0 0 0 12 0v-4.5"/></svg>';
 
-sections.push(`
+sections.push(block(5,`
         <div class="about-education">
           <div class="about-education__main">
             <div class="about-education__header">
@@ -88,12 +116,19 @@ ${education.map(({ level, school, years, title, details }, i) => `              
             </ol>
           </div>
 ${badge}
+        </div>`));
+
+sections.push(`
+        <div class="about-end">
+          <a class="hero-button hero-button--solid btn btn--solid" href="#projects">See Projects</a>
+          <button class="hero-button hero-button--graphite btn btn--graphite" type="button" data-resume-open>View Resume</button>
+          <a class="about-text-link" href="#tech-stack">Next: Tech Stack</a>
         </div>`);
 
 // Additional panels are generated from the same data so their content is available without JavaScript.
 const page = await readFile(index, 'utf8');
 const section = `      <!-- highlights:start -->
-      <section class="about-section" id="about" tabindex="-1" aria-labelledby="highlights-heading">
+      <section class="about-section" id="about" tabindex="-1" aria-labelledby="about-heading">
         <div class="site-container">${sections.join('\n')}
         </div>
       </section>
