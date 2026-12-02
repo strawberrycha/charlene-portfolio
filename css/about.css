@@ -334,3 +334,17 @@
 @font-face { font-family: Caveat; src: url("../assets/fonts/Caveat/caveat-latin-500-600.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
 .about-figure figcaption { font-family: Caveat, var(--font-display); font-style: normal; font-weight: 600; }
 .about-gaming { font-family: Caveat, var(--font-display); font-style: normal; font-weight: 500; font-size: 1.25rem; }
+
+.about-subcard { position: relative; padding-top: 66px; }
+.about-trait-icon { position: absolute; width: 40px; height: 40px; top: 16px; right: 16px; color: var(--accent-text); fill: none; stroke: currentColor; stroke-width: 1.75px; stroke-linejoin: round; stroke-linecap: round; }
+.about-trait-icon path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.about-subcard:focus-visible { border-color: var(--accent-text); }
+@media (hover: hover) and (pointer: fine) { .about-subcard:hover { border-color: var(--accent-text); } }
+@media (prefers-reduced-motion: no-preference) {
+  .about-subcard { transition: transform .25s, border-color .25s; }
+  .about-subcard:focus-visible { transform: translateY(-5px); }
+  .about-subcard:nth-child(3) .about-trait-icon { animation: about-gear 12s linear infinite; animation-play-state: paused; }
+  .about-subcard:nth-child(3)[data-icon-visible] .about-trait-icon { animation-play-state: running; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .about-subcard:hover { transform: translateY(-5px); } }
+@keyframes about-gear { to { rotate: 360deg; } }

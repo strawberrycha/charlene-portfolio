@@ -91,9 +91,15 @@ ${about.photo.captions.map(() => '            <g><path pathLength="1"/><circle r
           </svg>
         </div>`));
 
+const traitIcons = [
+  ['M5 4h14v16H5Z', 'm8 8 1 1 2-2m2 1h3', 'm8 12 1 1 2-2m2 1h3', 'm8 16 1 1 2-2m2 1h3'],
+  ['M3 9h18v6H3Z', 'M5 12h14'],
+  ['m10 3 4 0 .6 2.2 2 .9 2-.8 2.7 2.7-.9 2 .9 2 2.2 .6v3.8l-2.2 .6-.9 2 .9 2-2.7 2.7-2-.9-2 .9-.6 2.2h-4l-.6-2.2-2-.9-2 .9-2.7-2.7.9-2-.9-2-2.2-.6v-3.8l2.2-.6.9-2-.9-2 2.7-2.7 2 .8 2-.9Z', 'M15 13a3 3 0 1 0-6 0 3 3 0 1 0 6 0'],
+  ['M3 5h12v8H8l-3 3v-3H3Z', 'M17 9h4v9h-3v3l-4-3h-4v-3']
+];
 sections.push(block(3, `
           <ul class="about-subcards about-subcards--traits">
-${about.traits.map(([title, description]) => `            <li class="about-subcard"><h4 class="about-eyebrow">${escape(title)}</h4><p>${escape(description)}</p></li>`).join('\n')}
+${about.traits.map(([title, description], index) => `            <li class="about-subcard" tabindex="0"><svg class="about-trait-icon" viewBox="0 0 24 26" aria-hidden="true">${traitIcons[index].map(path => `<path pathLength="1" d="${path}"/>`).join('')}</svg><h4 class="about-eyebrow">${escape(title)}</h4><p>${escape(description)}</p></li>`).join('\n')}
           </ul>`));
 const logo = (await readFile(new URL('../assets/brand/logo.svg', import.meta.url), 'utf8')).trim()
   .replace('<svg ', '<svg aria-hidden="true" focusable="false" ')

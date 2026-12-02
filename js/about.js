@@ -325,3 +325,30 @@ board.addEventListener('click', event => {
     animation.finished.catch(() => {}).finally(() => node.remove());
   }
 });
+
+const traits = [...section.querySelectorAll('.about-subcard')];
+function drawTrait(card, stagger = 0) {
+  if (reduced.matches) return;
+  const index = traits.indexOf(card);
+  card.querySelectorAll('path').forEach((path, part) => {
+    path.getAnimations().forEach(animation => animation.cancel());
+    const frames = index === 3 ? [{ strokeDashoffset: 1, opacity: 0 }, { strokeDashoffset: 0, opacity: 1 }]
+      : [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }];
+    path.animate(frames, {
+      duration: index === 1 && part === 1 ? 1200 : 900,
+      delay: stagger + part * (index === 3 ? 220 : 100), fill: 'backwards', easing: 'ease-out'
+    });
+  });
+}
+const seenTraits = new WeakSet();
+const traitObserver = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+  target.toggleAttribute('data-icon-visible', isIntersecting);
+  if (!isIntersecting || seenTraits.has(target)) return;
+  seenTraits.add(target);
+  drawTrait(target, traits.indexOf(target) * 90);
+}));
+traits.forEach(card => {
+  traitObserver.observe(card);
+  card.addEventListener('focus', () => drawTrait(card));
+  card.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') drawTrait(card); });
+});

@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — About and Career Highlights
+  - [x] Draw and animate the four How I work icons with a static reduced-motion state.
   - [x] Anchor connectors to the portrait silhouette and add spaced doodles, the centered caption and a bounded click burst.
   - [x] Split the approved intro and add its four marker highlights and stickers.
   - [x] Add labeled glow dividers and per-item scroll transitions.
