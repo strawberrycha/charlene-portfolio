@@ -121,7 +121,7 @@ function redirectHighlights() {
 redirectHighlights();
 addEventListener('hashchange', redirectHighlights);
 history.scrollRestoration = 'manual';
-addEventListener('loader:done', () => {
+document.addEventListener('loader:done', () => {
   history.replaceState(history.state, '', location.pathname + location.search);
   scrollTo({ top: 0, left: 0, behavior: 'instant' });
 });

@@ -8,7 +8,7 @@ const observer = new IntersectionObserver(entries => {
 }, { rootMargin: '-24px' });
 
 function reveal(target) {
-  if (!target.classList.remove || !target.classList.contains('section-motion-pending')) return;
+  if (!target.classList.contains('section-motion-pending')) return;
   target.classList.remove('section-motion-pending');
   observer.unobserve(target);
   if (reduced.matches || target.contains(document.activeElement)) return;

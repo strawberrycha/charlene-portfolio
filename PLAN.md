@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — About and Career Highlights
+  - [x] Verify the revised layouts, connector geometry, reload reset, wheel boundaries, keyboard and touch behavior in Chrome.
   - [x] Update the front of the interactive lanyard to 4TH YEAR BSIT.
   - [x] Add a bounded desktop wheel stack and retain the native scroll fallback.
   - [x] Add section and divider entrances and desktop exits while retaining the existing Home motion.

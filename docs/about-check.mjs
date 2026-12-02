@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 const names = ['Home', 'About', 'Tech Stack', 'Projects', 'Gallery', 'Credentials'];
 const ids = ['home', 'about', 'tech-stack', 'projects', 'gallery', 'credentials'];
-const anchors = [[.46, .10], [.60, .86], [.52, .52], [.60, .24], [.74, .40], [.50, .70]];
+const anchors = [[.46, .10], [.52, .52], [.60, .86], [.60, .24], [.74, .40], [.50, .70]];
 const shotStyle = ' .site-nav, .keyboard-launcher, .keyboard-status, .keyboard-skip, .site-skip, .back-to-top, .hero__playback, .scroll-progress { visibility: hidden; }';
 
 async function shot(target, output, name, style = shotStyle) {
@@ -14,17 +14,23 @@ export async function checkAbout(page, sizes, theme, output) {
   const section = page.locator('#about');
   const nav = page.locator('.site-nav__links');
   assert.deepEqual(await nav.locator('[data-nav-section] .site-nav__label').allTextContents(), names);
-  assert.deepEqual(await nav.locator('[data-nav-section] .site-nav__index').allTextContents(), ['01', '02', '03', '04', '05', '06']);
+  assert.deepEqual(await nav.locator('[data-nav-section] .site-nav__index').allTextContents(), ['', '01', '02', '03', '04', '05']);
   assert.match(await nav.locator('[data-resume-open]').first().textContent(), /Resume/i);
   assert.deepEqual(await page.evaluate(ids => [...document.querySelectorAll('section[id]')].map(node => node.id).filter(id => ids.includes(id)), ids), ids);
   await page.evaluate(() => { location.hash = 'highlights'; });
   await page.waitForURL('**/#about');
+  await page.reload();
+  await page.locator('.loader').waitFor({ state: 'detached' });
+  await page.waitForFunction(() => scrollY === 0 && !location.hash);
+  assert.doesNotMatch(await page.locator('body').textContent(), /aspiring/i);
+  assert.equal(await section.getByRole('heading', { name: 'Leadership & involvement' }).count(), 0);
+  assert.equal(await section.getByText('4TH YEAR BSIT', { exact: true }).count(), 1);
   assert.equal(await page.evaluate(() => {
     const targets = [window, document, ...document.querySelectorAll('*')];
     return targets.every(target => ['wheel', 'touchmove'].every(type =>
       target.dispatchEvent(new Event(type, { bubbles: true, cancelable: true }))));
   }), true, 'Wheel and touch move remain uncanceled');
-  assert.deepEqual(await section.locator('.about-stat__value').allTextContents(), ['4th Yr', '10', '07', '03']);
+  assert.deepEqual(await section.locator('.about-stat__value').allTextContents(), ['4th Yr', '12', '10', '07']);
   assert.equal(await section.locator('.about-education__header > p:last-child').textContent(), '2011 — 2027');
   assert.doesNotMatch((await section.textContent()).replace('2011 — 2027',''), /[—\[\]]/u);
 
@@ -74,9 +80,23 @@ export async function checkAbout(page, sizes, theme, output) {
           if (Math.hypot(end.x - figure.left - figure.width * x + board.left, end.y - figure.top - figure.height * y + board.top) > 4) issues.push('end ' + index);
         }
       });
+      if ([1280, 1920].includes(width)) {
+        const paths = all('.about-connectors path').map(path => {
+          const length = path.getTotalLength();
+          return Array.from({ length: 41 }, (_, index) => path.getPointAtLength(length * index / 40));
+        });
+        const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+        paths.forEach((path, i) => paths.slice(i + 1).forEach((other, j) => {
+          const overlap = path.slice(1).some((b, k) => other.slice(1).some((d, l) => {
+            const a = path[k], c = other[l];
+            return cross(a, b, c) * cross(a, b, d) < 0 && cross(c, d, a) * cross(c, d, b) < 0;
+          }));
+          if (overlap) issues.push('crossing ' + (i + 1) + '/' + (j + i + 2));
+        }));
+      }
       if ((getComputedStyle(node.querySelector('.about-connectors')).display === 'none') !== (width < 768)) issues.push('connector visibility');
       if (all('.about-connectors path').some(path => Number.parseFloat(getComputedStyle(path).strokeDashoffset) !== 0)) issues.push('reduced motion connectors');
-      if (all('.about-stat, .about-education__card, .about-id__swing').some(card => getComputedStyle(card).transform !== 'none')) issues.push('reduced motion transform');
+      if (all('.about-stat, .about-education__card, .about-id__swing').some(card => getComputedStyle(card).transform !== 'none' || getComputedStyle(card).filter !== 'none')) issues.push('reduced motion transform');
       if (all('.about-education__chips button').some(button => box(button).width < 44 || box(button).height < 44)) issues.push('chip target');
       return issues;
     }, { width, anchors });
@@ -90,9 +110,7 @@ export async function checkAbout(page, sizes, theme, output) {
         await shot(section.locator(selector), output, key + '-' + label);
       }
       const middle = section.locator('.about-block').nth(2);
-      const leadership = section.locator('.about-block').nth(3);
       await shot(middle, output, key + '-traits');
-      await shot(leadership, output, key + '-leadership');
       const flip = section.getByRole('button', { name: 'Flip portfolio ID card' });
       assert.equal(await flip.evaluate(button => getComputedStyle(button).touchAction), 'pan-y');
       await flip.focus();
@@ -117,6 +135,8 @@ export async function checkAbout(page, sizes, theme, output) {
     const flip = section.getByRole('button', { name: 'Flip portfolio ID card' });
     await page.setViewportSize({ width: 360, height: 800 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+    assert.equal(await section.locator('#education').evaluate(node =>
+      node.dispatchEvent(new WheelEvent('wheel', { deltaY: 100, cancelable: true, bubbles: true }))), true);
     const chip = section.getByRole('group', { name: 'Education levels' }).getByRole('button').last();
     await chip.tap();
     await page.waitForFunction(() => document.querySelector('#education-4').getBoundingClientRect().top <= 186);
@@ -132,27 +152,53 @@ export async function checkAbout(page, sizes, theme, output) {
 }
 
 export async function checkStickyAbout(page, output, theme) {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  const chips = page.getByRole('group', { name: 'Education levels' }).getByRole('button');
-  for (const index of [0, 1, 2, 3, 0]) {
-    await chips.nth(index).focus();
-    await page.keyboard.press('Enter');
-    await page.waitForFunction(index => {
-      const cards = [...document.querySelectorAll('.about-education__card')];
-      const card = cards[index];
-      const chips = document.querySelectorAll('.about-education__chips button');
-      return cards.slice(0, index + 1).every((node, i) => Math.abs(node.getBoundingClientRect().top - (112 + i * 24)) <= 2) &&
-        getComputedStyle(card).position === 'sticky' && chips[index].hasAttribute('aria-current');
-    }, index, { timeout: 5000 });
-    if (index > 0) {
-      const [scale, shade] = await page.locator('#education-1').evaluate(card => [
-        new DOMMatrix(getComputedStyle(card).transform).a, Number(getComputedStyle(card, '::after').opacity)
-      ]);
-      assert.ok(scale < 1 && scale >= .84 && shade > 0 && shade <= .2);
-    }
-    if (index === 1 || index === 3) await shot(page, output, theme + '-stack-' + (index + 1), '');
+  await page.setViewportSize({ width: 1920, height: 970 });
+  for (const [index, id] of ids.entries()) {
+    await page.keyboard.press('Alt+' + index);
+    await page.waitForURL('**/#' + id);
   }
+  await page.reload();
+  await page.locator('.loader').waitFor({ state: 'detached' });
+  await page.waitForFunction(() => scrollY === 0 && !location.hash);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => document.querySelector('#about').classList.contains('section-motion-pending'));
+  assert.equal(await page.locator('#about').evaluate(node => getComputedStyle(node).opacity), '0');
+  await page.locator('.loader').waitFor({ state: 'detached' });
+  await page.locator('#about').evaluate(node => node.scrollIntoView({ behavior: 'instant' }));
+  await page.waitForFunction(() => {
+    const style = getComputedStyle(document.querySelector('#about'));
+    return style.opacity === '1' && style.transform === 'none' && style.filter === 'none';
+  });
+  const stack = page.getByRole('group', { name: 'Education', exact: true });
+  const chips = page.getByRole('group', { name: 'Education levels' }).getByRole('button');
+  await stack.scrollIntoViewIfNeeded();
+  const wheel = delta => stack.evaluate((node, deltaY) =>
+    node.dispatchEvent(new WheelEvent('wheel', { deltaY, cancelable: true, bubbles: true })), delta);
+  assert.equal(await wheel(-100), true);
+  await shot(page, output, theme + '-stack-1');
+  assert.equal(await wheel(100), false);
+  assert.equal(await chips.nth(1).getAttribute('aria-current'), 'true');
+  assert.equal(await wheel(100), false);
+  assert.equal(await chips.nth(1).getAttribute('aria-current'), 'true');
+  assert.equal(await page.evaluate(() => document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: 100, cancelable: true, bubbles: true }))), true);
+  await stack.focus();
+  await page.keyboard.press('PageDown');
+  assert.equal(await chips.nth(2).getAttribute('aria-current'), 'true');
+  await chips.nth(2).focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await chips.nth(3).getAttribute('aria-current'), 'true');
+  assert.equal(await wheel(100), true);
+  await page.waitForFunction(() => {
+    const cards = [...document.querySelectorAll('.about-education__card')];
+    const tops = cards.map(card => card.getBoundingClientRect().top);
+    return tops.every((top, i) => !i || Math.abs(top - tops[i-1] - 24) <= 2);
+  });
+  const [scale, shade] = await page.locator('#education-1').evaluate(card => [
+    new DOMMatrix(getComputedStyle(card).transform).a, Number(getComputedStyle(card, '::after').opacity)
+  ]);
+  assert.ok(scale < 1 && scale >= .84 && shade > 0 && shade <= .2);
+  await shot(page, output, theme + '-stack-4');
   const flip = page.getByRole('button', { name: 'Flip portfolio ID card' });
   await flip.scrollIntoViewIfNeeded();
   const box = await flip.boundingBox();
@@ -171,5 +217,5 @@ export async function checkStickyAbout(page, output, theme) {
     const card = document.querySelector('.about-id__swing');
     return Math.abs(new DOMMatrix(getComputedStyle(card).transform).b) < .025;
   }, null, { timeout: 3000 });
-  console.log('About ' + theme + ' keyboard chips, 24px sticky offsets and ID spring drag PASS');
+  console.log('About ' + theme + ' section reveal, keyboard order, wheel limits, 24px box offsets and ID spring drag PASS');
 }

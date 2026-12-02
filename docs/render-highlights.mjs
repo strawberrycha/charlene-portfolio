@@ -5,7 +5,7 @@ const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&l
 const number = value => String(value).padStart(2, '0');
 const index = new URL('../index.html', import.meta.url);
 const sections = [];
-const statTargets = ['#education-1', '#tech-stack', '#projects', '#credentials'];
+const statTargets = ['#education', '#tech-stack', '#projects', '#credentials'];
 const block = (index, body) => {
   const [title, description] = about.blocks[index - 1];
   return `
@@ -137,7 +137,7 @@ ${education.map(({ level }, i) => `                <button type="button" aria-la
               </div>
               <p class="about-eyebrow">${escape(about.education.range)}</p>
             </div>
-            <ol class="about-education__stack" aria-labelledby="education-heading">
+            <ol id="education" class="about-education__stack" tabindex="-1" aria-labelledby="education-heading">
 ${education.map(({ level, school, years, title, details }, i) => `              <li class="about-education__card" id="education-${i + 1}" tabindex="-1" style="--card-index: ${i}">
                 <div class="about-education__meta">
                   <span class="about-education__tag">${graduationCap} ${escape(level)}</span>

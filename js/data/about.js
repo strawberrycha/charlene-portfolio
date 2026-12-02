@@ -77,7 +77,7 @@ export const about = {
       },
       {
         level: 'Senior High School', school: 'Ligao National High School', years: '2021 – 2023',
-        title: 'ABM Strand (Grades 11–12)',
+        title: 'ABM Strand (Grades 11 to 12)',
         details: [
           'Graduated with honors, batch 2022–2023.',
           '1st place, Business Enterprise Simulation (Non-Food), and Best Innovation in ABM Strand.',
@@ -86,10 +86,10 @@ export const about = {
       },
       {
         level: 'Junior High School', school: 'Balogo National High School · Daraga National High School', years: '2017 – 2021',
-        title: 'Junior High School (Grades 7–10)',
+        title: 'Junior High School (Grades 7 to 10)',
         details: [
           'Daraga National High School, Grade 7 (2017–2018).',
-          'Balogo National High School, Grades 8–10 (2018–2021).',
+          'Balogo National High School, Grades 8 to 10 (2018–2021).',
           'Class President in Grades 7 and 9.'
         ]
       },

@@ -33,12 +33,13 @@ const wheelHint = section.querySelector('.about-education__wheel-hint');
 let active = 0;
 let wheelTotal = 0;
 let wheelTime = 0;
+let wheelTurned = false;
 let changedAt = -Infinity;
 let scheduled;
 const restingTop = index => 112 + index * 24;
 function updateEducation() {
   scheduled = undefined;
-  if (wheelMode.matches) { selectCard(active); return; }
+  if (wheelMode.matches) return;
   const sticky = !reduced.matches;
   let current = 0;
   let level = 0;
@@ -93,13 +94,15 @@ function turnWheel(event) {
   if (active + direction < 0 || active + direction >= education.length) return;
   event.preventDefault();
   const now = performance.now();
-  if (now - wheelTime > 180 || Math.sign(wheelTotal) !== direction) wheelTotal = 0;
+  if (now - wheelTime > 180) { wheelTotal = 0; wheelTurned = false; }
+  if (Math.sign(wheelTotal) !== direction) wheelTotal = 0;
   wheelTime = now;
-  if (now - changedAt < 450) return;
+  if (wheelTurned || now - changedAt < 450) return;
   wheelTotal += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
   if (Math.abs(wheelTotal) < 45) return;
   wheelTotal = 0;
   changedAt = now;
+  wheelTurned = true;
   selectCard(active + direction);
 }
 
@@ -115,7 +118,7 @@ function configureEducation() {
     selectCard(active);
     return;
   }
-  stack.removeAttribute('tabindex');
+  stack.tabIndex = -1;
   stack.removeAttribute('role');
   stack.removeAttribute('aria-label');
   stack.removeEventListener('wheel', turnWheel);
