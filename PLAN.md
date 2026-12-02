@@ -134,6 +134,7 @@
   - [x] Verify nine phone sizes in both themes, tablet and desktop regression, 200% text-size reflow, and phone touch interactions.
   - [x] Save the supplied cha-2 photo and make phone hero actions content-sized.
   - [x] Center the email and phone capsules without stretching their contents.
+  - [x] Use the recovered height for the phone portrait and verify capsule sizing, centering and dock clearance in both themes.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

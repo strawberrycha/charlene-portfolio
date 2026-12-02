@@ -71,10 +71,31 @@ try {
           }
         }
         for (const target of document.querySelectorAll('[data-theme-toggle], [data-menu-toggle], .hero__actions .btn, .hero__contact-methods button, .hero__socials a, .hero__socials button, .hero__scroll, [data-music]')) {
-          if (target.checkVisibility() && target.getBoundingClientRect().height < 43.9) errors.push('short control ' + (target.textContent.trim() || target.getAttribute('aria-label')));
+          if (target.checkVisibility() && (target.getBoundingClientRect().width < 23.9 || target.getBoundingClientRect().height < (width <= 767 && target.matches('.hero__actions .btn, .hero__contact-methods button') ? 37.9 : 43.9))) errors.push('short control ' + (target.textContent.trim() || target.getAttribute('aria-label')));
         }
         for (const target of document.querySelectorAll('.hero__motion-controls button, .keyboard-launcher, .keyboard-status, [data-quick-jump], [data-drawer-command]')) {
           if (target.checkVisibility()) errors.push('visible phone-only exclusion ' + target.textContent.trim());
+        }
+        if (width <= 767) {
+          for (const button of document.querySelectorAll('.hero__actions .btn')) {
+            const bounds = button.getBoundingClientRect();
+            const text = document.createRange();
+            text.selectNodeContents(button);
+            if (bounds.width > text.getBoundingClientRect().width + 56) errors.push('stretched hero button');
+            if (bounds.height < 39.9 || bounds.height > 44.1) errors.push('hero button outside 40–44 px');
+          }
+          const actions = document.querySelector('.hero__actions').getBoundingClientRect();
+          const reach = document.querySelector('.hero__actions .btn:last-child').getBoundingClientRect();
+          if (reach.width >= actions.width - 2) errors.push('Reach out fills the row');
+          for (const capsule of document.querySelectorAll('.hero__contact-methods .hero-email')) {
+            const bounds = capsule.getBoundingClientRect();
+            const link = capsule.querySelector('a');
+            const text = document.createRange();
+            text.selectNodeContents(link);
+            if (Math.abs(bounds.left + bounds.width / 2 - width / 2) > 2) errors.push('capsule off-center');
+            if (width === 360 && !capsule.classList.contains('hero-phone') && bounds.width > 300) errors.push('email wider than 300 px');
+            if (text.getClientRects().length !== 1 || link.scrollWidth > link.clientWidth + 1) errors.push('contact label clipped or wrapped');
+          }
         }
         return { errors, scrollBottom: Math.round(scroll?.bottom ?? 0), portrait: Math.round(document.querySelector('.portrait__stage').getBoundingClientRect().height) };
       }, { width, height });
