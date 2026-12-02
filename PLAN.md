@@ -135,6 +135,7 @@
   - [x] Save the supplied cha-2 photo and make phone hero actions content-sized.
   - [x] Center the email and phone capsules without stretching their contents.
   - [x] Use the recovered height for the phone portrait and verify capsule sizing, centering and dock clearance in both themes.
+  - [x] Keep the drawer header items and eyebrow phrases intact at phone widths.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

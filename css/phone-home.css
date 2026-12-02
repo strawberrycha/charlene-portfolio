@@ -239,3 +239,22 @@
   /* Keep the social row below the fixed dock on the shortest narrow screens. */
   .hero__contact > .hero__socials { margin-block-start: 60px; }
 }
+
+@media (max-width: 767px) {
+  .site-drawer .site-drawer__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+    font-size: 11px;
+    letter-spacing: .12em;
+  }
+  .site-drawer .site-drawer__header > span,
+  .site-drawer .site-nav__index,
+  .hero__eyebrow > span {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: keep-all;
+  }
+}
