@@ -36,6 +36,36 @@ ${callouts(about.photo.captions.slice(0, 3), 'left', 0)}
 ${callouts(about.photo.captions.slice(3), 'right', 3)}
         </div>`);
 
+const education = about.education.entries;
+const graduationCap = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0zM22 10v6M6 12.5V17a6 3 0 0 0 12 0v-4.5"/></svg>';
+
+sections.push(`
+        <div class="about-education">
+          <div class="about-education__main">
+            <div class="about-education__header">
+              <h3 class="about-eyebrow" id="education-heading">Education</h3>
+              <div class="about-education__chips" role="group" aria-label="Education levels" hidden>
+${education.map(({ level }, i) => `                <button type="button" aria-label="${escape(level)}" aria-controls="education-${i + 1}"${i === 0 ? ' aria-current="true"' : ''}>${number(i + 1)}</button>`).join('\n')}
+              </div>
+              <p class="about-eyebrow">${escape(about.education.range)}</p>
+            </div>
+            <ol class="about-education__stack" aria-labelledby="education-heading">
+${education.map(({ level, school, years, title, details }, i) => `              <li class="about-education__card" id="education-${i + 1}" tabindex="-1" style="--card-index: ${i}">
+                <div class="about-education__meta">
+                  <span class="about-education__tag">${graduationCap} ${escape(level)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>${escape(school)}</span>
+                  <span class="about-education__years">${escape(years)}</span>
+                </div>
+                <h4>${escape(title)}</h4>
+                <ul>${details.map(detail => `<li>${escape(detail)}</li>`).join('')}</ul>
+                <footer><span>${number(i + 1)} / ${number(education.length)}</span>${i + 1 < education.length ? ' <span class="about-education__hint">Scroll to stack</span>' : ''}</footer>
+              </li>`).join('\n')}
+            </ol>
+          </div>
+          EDU_SIDEBAR
+        </div>`.replace('          EDU_SIDEBAR', ''));
+
 // Additional panels are generated from the same data so their content is available without JavaScript.
 const page = await readFile(index, 'utf8');
 const section = `      <!-- highlights:start -->

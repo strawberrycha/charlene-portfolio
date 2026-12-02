@@ -37,3 +37,39 @@ const profileObserver = new IntersectionObserver(([entry]) => {
   });
 }, { threshold: .2 });
 profileObserver.observe(profile);
+
+const stack = section.querySelector('.about-education__stack');
+const education = [...stack.children];
+const chips = [...section.querySelectorAll('.about-education__chips button')];
+const desktop = matchMedia('(min-width: 1024px)');
+let scheduled;
+function updateEducation() {
+  scheduled = undefined;
+  const sticky = desktop.matches && !reduced.matches;
+  const marker = sticky ? 184 : Math.min(240, innerHeight * .36);
+  let current = 0;
+  education.forEach((card, index) => {
+    if (card.getBoundingClientRect().top <= marker) current = index;
+  });
+  chips.forEach((chip, index) => {
+    if (index === current) chip.setAttribute('aria-current', 'true');
+    else chip.removeAttribute('aria-current');
+    education[index].toggleAttribute('data-covered', sticky && index < current);
+  });
+}
+function scheduleEducation() {
+  scheduled ??= requestAnimationFrame(updateEducation);
+}
+chips.forEach((chip, index) => chip.addEventListener('click', () => {
+  const card = education[index];
+  const offset = desktop.matches && !reduced.matches ? 112 + index * 16 : 112;
+  // Offset positions stay available after the older cards have become sticky.
+  const offsetTop = card.offsetTop;
+  const origin = stack.getBoundingClientRect().top + scrollY;
+  scrollTo({ top: origin + offsetTop - offset, behavior: reduced.matches ? 'instant' : 'smooth' });
+}));
+section.querySelector('.about-education__chips').hidden = false;
+addEventListener('scroll', scheduleEducation, { passive: true });
+addEventListener('resize', scheduleEducation, { passive: true });
+reduced.addEventListener('change', scheduleEducation);
+scheduleEducation();

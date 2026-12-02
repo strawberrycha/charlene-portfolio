@@ -10,6 +10,43 @@ export const about = {
       ['PR officer and peer counselor:', ' I like working with people.']
     ]
   },
+  education: {
+    range: '2017 — 2027',
+    entries: [
+      {
+        level: 'College', school: 'Bicol University Polangui', years: '2023 — 2027',
+        title: 'BS in Information Technology (4th Year)',
+        details: [
+          'Graduating July 2027, aiming for a career in data analytics.',
+          'Senior Counselor (PR Auxiliary), College Student Council.',
+          'Techsystems Association: PIO and PR Committee Head, QA Tester and Documentation Officer.'
+        ]
+      },
+      {
+        level: 'Senior High School', school: 'Ligao National High School', years: '2021 — 2023',
+        title: 'ABM Strand (Grades 11–12)',
+        details: [
+          'Graduated with honors, batch 2022–2023.',
+          '1st place, Business Enterprise Simulation (Non-Food), and Best Innovation in ABM Strand.',
+          'Class Monitor in Grade 12; Finance Officer, LNHS DOT Organization.'
+        ]
+      },
+      {
+        level: 'Junior High School', school: 'Balogo National High School · Daraga National High School', years: '2017 — 2021',
+        title: 'Junior High School (Grades 7–10)',
+        details: [
+          'Daraga National High School, Grade 7 (2017–2018).',
+          'Balogo National High School, Grades 8–10 (2018–2021).',
+          'Class President in Grades 7 and 9.'
+        ]
+      },
+      {
+        // TODO: Replace the elementary school, years and highlight placeholders.
+        level: 'Elementary', school: '[Elementary school name]', years: '[Years]',
+        title: 'Elementary', details: ['[Add a highlight]']
+      }
+    ]
+  },
   heading: '04 / About Me & Career Highlights',
   // TODO: Confirm the project and deployment counts, and supply the certification count.
   highlights: [
