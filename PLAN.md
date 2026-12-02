@@ -165,3 +165,4 @@ Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visua
 - [x] Add low-power glyph density and decorative trail suppression. Keep pending sections and production QA open until verified.
 - [x] Check both credential views, lightbox, ticket, contact errors and email draft at 1920 × 970 and 375 × 812 in both themes. Verify closing sections without JavaScript.
 - [x] Serve responsive WebP portraits and omit the inactive Resume download link to address production Lighthouse findings.
+- [x] Remove loader startup layout reads and prioritize the main portrait request without changing loader timing.

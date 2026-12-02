@@ -90,6 +90,35 @@ try {
       console.log(tag, 'gallery, archive, lightbox, ticket, contact and reflow PASS');
     }
   }
+  for (const theme of ['dark', 'light']) {
+    for (const [width, height] of [[1920,970], [375,812]]) {
+      const page = await browser.newPage({ viewport: { width, height }, colorScheme: theme, reducedMotion: 'reduce', isMobile: width === 375, hasTouch: width === 375 });
+      await page.route('**/js/data/profile.js', route => route.fulfill({
+        contentType: 'text/javascript',
+        body: "export const profile = { contact: { email: 'visitor@example.com', formEndpoint: '/__contact-check' } };"
+      }));
+      let requestBody;
+      await page.route('**/__contact-check', route => {
+        requestBody = route.request().postDataJSON();
+        return route.fulfill({ status: 200, body: '{}' });
+      });
+      await page.goto(base);
+      await page.locator('.loader').waitFor({ state: 'detached' });
+      await page.locator('#connect [data-open-contact]').click();
+      const contact = page.locator('#contact-dialog');
+      await contact.locator('[name="name"]').fill('Test visitor');
+      await contact.locator('[name="email"]').fill('visitor@example.com');
+      await contact.locator('[name="topic"]').selectOption('Just saying hi');
+      await contact.locator('[name="timeline"]').selectOption('Flexible');
+      await contact.locator('[name="message"]').fill('This request is intercepted by the test.');
+      await contact.getByRole('button', { name: 'Send message' }).click();
+      await contact.getByRole('heading', { name: 'Message sent' }).waitFor();
+      assert.equal(requestBody.message, 'This request is intercepted by the test.');
+      await capture(page, 'contact-simulated-success-' + theme + '-' + width);
+      await page.close();
+    }
+  }
+  console.log('Mock endpoint submission and confirmation PASS. No message was sent.');
   const noJs = await browser.newPage({ javaScriptEnabled: false });
   await noJs.goto(base);
   await noJs.getByText('[Placeholder] Certificate title', { exact: true }).waitFor();
