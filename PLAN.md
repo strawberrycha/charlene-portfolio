@@ -128,6 +128,7 @@
   - [x] Align desktop docks, keep the idle navigation action quiet, and add the layout regression check.
   - [x] Verify the elastic hero at eight desktop viewports in both themes and test the keyboard contact and scroll actions.
   - [x] Build the 767 px phone stack while preserving the desktop hero.
+  - [x] Flank the portrait on phones, use a press-and-release Hush reveal, and arrange the actions and contact rows.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

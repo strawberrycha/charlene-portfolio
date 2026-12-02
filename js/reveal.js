@@ -1,4 +1,4 @@
-import { finePointer } from './input-mode.js';
+import { finePointer, phoneHome } from './input-mode.js';
 
 const hero = document.querySelector('#home');
 const portrait = hero.querySelector('[data-portrait]');
@@ -21,6 +21,7 @@ let sources, context, frame, previous, pointer, point, leaveTimer;
 let visible = true;
 let paused = false;
 let revealed = false;
+let heldPointer;
 let speed = 0;
 let elapsed = 0;
 
@@ -95,7 +96,7 @@ function draw(now) {
   const delta = previous === undefined ? 16.7 : Math.min(40, now - previous);
   previous = now;
   elapsed += delta;
-  const active = pointer && !paused && finePointer.matches;
+  const active = pointer && !paused && (finePointer.matches || heldPointer !== undefined);
   const full = revealed && !paused && !finePointer.matches;
   if (active) {
     point ??= { ...pointer };
@@ -168,6 +169,7 @@ function move(event) {
 
 function clearPointer() {
   pointer = undefined;
+  heldPointer = undefined;
   portrait.classList.remove('portrait--peek');
   queue();
 }
@@ -187,9 +189,37 @@ function syncTap() {
   if (reduced.matches && !finePointer.matches) portrait.classList.toggle('portrait--peek', revealed && !paused);
   queue();
 }
-tap.addEventListener('click', () => {
+tap.addEventListener('click', event => {
   if (paused || finePointer.matches) return;
+  if (phoneHome.matches) {
+    if (event.detail === 0) {
+      const bounds = tap.getBoundingClientRect();
+      heldPointer = -1;
+      move({ clientX: bounds.x + bounds.width / 2, clientY: bounds.y + bounds.height / 2 });
+      stop(450);
+    }
+    return;
+  }
   revealed = !revealed;
+  syncTap();
+});
+tap.addEventListener('pointerdown', event => {
+  if (!phoneHome.matches || event.pointerType !== 'touch' || paused || heldPointer !== undefined) return;
+  heldPointer = event.pointerId;
+  tap.setPointerCapture(event.pointerId);
+  move(event);
+});
+tap.addEventListener('pointermove', event => {
+  if (heldPointer === event.pointerId) move(event);
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  tap.addEventListener(type, event => {
+    if (heldPointer === event.pointerId) clearPointer();
+  });
+}
+phoneHome.addEventListener('change', () => {
+  revealed = false;
+  clearPointer();
   syncTap();
 });
 finePointer.addEventListener('change', () => {
