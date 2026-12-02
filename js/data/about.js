@@ -1,3 +1,4 @@
+import { technologies } from './tech.js';
 import { credentials } from './credentials.js';
 
 export const about = {
@@ -18,10 +19,6 @@ export const about = {
     [
       "How I work",
       "The habits I bring to my work."
-    ],
-    [
-      "Leadership & involvement",
-      "My roles at school and in the community."
     ],
     [
       "Education",
@@ -46,27 +43,6 @@ export const about = {
       "Years of leading and working in groups taught me this."
     ]
   ],
-  leadership: [
-    [
-      "School organizations",
-      [
-        "College Student Council, Senior Counselor (PR Auxiliary), 2023 – Present",
-        "Techsystems Association, Public Information Officer and PR Committee Head, plus QA Tester and Documentation Officer, 2026 – 2027",
-        "Peer Counseling Organization, 3rd Year BSIT Representative",
-        "NSTP Ambassadress"
-      ]
-    ],
-    [
-      "Community and training",
-      [
-        "AKAP Youth, Busay Ligao Chapter",
-        "Parish youth commission",
-        "Barangay pastoral council",
-        "Basic Life Support"
-      ]
-    ]
-  ],
-  pageants: "Pageants 2018 – 2025 are in the Gallery",
   motto: 'Keep it in order, give it my all.',
   photo: {
     alt: 'Charlene smiling in a pink off-shoulder top with a red lanyard, gesturing with an open hand.',
@@ -94,7 +70,8 @@ export const about = {
         details: [
           'Graduating July 2027, aiming for a career in data analytics.',
           'Senior Counselor (PR Auxiliary), College Student Council.',
-          'Techsystems Association: PIO and PR Committee Head, QA Tester and Documentation Officer.'
+          'Techsystems Association: PIO, PR Committee Head, QA Tester and Documentation Officer, Programming Committee',
+          "President's Lister"
         ]
       },
       {
@@ -117,15 +94,15 @@ export const about = {
       },
       {
         level: 'Elementary', school: "Em's Barrio Elementary School, Legazpi City", years: '2011 – 2017',
-        title: 'Elementary', details: ['Completed elementary in 2017.']
+        title: 'Elementary', details: ["Graduated at Em's Barrio Elementary School, batch 2017.", 'Girl Scout participant.', 'Very active student who loved to play.']
       }
     ]
   },
   heading: '01 / About Me & Career Highlights',
   highlights: [
-    { value: '4th Yr', title: 'BSIT Student', subtitle: 'Bicol University Polangui, graduating July 2027' },
-    { value: 10, title: 'Projects & Contributions', subtitle: 'Web, mobile, console and full-stack builds' },
-    { value: credentials.length, title: 'Certifications', subtitle: 'Data, Java, digital literacy and freelancing courses.' },
-    { value: 3, title: 'Live Deployments', subtitle: 'Career Compass, Chaevia and this portfolio' }
+    { value: '4th Yr', title: 'BSIT Student', subtitle: 'Bicol University Polangui, graduating July 2027.' },
+    { value: technologies.length, title: 'Technologies', subtitle: 'Languages and tools I work with.' },
+    { value: 10, title: 'Projects & Contributions', subtitle: 'Including Career Compass, our capstone.' },
+    { value: credentials.length, title: 'Certifications', subtitle: 'Data, Java, digital literacy and freelancing courses.' }
   ]
 };

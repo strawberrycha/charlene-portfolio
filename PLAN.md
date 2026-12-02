@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — About and Career Highlights
+  - [x] Update the four highlights, technology data and school details, and remove leadership.
   - [x] Renumber the navigation with Home unnumbered and reset Home on loader completion.
   - [x] Verify the revised About layout at 12 widths in both themes, including connector placement, local hash redirect, keyboard and touch interactions, and reduced motion.
   - [x] Add the pink lanyard strap, spring drag and accessible two-sided ID.

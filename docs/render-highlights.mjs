@@ -5,7 +5,7 @@ const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&l
 const number = value => String(value).padStart(2, '0');
 const index = new URL('../index.html', import.meta.url);
 const sections = [];
-const statTargets = ['#education-1', '#projects', '#credentials', '#projects'];
+const statTargets = ['#education-1', '#tech-stack', '#projects', '#credentials'];
 const block = (index, body) => {
   const [title, description] = about.blocks[index - 1];
   return `
@@ -86,12 +86,6 @@ sections.push(block(3, `
           <ul class="about-subcards about-subcards--traits">
 ${about.traits.map(([title, description]) => `            <li class="about-subcard"><h4 class="about-eyebrow">${escape(title)}</h4><p>${escape(description)}</p></li>`).join('\n')}
           </ul>`));
-sections.push(block(4, `
-          <div class="about-subcards">
-${about.leadership.map(([title, entries]) => `            <div class="about-subcard"><h4 class="about-eyebrow">${escape(title)}</h4><ul>${entries.map(entry => `<li>${escape(entry)}</li>`).join('')}</ul></div>`).join('\n')}
-          </div>
-          <a class="about-text-link" href="#gallery">${escape(about.pageants)}</a>`));
-
 const logo = (await readFile(new URL('../assets/brand/logo.svg', import.meta.url), 'utf8')).trim()
   .replace('<svg ', '<svg aria-hidden="true" focusable="false" ')
   .replaceAll('#FF5C93', 'var(--logo-berry)')
@@ -134,7 +128,7 @@ const badge = `
 const education = about.education.entries;
 const graduationCap = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0zM22 10v6M6 12.5V17a6 3 0 0 0 12 0v-4.5"/></svg>';
 
-sections.push(block(5,`
+sections.push(block(4,`
         <div class="about-education">
           <div class="about-education__main">
             <div class="about-education__header">
