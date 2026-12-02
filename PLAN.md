@@ -148,7 +148,8 @@
 - [ ] Phase 4 — Tech Stack
 - [ ] Phase 5 — Highlights
 - [ ] Phase 6 — Gallery
-- [ ] Phase 7 — Credentials
+- [x] Phase 7 — Credentials
+  - [ ] TODO: Replace the credential placeholders with verified entries and images.
 - [ ] Phase 8 — Resume
 - [ ] Phase 9 — QA + polish + deploy
   - [x] Commit pending artwork and glyph changes, remove the superseded Hush file, and review ignored files.

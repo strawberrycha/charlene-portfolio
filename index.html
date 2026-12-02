@@ -83,6 +83,8 @@
     <script type="module" src="./js/hero-scroll.js"></script>
     <script type="module" src="./js/back-to-top.js"></script>
     <script type="module" src="./js/keyboard.js"></script>
+    <link rel="stylesheet" href="./css/closing-sections.css">
+    <script type="module" src="./js/credentials.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -269,7 +271,44 @@
       <section class="section-placeholder" id="tech-stack" aria-label="Tech Stack" tabindex="-1"><h2 class="section-divider"><span>02 ·</span> Tech Stack</h2></section>
       <section class="section-placeholder" id="highlights" aria-label="Highlights" tabindex="-1"><h2 class="section-divider"><span>03 ·</span> Highlights</h2></section>
       <section class="section-placeholder" id="gallery" aria-label="Gallery" tabindex="-1"><h2 class="section-divider"><span>04 ·</span> Gallery</h2></section>
-      <section class="section-placeholder" id="credentials" aria-label="Credentials" tabindex="-1"><h2 class="section-divider"><span>05 ·</span> Credentials</h2></section>
+      <section class="closing-section" id="credentials" aria-labelledby="credentials-heading" tabindex="-1">
+        <div class="site-container">
+          <p class="closing-kicker">05 · Portfolio archive</p>
+          <h2 id="credentials-heading">Credentials</h2>
+          <p>Certificates, leadership roles, and awards will be added after verification.</p>
+          <div class="credential-controls" hidden>
+            <div role="tablist" aria-label="Credential categories">
+              <button class="btn btn--compact" role="tab" id="tab-certificates" aria-controls="credential-panel" aria-selected="true" data-category="certificates">Certificates</button>
+              <button class="btn btn--compact" role="tab" id="tab-leadership" aria-controls="credential-panel" aria-selected="false" tabindex="-1" data-category="leadership">Leadership</button>
+              <button class="btn btn--compact" role="tab" id="tab-awards" aria-controls="credential-panel" aria-selected="false" tabindex="-1" data-category="awards">Pageants &amp; Awards</button>
+            </div>
+            <div class="credential-options">
+              <div role="group" aria-label="Credential view">
+                <button class="btn btn--compact" type="button" data-view="gallery" aria-pressed="true">Gallery</button>
+                <button class="btn btn--compact" type="button" data-view="archive" aria-pressed="false">Archive</button>
+              </div>
+              <label><input type="checkbox" data-credential-all> Show everything</label>
+            </div>
+          </div>
+          <div id="credential-panel" aria-live="polite">
+            <ul>
+              <li>[Placeholder] Certificate title</li>
+              <li>[Placeholder] Role, organization</li>
+              <li>[Placeholder] Pageant or award title</li>
+            </ul>
+          </div>
+        </div>
+        <dialog class="closing-dialog credential-lightbox" aria-labelledby="credential-title">
+          <h2 id="credential-title"></h2>
+          <div class="credential-image"><img src="./assets/images/credential-placeholder.svg" alt="Placeholder certificate artwork" width="360" height="220"></div>
+          <div class="closing-actions">
+            <button class="btn btn--compact" type="button" data-credential-prev>Previous</button>
+            <button class="btn btn--compact" type="button" data-credential-zoom aria-pressed="false">Zoom</button>
+            <button class="btn btn--compact" type="button" data-credential-next>Next</button>
+            <button class="btn btn--compact" type="button" data-credential-close autofocus>Close</button>
+          </div>
+        </dialog>
+      </section>
     </main>
         <button class="keyboard-launcher" type="button" data-key-open hidden>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1m-12 3h12"/></svg>
