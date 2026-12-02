@@ -29,7 +29,7 @@ for (const kind of ['email', 'phone']) {
   drawerPhone.before(row);
 }
 
-export async function writeContact(value) {
+async function writeContact(value) {
   if (navigator.clipboard) {
     try {
       await navigator.clipboard.writeText(value);

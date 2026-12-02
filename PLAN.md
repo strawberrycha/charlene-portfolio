@@ -138,6 +138,7 @@
   - [x] Keep the drawer header items and eyebrow phrases intact at phone widths.
   - [x] Add shared-data email and phone rows with inline icons and clipboard feedback.
   - [x] Verify 18 dark and light drawer layouts, short-panel scrolling, clipboard feedback and Escape focus return.
+  - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
@@ -147,8 +148,7 @@
 - [ ] Phase 4 — Tech Stack
 - [ ] Phase 5 — Highlights
 - [ ] Phase 6 — Gallery
-- [x] Phase 7 — Credentials
-  - [ ] TODO: Replace the credential placeholders with verified entries and images.
+- [ ] Phase 7 — Credentials
 - [ ] Phase 8 — Resume
 - [ ] Phase 9 — QA + polish + deploy
   - [x] Commit pending artwork and glyph changes, remove the superseded Hush file, and review ignored files.
@@ -157,13 +157,3 @@
   - [x] Verify the dusty pink deployment, contrast pairs, and unchanged dark rendering.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.
-
-- [x] Add Connect, the tear ticket and a quiet footer glyph grid.
-
-- [x] Add the contact modal, validation, and email-app fallback.
-- [ ] TODO: Configure a contact endpoint after a Formspree or EmailJS account is ready.
-- [x] Add low-power glyph density and decorative trail suppression. Keep pending sections and production QA open until verified.
-- [x] Check both credential views, lightbox, ticket, contact errors and email draft at 1920 × 970 and 375 × 812 in both themes. Verify closing sections without JavaScript.
-- [x] Serve responsive WebP portraits and omit the inactive Resume download link to address production Lighthouse findings.
-- [x] Remove loader startup layout reads and prioritize the main portrait request without changing loader timing.
-- [x] Verify the production Credentials and Connect views and the contact fallback. Lighthouse: mobile 94 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100 (Performance, Accessibility, Best Practices, SEO).

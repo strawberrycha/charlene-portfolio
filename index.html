@@ -83,11 +83,6 @@
     <script type="module" src="./js/hero-scroll.js"></script>
     <script type="module" src="./js/back-to-top.js"></script>
     <script type="module" src="./js/keyboard.js"></script>
-    <link rel="stylesheet" href="./css/closing-sections.css">
-    <script type="module" src="./js/credentials.js"></script>
-    <script type="module" src="./js/connect.js"></script>
-    <script type="module" src="./js/contact.js"></script>
-    <script type="module" src="./js/low-power.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -162,7 +157,7 @@
           <button type="button" class="btn btn--tile" data-resume-open>View Resume <span aria-hidden="true">↗</span></button>
           <a class="btn btn--tile" data-phone-link href="tel:+639672070201">Call +63 967 207 0201</a>
           <button type="button" class="btn btn--tile" data-drawer-command>Jump to</button>
-          <button class="site-nav__hello btn btn--tile btn--surface" type="button" data-open-contact>Say hi — Start a conversation <span class="hello-arrow" aria-hidden="true">↗</span></button>
+          <button class="site-nav__hello btn btn--tile btn--surface" type="button" data-action="say-hi" aria-disabled="true">Say hi — Start a conversation <span class="hello-arrow" aria-hidden="true">↗</span></button>
         </li>
       </ul>
       <div class="site-nav__actions">
@@ -173,7 +168,7 @@
           <span class="theme-toggle__mode" aria-hidden="true">Light</span>
           <span class="visually-hidden">Dark theme</span>
         </button>
-        <button class="site-nav__hello btn btn--compact btn--surface" type="button" data-open-contact>Say hi <span class="hello-arrow" aria-hidden="true">↗</span></button>
+        <button class="site-nav__hello btn btn--compact btn--surface" type="button" data-action="say-hi" aria-disabled="true">Say hi <span class="hello-arrow" aria-hidden="true">↗</span></button>
       </div>
     </nav>
     <dialog class="site-drawer" id="portfolio-menu" aria-label="Mobile navigation menu">
@@ -194,10 +189,10 @@
               <button class="portrait__tap" type="button" aria-label="Reveal Hush portrait" aria-pressed="false" hidden></button>
               <canvas class="portrait__canvas" aria-hidden="true" hidden></canvas>
               <div class="portrait__layer portrait__main">
-                <img src="./assets/images/cha-cutout-480.webp" srcset="./assets/images/cha-cutout-480.webp 480w, ./assets/images/cha-cutout-960.webp 960w" sizes="(max-width: 767px) 44vw, 40svh" alt="Charlene smiling in a black blazer" fetchpriority="high" width="1254" height="1254">
+                <img src="./assets/images/cha-cutout.png" alt="Charlene smiling in a black blazer" width="1254" height="1254">
               </div>
               <div class="portrait__layer portrait__hush" aria-hidden="true">
-                <img src="./assets/images/hush-cutout-480.webp" srcset="./assets/images/hush-cutout-480.webp 480w, ./assets/images/hush-cutout-960.webp 960w" sizes="(max-width: 767px) 44vw, 40svh" alt="" width="1254" height="1254">
+                <img src="./assets/images/hush-cutout.png" alt="" width="1254" height="1254">
               </div>
             </div>
             <p class="portrait__caption portrait__caption--left">Off duty, I play Valorant.</p>
@@ -212,7 +207,7 @@
           <div class="hero__actions">
             <a class="hero-button hero-button--solid btn btn--solid" href="#projects">See Projects</a>
             <button class="hero-button btn btn--graphite" type="button" data-resume-open>View Resume</button>
-            <button class="hero-button hero-button--accent btn btn--outline" type="button" data-open-contact>Reach out...</button>
+            <button class="hero-button hero-button--accent btn btn--outline" type="button" data-action="say-hi" aria-disabled="true">Reach out...</button>
           </div>
           <div class="hero__contact-methods">
           <div class="hero-email">
@@ -274,92 +269,7 @@
       <section class="section-placeholder" id="tech-stack" aria-label="Tech Stack" tabindex="-1"><h2 class="section-divider"><span>02 ·</span> Tech Stack</h2></section>
       <section class="section-placeholder" id="highlights" aria-label="Highlights" tabindex="-1"><h2 class="section-divider"><span>03 ·</span> Highlights</h2></section>
       <section class="section-placeholder" id="gallery" aria-label="Gallery" tabindex="-1"><h2 class="section-divider"><span>04 ·</span> Gallery</h2></section>
-      <section class="closing-section" id="credentials" aria-labelledby="credentials-heading" tabindex="-1">
-        <div class="site-container">
-          <p class="closing-kicker">05 · Portfolio archive</p>
-          <h2 id="credentials-heading">Credentials</h2>
-          <p>Certificates, leadership roles, and awards will be added after verification.</p>
-          <div class="credential-controls" hidden>
-            <div role="tablist" aria-label="Credential categories">
-              <button class="btn btn--compact" role="tab" id="tab-certificates" aria-controls="credential-panel" aria-selected="true" data-category="certificates">Certificates</button>
-              <button class="btn btn--compact" role="tab" id="tab-leadership" aria-controls="credential-panel" aria-selected="false" tabindex="-1" data-category="leadership">Leadership</button>
-              <button class="btn btn--compact" role="tab" id="tab-awards" aria-controls="credential-panel" aria-selected="false" tabindex="-1" data-category="awards">Pageants &amp; Awards</button>
-            </div>
-            <div class="credential-options">
-              <div role="group" aria-label="Credential view">
-                <button class="btn btn--compact" type="button" data-view="gallery" aria-pressed="true">Gallery</button>
-                <button class="btn btn--compact" type="button" data-view="archive" aria-pressed="false">Archive</button>
-              </div>
-              <label><input type="checkbox" data-credential-all> Show everything</label>
-            </div>
-          </div>
-          <div id="credential-panel" aria-live="polite">
-            <ul>
-              <li>[Placeholder] Certificate title</li>
-              <li>[Placeholder] Role, organization</li>
-              <li>[Placeholder] Pageant or award title</li>
-            </ul>
-          </div>
-        </div>
-        <dialog class="closing-dialog credential-lightbox" aria-labelledby="credential-title">
-          <h2 id="credential-title"></h2>
-          <div class="credential-image"><img src="./assets/images/credential-placeholder.svg" alt="Placeholder certificate artwork" width="360" height="220"></div>
-          <div class="closing-actions">
-            <button class="btn btn--compact" type="button" data-credential-prev>Previous</button>
-            <button class="btn btn--compact" type="button" data-credential-zoom aria-pressed="false">Zoom</button>
-            <button class="btn btn--compact" type="button" data-credential-next>Next</button>
-            <button class="btn btn--compact" type="button" data-credential-close autofocus>Close</button>
-          </div>
-        </dialog>
-      </section>
-      <footer class="closing-section connect" id="connect" tabindex="-1" aria-labelledby="connect-heading">
-        <canvas class="connect__glyphs" aria-hidden="true"></canvas>
-        <div class="site-container">
-          <div class="connect__layout">
-            <div>
-              <p class="closing-kicker">Connect · Portfolio ’26</p>
-              <h2 id="connect-heading">Let’s get in touch.</h2>
-              <div class="closing-actions">
-                <a class="btn btn--solid" href="mailto:charlenemaetiboradille@gmail.com" data-open-contact>Send Interactive Message</a>
-                <button class="btn btn--surface" type="button" data-resume-open>View Resume</button>
-              </div>
-            </div>
-            <div class="connect-ticket">
-              <div class="connect-ticket__body">
-                <img src="./assets/brand/logo.svg" alt="" width="38" height="38" loading="lazy">
-                <p class="closing-kicker">Portfolio ’26</p>
-                <p class="connect-ticket__name">Charlene Mae Tibor Adille</p>
-                <p>BSIT Student</p>
-              </div>
-              <button class="btn btn--compact connect-ticket__stub" type="button" aria-describedby="ticket-directions">Tear ticket</button>
-              <p id="ticket-directions" class="visually-hidden">Drag the stub or activate the button to start a message.</p>
-              <p class="visually-hidden" data-ticket-status role="status"></p>
-            </div>
-          </div>
-          <div class="connect__links closing-actions">
-            <a href="https://github.com/strawberrycha">GitHub</a>
-            <span>LinkedIn · Coming soon</span>
-            <a data-connect-facebook href="https://www.facebook.com/charlene.adille.3">Facebook</a>
-            <span class="visually-hidden">Email</span>
-                      <div class="hero-email">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <a data-email-link href="mailto:charlenemaetiboradille@gmail.com">charlenemaetiboradille@gmail.com</a>
-            <span class="hero-email__divider" aria-hidden="true"></span>
-            <button type="button" data-copy-email aria-label="Copy email address" hidden>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              <svg class="email-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>
-            </button>
-            <span class="email-feedback" aria-hidden="true" hidden></span>
-            <span class="visually-hidden" role="status"></span>
-          </div>
-          </div>
-          <div class="connect__credits">
-            <small>© 2026 Charlene Mae Tibor Adille</small>
-            <small>Hush artwork is a fan tribute and not affiliated with Riot Games.</small>
-            <a href="#home">Back to top ↑</a>
-          </div>
-        </div>
-      </footer>
+      <section class="section-placeholder" id="credentials" aria-label="Credentials" tabindex="-1"><h2 class="section-divider"><span>05 ·</span> Credentials</h2></section>
     </main>
         <button class="keyboard-launcher" type="button" data-key-open hidden>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1m-12 3h12"/></svg>
@@ -382,69 +292,6 @@
     <p class="music__status" id="music-status" role="alert" hidden><span aria-hidden="true">⚠</span> Music could not start. Try pressing play again.</p>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="seed-trail" aria-hidden="true"></div>
-    <dialog class="closing-dialog contact-dialog" id="contact-dialog" aria-labelledby="contact-heading">
-      <div class="contact-shell">
-        <header class="contact-header">
-          <div><p class="closing-kicker">Connect</p><h2 id="contact-heading">Send a message</h2></div>
-          <button class="btn btn--compact" type="button" data-contact-close>Close</button>
-        </header>
-        <div class="contact-columns">
-          <form novalidate>
-            <label for="contact-name">Name</label>
-            <input id="contact-name" name="name" autocomplete="name" required maxlength="120">
-            <p class="contact-error" id="contact-name-error" hidden></p>
-            <label for="contact-email">Email</label>
-            <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254">
-            <p class="contact-error" id="contact-email-error" hidden></p>
-            <label for="contact-organization">School or organization <small>(optional)</small></label>
-            <input id="contact-organization" name="organization" autocomplete="organization" maxlength="160">
-            <label for="contact-topic">Topic</label>
-            <select id="contact-topic" name="topic" required><option value="">Select a topic</option><option>OJT or internship</option><option>Project collaboration</option><option>Just saying hi</option><option>Other</option></select>
-            <p class="contact-error" id="contact-topic-error" hidden></p>
-            <label for="contact-timeline">Preferred timeline</label>
-            <select id="contact-timeline" name="timeline" required><option value="">Select a timeline</option><option>As soon as possible</option><option>Within a month</option><option>Flexible</option></select>
-            <p class="contact-error" id="contact-timeline-error" hidden></p>
-            <label for="contact-message">Message</label>
-            <textarea id="contact-message" name="message" rows="4" required maxlength="4000"></textarea>
-            <p class="contact-error" id="contact-message-error" hidden></p>
-            <div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Website</label><input id="contact-website" name="website" tabindex="-1" autocomplete="off"></div>
-            <p class="contact-error" role="alert" data-contact-failure hidden></p>
-            <div class="closing-actions">
-              <button class="btn btn--solid" type="submit">Send message</button>
-              <button class="btn btn--surface" type="reset">Clear form</button>
-            </div>
-          </form>
-          <aside class="contact-methods" aria-label="Other contact methods">
-            <h3>Other ways to connect</h3>
-                      <div class="hero-email">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            <a data-email-link href="mailto:charlenemaetiboradille@gmail.com">charlenemaetiboradille@gmail.com</a>
-            <span class="hero-email__divider" aria-hidden="true"></span>
-            <button type="button" data-copy-email aria-label="Copy email address" hidden>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-              <svg class="email-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>
-            </button>
-            <span class="email-feedback" aria-hidden="true" hidden></span>
-            <span class="visually-hidden" role="status"></span>
-          </div>
-            <a href="https://github.com/strawberrycha">GitHub</a>
-            <a href="https://www.facebook.com/charlene.adille.3">Facebook</a>
-            <span>LinkedIn · Coming soon</span>
-          </aside>
-        </div>
-        <section class="contact-result" hidden>
-          <h3 tabindex="-1" data-result-heading></h3>
-          <p data-result-message></p>
-          <textarea readonly aria-label="Prepared message" data-result-body hidden></textarea>
-          <div class="closing-actions">
-            <button class="btn btn--surface" type="button" data-contact-copy-message hidden>Copy message</button>
-            <button class="btn btn--solid" type="button" data-contact-restart>Send another message</button>
-          </div>
-          <p data-contact-copy-status role="status"></p>
-        </section>
-      </div>
-      <output id="contact-toast" role="status" class="contact-toast" hidden></output>
-    </dialog>
     <dialog class="resume" id="resume-dialog" aria-modal="true" aria-labelledby="resume-name"></dialog>
     <dialog class="command-palette" id="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title">
       <div class="command-palette__header">

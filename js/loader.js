@@ -25,8 +25,8 @@ function showLoader() {
   let removal;
   root.dataset.loader = 'pending';
   live.textContent = '';
-  if (!loader.isConnected) document.body.prepend(loader);
-  const exitDuration = 350;
+  document.body.prepend(loader);
+  const exitDuration = parseFloat(getComputedStyle(loader).getPropertyValue('--duration-exit'));
   document.dispatchEvent(new Event('loader:start'));
 
   main.inert = true;
@@ -54,7 +54,16 @@ function showLoader() {
   let lastStep = -1;
   let assetsReady = false;
 
-  document.fonts.ready.then(() => { assetsReady = true; });
+  const style = getComputedStyle(main);
+  const fonts = [
+    ['italic 400', style.getPropertyValue('--font-status'), 'Analyze Design Build'],
+    ['400', style.getPropertyValue('--font-mono'), 'CHARLENE MAE TIBOR ADILLE SKIP PORTFOLIO LOADING READY ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=<>/?'],
+    ['400', style.getPropertyValue('--font-body'), 'Portfolio Pause animation'],
+    [style.getPropertyValue('--font-display-weight'), style.getPropertyValue('--font-display'), 'Charlene Mae Tibor Adille']
+  ];
+  Promise.allSettled(fonts.map(([weight, family, sample]) =>
+    document.fonts.load(`${weight.trim()} 16px ${family.trim()}`, sample)
+  )).then(() => { assetsReady = true; });
 
   const earliestExit = setTimeout(() => {
     if (assetsReady) exit();

@@ -27,6 +27,7 @@ dialog.innerHTML = `
       </div>
       <div class="resume__actions">
         <button class="btn btn--solid" type="button" data-resume-print>${icon('printer')} Print / Save PDF</button>
+        <a class="btn btn--surface" data-resume-download download hidden>${icon('download')} Download PDF</a>
         <button class="btn btn--outline btn--icon" type="button" data-resume-close aria-label="Close resume" autofocus>${icon('close')}</button>
       </div>
     </header>
@@ -59,13 +60,10 @@ select('[data-resume-email]').href = 'mailto:' + site.email;
 select('[data-resume-phone]').textContent = site.phone.display;
 select('[data-resume-phone]').href = 'tel:' + site.phone.tel;
 select('[data-resume-github]').href = resume.githubUrl;
+const download = select('[data-resume-download]');
 if (resume.pdfUrl) {
-  const download = document.createElement('a');
-  download.className = 'btn btn--surface';
   download.href = resume.pdfUrl;
-  download.download = '';
-  download.innerHTML = icon('download') + ' Download PDF';
-  select('[data-resume-close]').before(download);
+  download.hidden = false;
 }
 for (const copy of dialog.querySelectorAll('[data-copy-email]')) {
   copy.replaceChildren(...[...document.querySelectorAll('.hero-email:not(.hero-phone) button svg')].map(svg => svg.cloneNode(true)));

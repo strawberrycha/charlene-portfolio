@@ -27,7 +27,3 @@ Inline icons are from [Lucide](https://lucide.dev/license). The repository inclu
 Strawberry Beats is generated in the browser. To use a recorded loop, add the file and set `data-recording="./assets/audio/cha-theme.mp3"` on the music button. If you supply a royalty-free recording, verify the license for website playback and include any required attribution.
 
 After deploying, refresh the cached share card in [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/) and [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). If the repository name or domain changes, update the canonical URL, `og:url`, `og:image`, and `twitter:image`.
-
-## Closing sections
-
-Credentials uses a data-backed gallery and archive with native dialogs and a static summary for JavaScript-off browsing. Connect uses the shared contact data and styles. The contact service prepares an email draft until an endpoint is configured. The footer glyph canvas pauses off-screen and low-power mode lowers glyph density when the hero runs slowly. These sections use no additional vendored libraries.
