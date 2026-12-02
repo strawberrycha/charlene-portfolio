@@ -59,7 +59,7 @@ export const about = {
   id: {
     name: 'CHARLENE MAE T. ADILLE',
     program: 'BSIT · BICOL UNIVERSITY POLANGUI',
-    year: 'CLASS OF 2027',
+    year: '4TH YEAR BSIT',
     alt: 'Charlene in her Bicol University uniform',
   },
   education: {
