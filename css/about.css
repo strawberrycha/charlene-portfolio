@@ -41,7 +41,11 @@
 .about-callouts p { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.55; }
 .about-callouts strong { color: var(--text); font-weight: 500; }
 .about-callouts svg { display: none; }
-@media (480px <= width < 1024px) { .about-callouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (480px <= width < 1024px) {
+  .about-profile { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about-profile__photo { grid-column: 1 / -1; }
+  .about-callouts { display: contents; }
+}
 @media (min-width: 1024px) {
   .about-profile { grid-template-columns: minmax(0,1fr) minmax(360px,440px) minmax(0,1fr); }
   .about-profile__photo { grid-column: 2; grid-row: 1; }
@@ -49,6 +53,7 @@
   .about-callouts--left { grid-column: 1; text-align: end; }
   .about-callouts--right { grid-column: 3; text-align: start; }
   .about-callouts--right li { flex-direction: row-reverse; }
+  .about-callouts li { justify-content: flex-end; }
   .about-callouts li::before { display: none; }
   .about-callouts svg { display: block; flex: 0 0 clamp(28px, 4vw, 54px); color: var(--accent-text); }
   .about-callouts--right svg { transform: scaleX(-1); }

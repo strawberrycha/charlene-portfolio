@@ -134,3 +134,11 @@ Keep the desktop hero in a column with the portrait as its only elastic item. Pu
 At 767 px and below, use a centered flex stack with a square portrait row that can grow into available space. The flanking captions move below the portrait under 340 px. Use a two-column action grid with the contact action spanning both columns. Stack both contact pills, put the social links on one row, and keep the plain scroll cue in flow. The compact landscape layout scrolls naturally.
 
 On phones, the Hush spotlight follows a held touch and releases on lift or scroll. Hide the two animation controls, Keyboard Nav, its HUD and Quick Jump. Keep the bottom-right music dock icon-only, reserve a 44 px playback target and allow the final content to scroll above it. Use 20 px glyphs and cap phone canvas density at 1.5 device pixels per CSS pixel.
+
+## About Me & Career Highlights
+
+The section uses the mono divider and two equal-height stats columns through 1023px. At 1024px, the stats form one row and the six captions sit beside the portrait with accent arrows. Below that breakpoint the captions move under the portrait. They use two columns from 480px and one column on narrower phones.
+
+The education controls are 44px pills with a contrasting border, focus outline and active fill. Desktop cards stack at 112px plus 16px per card. Narrow layouts and reduced motion use the natural list order without stacking. The strawberry ID uses the logo and accent tokens, a surface inner panel and a blush portrait matte. Fine-pointer motion runs only while the card is visible on desktop and reduced motion is disabled.
+
+Highlights uses the existing text, muted and accent text tokens over the page or card surface. These pairs range from 5.95:1 to 17.86:1. The chip border uses the muted token, which meets 3:1 against the page and card surface in both themes.

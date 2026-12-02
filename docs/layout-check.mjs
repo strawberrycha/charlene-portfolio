@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkAbout, checkStickyAbout } from './about-check.mjs';
 import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
@@ -7,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE
   ? pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE)).href : 'playwright');
 const root = fileURLToPath(new URL('../', import.meta.url));
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
   const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
@@ -99,8 +100,23 @@ try {
     await page.evaluate(() => window.scrollTo(0, 0));
     await home.focus();
     console.log(theme, 'keyboard copy and scroll PASS');
+    await checkAbout(page, [[768, 900], [820, 900], [1024, 768], [1280, 800], [1366, 650], [1536, 730], [1920, 970]], theme, output);
+    await page.keyboard.press('Control+k');
+    await page.keyboard.type('highlights');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => document.activeElement.id === 'highlights');
+    console.log('Highlights ' + theme + ' keyboard Quick Jump and destination focus PASS');
+    if (theme === 'dark') await checkStickyAbout(page, output);
     await page.close();
   }
+  const staticPage = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
+  await staticPage.goto('http://127.0.0.1:' + server.address().port + '/#highlights');
+  for (const selector of ['.about-stat', '.about-callouts li', '.about-education__card', '.about-id__card']) {
+    for (const item of await staticPage.locator(selector).all()) assert.ok(await item.isVisible(), selector + ' without JavaScript');
+  }
+  assert.equal(await staticPage.locator('.about-education__chips').isVisible(), false);
+  await staticPage.close();
+  console.log('Highlights static content visible without JavaScript PASS');
   const motionPage = await browser.newPage({ viewport: { width: 1920, height: 970 }, colorScheme: 'dark' });
   await motionPage.goto('http://127.0.0.1:' + server.address().port);
   await motionPage.locator('.loader').waitFor({ state: 'detached' });

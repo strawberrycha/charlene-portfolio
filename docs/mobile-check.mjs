@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { checkAbout } from './about-check.mjs';
 import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
@@ -7,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE
   ? pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE)).href : 'playwright');
 const root = fileURLToPath(new URL('../', import.meta.url));
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
   const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
@@ -110,6 +111,7 @@ try {
       assert.equal(await page.locator('[data-motion-toggle]').isVisible(), true);
       console.log(theme, width, 'tablet overflow and controls PASS');
     }
+    await checkAbout(page, [[320, 640], [360, 800], [390, 844], [430, 932], [600, 900]], theme, output);
     await page.close();
   }
   if (output) await writeFile(resolve(output, 'mobile-results.json'), JSON.stringify(results, null, 2));

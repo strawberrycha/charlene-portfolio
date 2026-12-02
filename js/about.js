@@ -61,10 +61,9 @@ function scheduleEducation() {
   scheduled ??= requestAnimationFrame(updateEducation);
 }
 chips.forEach((chip, index) => chip.addEventListener('click', () => {
-  const card = education[index];
   const offset = desktop.matches && !reduced.matches ? 112 + index * 16 : 112;
-  // Offset positions stay available after the older cards have become sticky.
-  const offsetTop = card.offsetTop;
+  const gap = parseFloat(getComputedStyle(stack).rowGap);
+  const offsetTop = education.slice(0, index).reduce((total, card) => total + card.offsetHeight + gap, 0);
   const origin = stack.getBoundingClientRect().top + scrollY;
   scrollTo({ top: origin + offsetTop - offset, behavior: reduced.matches ? 'instant' : 'smooth' });
 }));

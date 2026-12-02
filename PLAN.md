@@ -146,8 +146,10 @@
   - [ ] Optional: Add a royalty-free recording and its attribution.
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
-- [ ] Phase 5 — Highlights
-  - [x]   - [x] Added the original 2D lanyard and a transparent uniform portrait on a blush surface. TODO: review the ID photo for likeness and hair edges.
+- [x] Phase 5 — Highlights
+  - [x] Verify all 12 target widths in both themes, keyboard navigation, reduced motion and the no-JavaScript fallback.
+  - [x] Add the 2D lanyard and transparent uniform portrait on a blush surface.
+  - [ ] TODO: Review the ID portrait for likeness and hair edges.
   - [x] Add the education content, scroll-linked chips and desktop sticky stack.
   - [x] Add the transparent portrait crop, six data-backed captions and decorative arrow reveals.
   - [x] Add the Highlights header, matching section numbering and four data-backed cards.
