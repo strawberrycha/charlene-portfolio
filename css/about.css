@@ -264,3 +264,15 @@
 .about-gaming svg { width: 28px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 @media (min-width: 768px) { .about-gaming { grid-column: 1; grid-row: 2; justify-self: end; max-width: 320px; margin-top: calc(-1 * var(--space-16)); } }
 @media (max-width: 767px) { .about-gaming { margin-top: var(--space-16); } .about-gaming svg { display: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-motion-pending { opacity: 0; }
+}
+@media (min-width: 768px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .section-motion-exit {
+    transform: translateY(calc(-40px * var(--section-exit))) scale(calc(1 - .03 * var(--section-exit)));
+    opacity: calc(1 - .75 * var(--section-exit));
+    filter: blur(calc(6px * var(--section-exit)));
+    will-change: transform, opacity, filter;
+  }
+}
