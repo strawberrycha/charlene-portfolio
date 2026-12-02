@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — Highlights
+  - [x] Add accessible stat links, staggered reveals and scroll-linked education scaling.
   - [x] Redesign the portrait as an annotated sticker board with the Instrument Serif motto fallback.
   - [x] Organize About into numbered blocks with an intro, traits, leadership and next actions.
   - [x] Move About ahead of Tech Stack and Projects, and redirect the old hash.

@@ -28,27 +28,34 @@ cards.forEach(card => statsObserver.observe(card));
 const stack = section.querySelector('.about-education__stack');
 const education = [...stack.children];
 const chips = [...section.querySelectorAll('.about-education__chips button')];
-const desktop = matchMedia('(min-width: 1024px)');
 let scheduled;
+const restingTop = index => 112 + index * 24;
 function updateEducation() {
   scheduled = undefined;
-  const sticky = desktop.matches && !reduced.matches;
-  const marker = sticky ? 184 : Math.min(240, innerHeight * .36);
+  const sticky = !reduced.matches;
   let current = 0;
-  education.forEach((card, index) => {
-    if (card.getBoundingClientRect().top <= marker) current = index;
+  let level = 0;
+  const tops = education.map(card => card.getBoundingClientRect().top);
+  tops.forEach((top, index) => {
+    const threshold = sticky ? restingTop(index) : Math.min(240, innerHeight * .36);
+    if (top <= threshold + 2) current = index;
+    if (index && sticky) level = Math.max(level, index - Math.min(1, Math.max(0, (top - threshold) / 96)));
   });
   chips.forEach((chip, index) => {
     if (index === current) chip.setAttribute('aria-current', 'true');
     else chip.removeAttribute('aria-current');
-    education[index].toggleAttribute('data-covered', sticky && index < current);
+    const card = education[index];
+    const depth = sticky ? Math.max(0, level - index) : 0;
+    card.toggleAttribute('data-active', index === current);
+    card.style.setProperty('--stack-scale', Math.max(.84, 1 - depth * .045));
+    card.style.setProperty('--stack-shade', Math.min(.2, depth * .065));
   });
 }
 function scheduleEducation() {
   scheduled ??= requestAnimationFrame(updateEducation);
 }
 chips.forEach((chip, index) => chip.addEventListener('click', () => {
-  const offset = desktop.matches && !reduced.matches ? 112 + index * 16 : 112;
+  const offset = reduced.matches ? 112 : restingTop(index);
   const gap = parseFloat(getComputedStyle(stack).rowGap);
   const offsetTop = education.slice(0, index).reduce((total, card) => total + card.offsetHeight + gap, 0);
   const origin = stack.getBoundingClientRect().top + scrollY;
@@ -101,3 +108,38 @@ const boardReveal = new IntersectionObserver(([entry]) => {
   });
 }, { threshold: .1 });
 boardReveal.observe(board);
+
+const statLinks = [...section.querySelectorAll('.about-stat a')];
+statLinks.forEach((link, index) => link.addEventListener('keydown', event => {
+  const direction = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+  if (!direction) return;
+  event.preventDefault();
+  statLinks[(index + direction + statLinks.length) % statLinks.length].focus();
+}));
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) return;
+    revealObserver.unobserve(target);
+    if (reduced.matches) return;
+    const educationHeader = target.matches('.about-education__header');
+    target.animate([
+      { opacity: 0, transform: educationHeader ? 'translateY(18px)' : 'translateY(22px) scale(.985)', filter: educationHeader ? 'none' : 'blur(8px)' },
+      { opacity: 1, transform: 'none', filter: 'none' }
+    ], {
+      duration: educationHeader ? 560 : 680,
+      delay: 30 + (Number(target.dataset.aboutStagger) || 0) * 90,
+      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      fill: 'backwards'
+    });
+  });
+}, { rootMargin: '-24px' });
+section.querySelectorAll('.about-intro, .about-block__header, .about-stat, .about-subcard, .about-education__header, .about-end').forEach(node => {
+  if (node.matches('.about-stat, .about-subcard')) node.dataset.aboutStagger = [...node.parentElement.children].indexOf(node);
+  revealObserver.observe(node);
+});
+reduced.addEventListener('change', () => {
+  if (reduced.matches) section.getAnimations({ subtree: true }).forEach(animation => {
+    if (animation instanceof Animation && !(animation instanceof CSSAnimation || animation instanceof CSSTransition)) animation.cancel();
+  });
+});

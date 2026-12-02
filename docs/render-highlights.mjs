@@ -5,6 +5,7 @@ const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&l
 const number = value => String(value).padStart(2, '0');
 const index = new URL('../index.html', import.meta.url);
 const sections = [];
+const statTargets = ['#education-1', '#projects', '#credentials', '#projects'];
 const block = (index, body) => {
   const [title, description] = about.blocks[index - 1];
   return `
@@ -30,7 +31,7 @@ sections.push(block(1,`
 ${about.highlights.map(({ value, title, subtitle }, i) => `          <li class="about-stat">
             <p class="about-eyebrow">${number(i + 1)} · Highlight</p>
             <p class="about-stat__value"${typeof value === 'number' ? ` data-count="${value}"` : ''}>${escape(typeof value === 'number' ? number(value) : value)}</p>
-            <h4>${escape(title)}</h4>
+            <h4><a href="${statTargets[i]}">${escape(title)}<span class="about-stat__hint" aria-hidden="true">↵ Enter</span></a></h4>
             <p>${escape(subtitle)}</p>
           </li>`).join('\n')}
         </ul>`));
@@ -138,7 +139,7 @@ ${education.map(({ level, school, years, title, details }, i) => `              
                 </div>
                 <h4>${escape(title)}</h4>
                 <ul>${details.map(detail => `<li>${escape(detail)}</li>`).join('')}</ul>
-                <footer><span>${number(i + 1)} / ${number(education.length)}</span>${i + 1 < education.length ? ' <span class="about-education__hint">Scroll to stack</span>' : ''}</footer>
+                <footer><span>${number(i + 1)} / ${number(education.length)}</span></footer>
               </li>`).join('\n')}
             </ol>
           </div>
