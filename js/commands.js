@@ -1,4 +1,4 @@
-import { finePointer } from './input-mode.js';
+import { finePointer, phoneHome } from './input-mode.js';
 import { openResume } from './resume.js';
 import { copyEmail } from './email.js';
 
@@ -81,7 +81,7 @@ function render() {
 }
 
 export function openCommandPalette(trigger = document.activeElement, fromDrawer = false) {
-  if ((!finePointer.matches && !fromDrawer) || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
+  if (phoneHome.matches || (!finePointer.matches && !fromDrawer) || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
   returnFocus = trigger;
   destination = undefined;
   search.value = '';
@@ -157,7 +157,7 @@ dialog.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('keydown', event => {
-  if (finePointer.matches && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !document.documentElement.dataset.loader) {
+  if (!phoneHome.matches && finePointer.matches && (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !document.documentElement.dataset.loader) {
     event.preventDefault();
     if (dialog.open) dialog.close();
     else openCommandPalette();

@@ -1,3 +1,4 @@
+import { phoneHome } from './input-mode.js';
 const root = document.documentElement;
 const preference = matchMedia('(prefers-color-scheme: dark)');
 const storageKey = 'cha-theme';
@@ -35,7 +36,7 @@ function measureToast() {
   const bottom = nav.getBoundingClientRect().bottom;
   const first = [...document.querySelectorAll('.hero__eyebrow, #hero-title')].find(element => element.getClientRects().length);
   const room = first ? first.getBoundingClientRect().top - bottom : Infinity;
-  const top = bottom + (room >= 48 ? 10 : 6);
+  const top = bottom + (phoneHome.matches || room >= 48 ? 10 : 6);
   root.style.setProperty('--theme-toast-top', top + 'px');
 }
 new ResizeObserver(measureToast).observe(nav);

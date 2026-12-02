@@ -1,4 +1,4 @@
-import { finePointer } from './input-mode.js';
+import { finePointer, phoneHome } from './input-mode.js';
 import { openResume } from './resume.js';
 
 const sections = [...document.querySelectorAll('[data-nav-section]')];
@@ -48,7 +48,7 @@ function describe() {
 }
 
 function open(trigger) {
-  if (!finePointer.matches || help.open || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
+  if (phoneHome.matches || !finePointer.matches || help.open || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
   opener = trigger;
   destination = undefined;
   status.hidden = true;
@@ -96,7 +96,7 @@ document.addEventListener('pointerdown', event => {
 document.addEventListener('loader:start', () => { firstTab = true; status.hidden = true; });
 document.addEventListener('loader:done', describe);
 document.addEventListener('keydown', event => {
-  if (!finePointer.matches || document.documentElement.dataset.loader) return;
+  if (phoneHome.matches || !finePointer.matches || document.documentElement.dataset.loader) return;
   if (event.key === 'Tab' && firstTab && !event.shiftKey) {
     firstTab = false;
     if (skip.checkVisibility() && (document.activeElement === document.body || document.activeElement.id === 'home')) {
