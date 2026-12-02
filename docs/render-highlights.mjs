@@ -79,14 +79,15 @@ sections.push(block(2, `
             </picture>
             <span class="about-pencil-layer" aria-hidden="true"></span>
             <span class="about-tape" aria-hidden="true"></span>
-${doodles.map((path, index) => `            <svg class="about-doodle about-doodle--${index + 1}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`).join('\n')}
+${doodles.map((path, index) => `            <svg class="about-doodle about-doodle--${index + 1}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${index < 2 ? '<path class="about-berry-body" d="M12 6Q3 3 3 11q0 5 7 10 2 2 4 0 7-5 7-10 0-8-9-5Z"/><path class="about-berry-cap" d="M12 7 7 4l4 1 1-3 2 3 4-1-5 3"/><path d="M8 11v1m8-1v1m-4 3v1m-3 1v1m6-1v1"/>' : '<path d="' + path + '"/>'}</svg>`).join('\n')}
             <figcaption>${escape(about.motto)}</figcaption>
           </figure>
 ${notes(about.photo.captions.slice(0, 3), 'left', 0)}
 ${notes(about.photo.captions.slice(3), 'right', 3)}
           <p class="about-gaming"><svg viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path d="M9 5h14q4 0 5 5l2 7q1 5-3 4l-6-5H11l-6 5q-4 1-3-4l2-7q1-5 5-5Zm1 4v6m-3-3h6m9-2h.1m3 3h.1"/></svg><span>${escape(about.gaming)}</span></p>
+          <div class="about-particle-layer" aria-hidden="true"></div>
           <svg class="about-connectors" aria-hidden="true" focusable="false">
-${about.photo.captions.map(() => '            <g><path pathLength="1"/><circle r="4"/></g>').join('\n')}
+${about.photo.captions.map(() => '            <g><path pathLength="1"/><circle r="5"/></g>').join('\n')}
           </svg>
         </div>`));
 

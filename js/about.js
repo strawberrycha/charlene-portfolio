@@ -148,25 +148,85 @@ const board = section.querySelector('.about-profile');
 const photo = board.querySelector('.about-profile__photo');
 const notes = [...board.querySelectorAll('.about-callouts li')];
 const lines = [...board.querySelectorAll('.about-connectors g')];
-const anchors = [[.46, .10], [.52, .52], [.60, .86], [.60, .24], [.74, .40], [.50, .70]];
+const anchors = [.10, .52, .86, .24, .40, .70];
+const portrait = new Image();
+let silhouette;
+portrait.addEventListener('load', () => {
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = portrait.naturalWidth;
+    canvas.height = portrait.naturalHeight;
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    context.drawImage(portrait, 0, 0);
+    silhouette = context.getImageData(0, 0, canvas.width, canvas.height);
+  } catch { /* Keep the side-specific fallback anchors. */ }
+  drawConnectors();
+});
+portrait.src = new URL('../assets/images/cha-2-crop.png', import.meta.url);
+function edge(fraction, right, width) {
+  const fallback = right ? .74 : .36;
+  if (!silhouette) return width * fallback;
+  const y = Math.round((silhouette.height - 1) * fraction);
+  for (let offset = 0; offset < silhouette.width; offset++) {
+    const x = right ? silhouette.width - 1 - offset : offset;
+    if (silhouette.data[(y * silhouette.width + x) * 4 + 3] >= 180) {
+      const inset = fraction <= .30 ? 0 : 6;
+      return x / silhouette.width * width + (right ? -inset : inset);
+    }
+  }
+  return width * fallback;
+}
 
 function drawConnectors() {
   const area = board.getBoundingClientRect();
   const figure = photo.getBoundingClientRect();
   notes.forEach((note, i) => {
     const box = note.getBoundingClientRect();
-    const [anchorX, anchorY] = anchors[i];
+    const anchorY = anchors[i];
     const x = (i < 3 ? box.right : box.left) - area.left;
     const y = box.top + box.height / 2 - area.top;
-    const endX = figure.left + figure.width * anchorX - area.left;
+    const endX = figure.left + edge(anchorY, i >= 3, figure.width) - area.left;
     const endY = figure.top + figure.height * anchorY - area.top;
     const span = endX - x;
-    const bend = ((i * 17 + 11) % 29) - 14;
+    const bend = ((i * 17 + 11) % 13) - 6;
     lines[i].querySelector('path').setAttribute('d', 'M' + x + ' ' + y + 'C' +
       (x + span * .34) + ' ' + (y + bend) + ' ' + (endX - span * .24) + ' ' + (endY - bend) + ' ' + endX + ' ' + endY);
     const circle = lines[i].querySelector('circle');
     circle.setAttribute('cx', endX);
     circle.setAttribute('cy', endY);
+  });
+  placeDoodles(figure, area);
+}
+function placeDoodles(figure, area) {
+  if (!matchMedia('(min-width: 768px)').matches) return;
+  const samples = lines.flatMap(line => {
+    const path = line.querySelector('path');
+    const length = path.getTotalLength();
+    return Array.from({ length: 121 }, (_, i) => path.getPointAtLength(length * i / 120));
+  });
+  const placed = [];
+  const doodles = [...board.querySelectorAll('.about-doodle')];
+  const spots = [[.20,.15],[.82,.12],[.10,.38],[.87,.48],[.12,.71],[.88,.74],[.27,.84],[.72,.83]];
+  doodles.forEach((doodle, index) => {
+    const [preferredX, preferredY] = spots[index];
+    const candidates = [];
+    for (let x = .03; x <= .95; x += .065) {
+      if (x > .30 && x < .70) continue;
+      for (let y = .04; y <= .92; y += .065) candidates.push([x, y]);
+    }
+    candidates.sort(([x, y], [a, b]) => Math.hypot(x-preferredX,y-preferredY) - Math.hypot(a-preferredX,b-preferredY));
+    const size = doodle.getBoundingClientRect().width || 28;
+    const position = candidates.find(([x, y]) => {
+      const left = figure.left - area.left + x * figure.width;
+      const top = figure.top - area.top + y * figure.height;
+      return !samples.some(p => p.x >= left - 18 && p.x <= left + size + 18 && p.y >= top - 18 && p.y <= top + size + 18) &&
+        !placed.some(([a, b]) => Math.abs(a-left) < size + 7 && Math.abs(b-top) < size + 7);
+    });
+    doodle.style.visibility = position ? '' : 'hidden';
+    if (!position) return;
+    const [x, y] = position;
+    placed.push([figure.left - area.left + x * figure.width, figure.top - area.top + y * figure.height]);
+    Object.assign(doodle.style, { left: x * 100 + '%', top: y * figure.height + 'px', right: 'auto', bottom: 'auto' });
   });
 }
 const boardResize = new ResizeObserver(drawConnectors);
@@ -234,3 +294,34 @@ const markerObserver = new IntersectionObserver(([entry]) => {
   ));
 });
 markerObserver.observe(intro.querySelector('.about-intro__copy'));
+
+const particleLayer = board.querySelector('.about-particle-layer');
+let lastBurst = -Infinity;
+const particleShapes = [
+  '<svg viewBox="0 0 16 16"><path d="M8 14 2 8C-2 3 4 0 8 4c4-4 10-1 6 4Z"/></svg>',
+  '<svg viewBox="0 0 16 16"><path d="M6 2h4v2h4v6h-2v2h-2v2H6v-2H4v-2H2V4h4Z"/></svg>'
+];
+board.addEventListener('click', event => {
+  const now = performance.now();
+  if (reduced.matches || now - lastBurst < 120) return;
+  lastBurst = now;
+  const bounds = particleLayer.getBoundingClientRect();
+  const count = matchMedia('(max-width: 767px)').matches ? 6 : 10;
+  const available = Math.max(0, 40 - particleLayer.children.length);
+  const random = (min, max) => min + Math.random() * (max - min);
+  for (let i = 0; i < Math.min(count + 2, available); i++) {
+    const ripple = i >= count;
+    const node = document.createElement('span');
+    node.className = ripple ? 'about-ripple' : 'about-particle';
+    if (!ripple) node.innerHTML = particleShapes[i % 2];
+    node.style.left = (event.clientX - bounds.left) / bounds.width * 100 + '%';
+    node.style.top = (event.clientY - bounds.top) / bounds.height * 100 + '%';
+    particleLayer.append(node);
+    const transform = ripple ? 'scale(1)' : 'translate(' + random(-40,40) + 'px,-' + random(60,140) + 'px) rotate(' + random(-30,30) + 'deg) scale(' + random(.6,1.1) + ')';
+    const animation = node.animate([
+      { transform: ripple ? 'scale(0)' : 'none', opacity: .95 },
+      { transform, opacity: 0 }
+    ], { duration: ripple ? 600 : random(900,1300), delay: ripple ? (i-count)*120 : 0, easing: 'ease-out', fill: 'backwards' });
+    animation.finished.catch(() => {}).finally(() => node.remove());
+  }
+});

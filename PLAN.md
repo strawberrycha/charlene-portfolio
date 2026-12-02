@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — About and Career Highlights
+  - [x] Anchor connectors to the portrait silhouette and add spaced doodles, the centered caption and a bounded click burst.
   - [x] Split the approved intro and add its four marker highlights and stickers.
   - [x] Add labeled glow dividers and per-item scroll transitions.
   - [x] Verify the revised layouts, connector geometry, reload reset, wheel boundaries, keyboard and touch behavior in Chrome.

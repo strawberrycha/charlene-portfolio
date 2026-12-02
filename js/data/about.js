@@ -43,7 +43,7 @@ export const about = {
       "Years of leading and working in groups taught me this."
     ]
   ],
-  gaming: "Off duty: Valorant and Mobile Legends, sometimes CODM. Roblox and Minecraft days too.",
+  gaming: "Off duty: one of my hobbies is playing online games. I love Valorant, and I've also played Mobile Legends, CODM, Roblox, Minecraft and other games.",
   motto: 'Keep it in order, give it my all.',
   photo: {
     alt: 'Charlene smiling in a pink off-shoulder top with a red lanyard, gesturing with an open hand.',
@@ -51,7 +51,7 @@ export const about = {
       ["Started in ABM"," and graduated with honors. IT inspired me, so that's the course I took."],
       ["Side hustle: tech support."," Basic laptop and device troubleshooting and OS installation for extra income."],
       ["QA tester and documentation officer"," on our programming team in an ITIS school organization."],
-      ["Side hustle: video and photo."," I edit videos for income, like movies and events, and sometimes I cover events with photos too."],
+      ["Side hustle: video and photo."," I edit videos for income, like movies and events, and sometimes I cover events with photos too."],
       ["On the pageant stage since 2018."," It's where my public speaking bloomed, and it earned me some income too."],
       ["Leader in many organizations."," PR officer and peer counselor, because I like working with people."]
     ]

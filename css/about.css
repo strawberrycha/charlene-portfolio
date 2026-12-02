@@ -318,3 +318,19 @@
   .about-stickers li:nth-child(even) { transform: translate(var(--sticker-x, 0px), var(--sticker-y, 0px)) rotate(4deg); }
   .about-stickers li:hover { border-color: var(--accent-text); rotate: 6deg; }
 }
+
+.about-connectors circle { fill: none; }
+.about-doodle--1, .about-doodle--2 { width: max(28px, 2vw); }
+.about-doodle .about-berry-body { fill: color-mix(in srgb, var(--accent-fill) 15%, transparent); }
+.about-doodle .about-berry-cap { stroke: var(--logo-leaf); }
+.about-gaming { flex-direction: column; text-align: center; justify-self: center; max-width: 520px; width: 100%; margin: 0; }
+@media (min-width: 768px) { .about-gaming { grid-column: 1 / -1; } }
+@media (max-width: 767px) { .about-gaming svg { display: block; } }
+.about-particle-layer { position: absolute; inset: 0; overflow: clip; pointer-events: none; z-index: 2; }
+.about-particle, .about-ripple { position: absolute; width: 16px; height: 16px; color: var(--accent-text); }
+.about-particle svg { width: 100%; height: 100%; fill: currentColor; }
+.about-ripple { border: 1px solid currentColor; border-radius: 50%; width: 80px; height: 80px; margin: -40px; }
+
+@font-face { font-family: Caveat; src: url("../assets/fonts/Caveat/caveat-latin-500-600.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
+.about-figure figcaption { font-family: Caveat, var(--font-display); font-style: normal; font-weight: 600; }
+.about-gaming { font-family: Caveat, var(--font-display); font-style: normal; font-weight: 500; font-size: 1.25rem; }
