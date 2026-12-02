@@ -147,6 +147,8 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [ ] Phase 5 — Highlights
+  - [x] Add the Highlights header, matching section numbering and four data-backed cards.
+  - [ ] TODO: Confirm project and live deployment counts and supply the certifications count.
 - [ ] Phase 6 — Gallery
 - [ ] Phase 7 — Credentials
 - [ ] Phase 8 — Resume
