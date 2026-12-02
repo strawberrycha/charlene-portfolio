@@ -1,3 +1,4 @@
+import { openContact } from './contact.js';
 import { startQuietGlyphs } from './pixel-bg.js';
 
 const footer = document.querySelector('#connect');
@@ -10,7 +11,7 @@ function tear() {
   ticket.querySelector('[data-ticket-status]').textContent = 'Ticket used.';
   stub.textContent = 'Ticket used';
   stub.setAttribute('aria-disabled', 'true');
-  footer.querySelector('[data-open-contact]').click();
+  openContact(stub);
 }
 stub.addEventListener('click', tear);
 stub.addEventListener('pointerdown', event => {

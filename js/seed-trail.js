@@ -12,6 +12,7 @@ let x = -100;
 let y = -100;
 
 addEventListener('pointermove', event => {
+  if (document.documentElement.hasAttribute('data-low-power')) return;
   if (!fine.matches || event.pointerType !== 'mouse' || document.documentElement.dataset.loader ||
       document.querySelector('dialog[open]') || event.timeStamp - last < 30 ||
       Math.hypot(event.clientX - x, event.clientY - y) < 9) return;

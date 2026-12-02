@@ -134,3 +134,7 @@ Keep the desktop hero in a column with the portrait as its only elastic item. Pu
 At 767 px and below, use a centered flex stack with a square portrait row that can grow into available space. The flanking captions move below the portrait under 340 px. Use a two-column action grid with the contact action spanning both columns. Stack both contact pills, put the social links on one row, and keep the plain scroll cue in flow. The compact landscape layout scrolls naturally.
 
 On phones, the Hush spotlight follows a held touch and releases on lift or scroll. Hide the two animation controls, Keyboard Nav, its HUD and Quick Jump. Keep the bottom-right music dock icon-only, reserve a 44 px playback target and allow the final content to scroll above it. Use 20 px glyphs and cap phone canvas density at 1.5 device pixels per CSS pixel.
+
+## Credentials and Connect
+
+Use the shared fluid container and section spacing. Credential folders and archive rows display verified entries when provided, and clearly marked placeholders in the meantime. The contact panel uses a two-column layout on desktop and a full-height sheet on phones. Validation uses the error token, an icon and text. A prepared email draft has distinct confirmation copy from a message accepted by a configured endpoint.

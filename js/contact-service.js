@@ -5,7 +5,7 @@ export const contactService = {
     const { email, formEndpoint } = profile.contact;
     const { name, email: sender, organization, topic, timeline, message } = payload;
     const body = ['From: ' + name + ' <' + sender + '>', organization && 'Organization: ' + organization,
-      'Timeline: ' + timeline, '', message].filter(line => line !== false).join('\n');
+      'Timeline: ' + timeline, '', message].filter(line => line !== false && line !== undefined).join('\n');
     if (!formEndpoint) {
       const href = 'mailto:' + email + '?subject=' + encodeURIComponent(topic) + '&body=' + encodeURIComponent(body);
       return { href, body };

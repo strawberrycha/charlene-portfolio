@@ -70,3 +70,13 @@ html:has(.closing-dialog[open]) { overflow: hidden; }
 .contact-toast { position: fixed; z-index: 25; inset: auto var(--space-16) var(--space-96) auto; background: var(--surface); color: var(--text); border: 1px solid var(--accent-text); border-radius: 999px; padding: var(--space-8) var(--space-16); }
 @media (min-width: 768px) { .contact-columns { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 @media (max-width: 767px) { .contact-dialog { inline-size: 100%; max-inline-size: none; min-block-size: 100dvh; max-block-size: 100dvh; margin: 0; border-radius: 0; } }
+
+html[data-low-power] .seed-trail { display: none; }
+.contact-dialog .contact-toast { inset-block-end: var(--space-16); }
+.connect .btn, .closing-dialog .btn { max-inline-size: 100%; }
+@media (max-width: 400px) {
+  .closing-dialog { padding: var(--space-16); }
+  .connect .btn { white-space: normal; }
+  .connect__links .hero-email { max-inline-size: 100%; }
+  .connect__links .hero-email a { min-inline-size: 0; overflow-wrap: anywhere; }
+}

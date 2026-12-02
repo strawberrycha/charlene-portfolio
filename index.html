@@ -87,6 +87,7 @@
     <script type="module" src="./js/credentials.js"></script>
     <script type="module" src="./js/connect.js"></script>
     <script type="module" src="./js/contact.js"></script>
+    <script type="module" src="./js/low-power.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -442,8 +443,8 @@
           <p data-contact-copy-status role="status"></p>
         </section>
       </div>
+      <output id="contact-toast" role="status" class="contact-toast" hidden></output>
     </dialog>
-    <output id="contact-toast" role="status" class="contact-toast" hidden></output>
     <dialog class="resume" id="resume-dialog" aria-modal="true" aria-labelledby="resume-name"></dialog>
     <dialog class="command-palette" id="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title">
       <div class="command-palette__header">

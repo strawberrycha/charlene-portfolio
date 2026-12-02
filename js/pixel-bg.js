@@ -108,8 +108,9 @@ export function startGlyphBackground(hero) {
     const ratio = Math.min(devicePixelRatio || 1, coarse.matches || phoneHome.matches ? 1.5 : 2);
     const width = canvas.clientWidth || bounds.width;
     const height = canvas.clientHeight || bounds.height;
-    const tileW = Math.ceil((phoneHome.matches ? 17 : coarse.matches ? 15 : fontSize * 0.6) * ratio);
-    const tileH = Math.ceil((phoneHome.matches ? 24 : coarse.matches ? 22 : 19) * ratio);
+    const density = document.documentElement.hasAttribute('data-low-power') ? 1.5 : 1;
+    const tileW = Math.ceil((phoneHome.matches ? 17 : coarse.matches ? 15 : fontSize * 0.6) * ratio * density);
+    const tileH = Math.ceil((phoneHome.matches ? 24 : coarse.matches ? 22 : 19) * ratio * density);
     const stepX = tileW / ratio;
     const stepY = tileH / ratio;
     const columns = Math.ceil(width / stepX);
@@ -370,7 +371,7 @@ export function startGlyphBackground(hero) {
     schedule();
   }).observe(hero);
   new MutationObserver(reset).observe(document.documentElement, {
-    attributes: true, attributeFilter: ['data-theme']
+    attributes: true, attributeFilter: ['data-theme', 'data-low-power']
   });
   document.addEventListener('visibilitychange', schedule);
   reduced.addEventListener('change', () => {
