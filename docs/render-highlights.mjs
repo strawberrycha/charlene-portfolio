@@ -150,6 +150,7 @@ ${education.map(({ level, school, years, title, details }, i) => `              
                 <footer><span>${number(i + 1)} / ${number(education.length)}</span></footer>
               </li>`).join('\n')}
             </ol>
+            <p class="about-education__wheel-hint" hidden>Scroll inside to flip through</p>
           </div>
 ${badge}
         </div>`));

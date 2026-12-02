@@ -28,10 +28,17 @@ cards.forEach(card => statsObserver.observe(card));
 const stack = section.querySelector('.about-education__stack');
 const education = [...stack.children];
 const chips = [...section.querySelectorAll('.about-education__chips button')];
+const wheelMode = matchMedia('(min-width: 768px) and (min-height: 540px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+const wheelHint = section.querySelector('.about-education__wheel-hint');
+let active = 0;
+let wheelTotal = 0;
+let wheelTime = 0;
+let changedAt = -Infinity;
 let scheduled;
 const restingTop = index => 112 + index * 24;
 function updateEducation() {
   scheduled = undefined;
+  if (wheelMode.matches) { selectCard(active); return; }
   const sticky = !reduced.matches;
   let current = 0;
   let level = 0;
@@ -55,6 +62,7 @@ function scheduleEducation() {
   scheduled ??= requestAnimationFrame(updateEducation);
 }
 chips.forEach((chip, index) => chip.addEventListener('click', () => {
+  if (wheelMode.matches) { selectCard(index); return; }
   const offset = reduced.matches ? 112 : restingTop(index);
   const gap = parseFloat(getComputedStyle(stack).rowGap);
   const offsetTop = education.slice(0, index).reduce((total, card) => total + card.offsetHeight + gap, 0);
@@ -65,7 +73,73 @@ section.querySelector('.about-education__chips').hidden = false;
 addEventListener('scroll', scheduleEducation, { passive: true });
 addEventListener('resize', scheduleEducation, { passive: true });
 reduced.addEventListener('change', scheduleEducation);
-scheduleEducation();
+function selectCard(index) {
+  active = Math.max(0, Math.min(education.length - 1, index));
+  education.forEach((card, i) => {
+    const depth = Math.max(0, active - i);
+    card.toggleAttribute('data-active', i === active);
+    card.toggleAttribute('data-waiting', i > active);
+    card.inert = i !== active;
+    card.style.setProperty('--stack-scale', Math.max(.84, 1 - depth * .045));
+    card.style.setProperty('--stack-shade', Math.min(.2, depth * .065));
+    if (i === active) chips[i].setAttribute('aria-current', 'true');
+    else chips[i].removeAttribute('aria-current');
+  });
+}
+
+function turnWheel(event) {
+  if (!event.cancelable || event.ctrlKey || !event.deltaY || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  const direction = Math.sign(event.deltaY);
+  if (active + direction < 0 || active + direction >= education.length) return;
+  event.preventDefault();
+  const now = performance.now();
+  if (now - wheelTime > 180 || Math.sign(wheelTotal) !== direction) wheelTotal = 0;
+  wheelTime = now;
+  if (now - changedAt < 450) return;
+  wheelTotal += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
+  if (Math.abs(wheelTotal) < 45) return;
+  wheelTotal = 0;
+  changedAt = now;
+  selectCard(active + direction);
+}
+
+function configureEducation() {
+  const enabled = wheelMode.matches;
+  stack.classList.toggle('about-education__stack--wheel', enabled);
+  wheelHint.hidden = !enabled;
+  if (enabled) {
+    stack.tabIndex = 0;
+    stack.setAttribute('role', 'group');
+    stack.setAttribute('aria-label', 'Education');
+    stack.addEventListener('wheel', turnWheel, { passive: false });
+    selectCard(active);
+    return;
+  }
+  stack.removeAttribute('tabindex');
+  stack.removeAttribute('role');
+  stack.removeAttribute('aria-label');
+  stack.removeEventListener('wheel', turnWheel);
+  education.forEach(card => { card.inert = false; card.removeAttribute('data-waiting'); });
+  scheduleEducation();
+}
+
+stack.addEventListener('keydown', event => {
+  if (!wheelMode.matches || event.target !== stack) return;
+  const step = { ArrowUp: -1, PageUp: -1, ArrowDown: 1, PageDown: 1 }[event.key];
+  if (!step || active + step < 0 || active + step >= education.length) return;
+  event.preventDefault();
+  selectCard(active + step);
+});
+chips.forEach((chip, index) => chip.addEventListener('keydown', event => {
+  const step = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  const next = chips[(index + step + chips.length) % chips.length];
+  next.focus({ preventScroll: true });
+  next.click();
+}));
+wheelMode.addEventListener('change', configureEducation);
+configureEducation();
 
 const board = section.querySelector('.about-profile');
 const photo = board.querySelector('.about-profile__photo');

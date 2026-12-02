@@ -276,3 +276,13 @@
     will-change: transform, opacity, filter;
   }
 }
+
+.about-education__wheel-hint { margin: var(--space-8) 0 0; color: var(--muted); font: .75rem/1.5 var(--font-mono); }
+.about-education__stack--wheel { grid-template: 1fr / minmax(0, 1fr); padding-block: 0 72px; }
+.about-education__stack--wheel .about-education__card {
+  position: relative; grid-area: 1 / 1; top: 0; z-index: var(--card-index);
+  transform: translateY(calc(var(--card-index) * 24px)) scale(var(--stack-scale, 1));
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .6s, border-color .6s;
+}
+.about-education__stack--wheel .about-education__card::after { transition: opacity .6s; }
+.about-education__stack--wheel [data-waiting] { visibility: hidden; opacity: 0; pointer-events: none; }
