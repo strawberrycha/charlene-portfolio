@@ -23,7 +23,8 @@ for (const kind of ['email', 'phone']) {
     link.textContent = 'Call ' + site.phone.display;
   } else {
     link.href = 'mailto:' + site.email;
-    link.textContent = site.email;
+    const separator = site.email.indexOf('@');
+    link.replaceChildren(site.email.slice(0, separator), document.createElement('wbr'), site.email.slice(separator));
   }
   drawerPhone.before(row);
 }

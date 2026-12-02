@@ -267,9 +267,9 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) 1px 44px;
     align-items: center;
-    gap: var(--space-8);
+    gap: 6px;
     min-block-size: 48px;
-    padding-inline: 12px 4px;
+    padding-inline: 8px 4px;
     border: 2px solid var(--muted);
     border-radius: var(--space-16);
     background: var(--bg);
@@ -277,6 +277,8 @@
     font-size: clamp(12px, 3.4vw, 14px);
   }
   .site-drawer__panel .drawer-contact a {
+    display: block;
+    align-content: center;
     min-inline-size: 0;
     padding: 0;
     border: 0;
@@ -302,4 +304,17 @@
     inset-inline-end: 0;
     max-inline-size: 100%;
   }
+}
+
+@media (max-width: 767px) {
+  .site-drawer__panel {
+    max-block-size: calc(100svh - var(--drawer-top, 82px) - 24px);
+    padding-block-end: max(var(--space-16), env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .site-drawer__panel .site-nav__drawer-actions > .btn { min-block-size: 48px; }
+}
+@media (max-width: 767px) and (max-height: 699px) {
+  .site-drawer__panel .site-nav__links > li > a[data-nav-section] { min-block-size: 50px; }
 }

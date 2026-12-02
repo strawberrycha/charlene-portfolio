@@ -114,12 +114,80 @@ try {
   }
   if (output) await writeFile(resolve(output, 'mobile-results.json'), JSON.stringify(results, null, 2));
   assert.equal(results.filter(result => result.errors.length).length, 0, 'One or more phone layouts failed');
+  const drawerResults = [];
+  for (const theme of ['dark', 'light']) {
+    const drawerPage = await open(theme, 360, 800);
+    for (const [width, height] of [[320,568], [360,640], [360,700], [360,800], [375,667], [390,844], [412,915], [430,932], [667,375]]) {
+      await drawerPage.setViewportSize({ width, height });
+      await drawerPage.locator('[data-menu-toggle]').tap();
+      const panel = drawerPage.locator('.site-drawer__panel');
+      await panel.waitFor();
+      await drawerPage.waitForTimeout(160);
+      const detail = await panel.evaluate(panel => {
+        const errors = [];
+        for (const label of panel.querySelectorAll('.site-drawer__header > span')) {
+          const range = document.createRange();
+          range.selectNodeContents(label);
+          if (range.getClientRects().length !== 1 || label.scrollWidth > label.clientWidth + 1) errors.push('header label split or clipped');
+        }
+        const email = panel.querySelector('[data-drawer-contact="email"]');
+        const link = email.querySelector('a');
+        if (link.scrollWidth > link.clientWidth + 1) errors.push('email clipped');
+        if (!email.previousElementSibling.matches('[data-resume-open]')) errors.push('email does not follow Resume');
+        for (const row of panel.querySelectorAll('.site-nav__drawer-actions > *, .drawer-contact button')) {
+          if (row.checkVisibility() && row.getBoundingClientRect().height < 43.9) errors.push('short touch target');
+        }
+        if (panel.scrollWidth > panel.clientWidth || document.documentElement.scrollWidth > innerWidth) errors.push('horizontal overflow');
+        return { errors, panelHeight: panel.clientHeight, scrollHeight: panel.scrollHeight };
+      });
+      assert.deepEqual(detail.errors, [], 'Drawer layout ' + theme + ' ' + width + '×' + height);
+      if ((theme === 'dark' && (height === 700 || height === 568)) || (theme === 'light' && height === 800)) {
+        await capture(drawerPage, 'drawer-' + theme + '-' + width + 'x' + height);
+      }
+      for (const row of await panel.locator('.site-nav__drawer-actions > *').all()) {
+        if (!await row.isVisible()) continue;
+        await row.scrollIntoViewIfNeeded();
+        assert.ok(await row.evaluate(row => {
+          const r = row.getBoundingClientRect();
+          const p = row.closest('.site-drawer__panel').getBoundingClientRect();
+          return r.top >= p.top - 1 && r.bottom <= p.bottom + 1;
+        }), 'Drawer action must scroll into view');
+      }
+      await drawerPage.keyboard.press('Escape');
+      await drawerPage.locator('.site-drawer[open]').waitFor({ state: 'hidden' });
+      assert.ok(await drawerPage.locator('[data-menu-toggle]').evaluate(node => node === document.activeElement));
+      drawerResults.push({ theme, width, height, ...detail });
+    }
+    await drawerPage.setViewportSize({ width: 320, height: 568 });
+    await drawerPage.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+    await drawerPage.locator('[data-menu-toggle]').tap();
+    assert.ok(await drawerPage.locator('.site-drawer__header').evaluate(header =>
+      [...header.children].every(item => {
+        const range = document.createRange();
+        range.selectNodeContents(item);
+        return range.getClientRects().length === 1 && item.scrollWidth <= item.clientWidth + 1;
+      })));
+    await drawerPage.close();
+  }
+  if (output) await writeFile(resolve(output, 'drawer-results.json'), JSON.stringify(drawerResults, null, 2));
+  console.log(drawerResults.length + ' drawer layouts, scroll reachability and Escape focus PASS');
   const page = await open('dark', 360, 800, 'no-preference');
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.locator('[data-menu-toggle]').tap();
   await page.locator('.site-drawer[open]').waitFor();
   await page.waitForTimeout(450);
   await capture(page, 'drawer-open');
+  for (const [kind, value, status] of [
+    ['email', 'charlenemaetiboradille@gmail.com', 'Email copied to clipboard'],
+    ['phone', '+63 967 207 0201', 'Phone number copied to clipboard']
+  ]) {
+    const row = page.locator('[data-drawer-contact="' + kind + '"]');
+    await row.locator('button').tap();
+    assert.equal(await row.getByRole('status').textContent(), status);
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), value);
+    assert.ok(await page.locator('.site-drawer[open]').isVisible());
+    if (kind === 'email') await capture(page, 'drawer-copied');
+  }
   assert.equal(await page.locator('[data-drawer-command]').isVisible(), false);
   await page.locator('[data-menu-toggle]').tap();
   await page.locator('.site-drawer[open]').waitFor({ state: 'hidden' });
