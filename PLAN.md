@@ -138,7 +138,6 @@
   - [x] Keep the drawer header items and eyebrow phrases intact at phone widths.
   - [x] Add shared-data email and phone rows with inline icons and clipboard feedback.
   - [x] Verify 18 dark and light drawer layouts, short-panel scrolling, clipboard feedback and Escape focus return.
-  - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
@@ -160,3 +159,6 @@
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.
 
 - [x] Add Connect, the tear ticket and a quiet footer glyph grid.
+
+- [x] Add the contact modal, validation, and email-app fallback.
+- [ ] TODO: Configure a contact endpoint after a Formspree or EmailJS account is ready.

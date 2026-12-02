@@ -1,3 +1,4 @@
+import { openContact } from './contact.js';
 import { finePointer, phoneHome } from './input-mode.js';
 import { openResume } from './resume.js';
 import { copyEmail } from './email.js';
@@ -25,6 +26,7 @@ const socialCommands = [...document.querySelectorAll('.hero__socials a')].map(li
   action: () => link.click()
 }));
 const commands = [...sectionCommands,
+  { category: 'Contact', label: 'Send Interactive Message', action: () => openContact(returnFocus) },
   { category: 'Contact', label: 'View Resume', action: () => openResume(returnFocus) },
   { category: 'Contact', label: 'Copy email', action: () => copyEmail() },
   { category: 'Contact', label: 'Copy phone number', action: () => copyEmail(document.querySelector('.hero-phone button')) },
