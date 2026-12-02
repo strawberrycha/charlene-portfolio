@@ -199,3 +199,38 @@ reduced.addEventListener('change', () => {
     if (animation instanceof Animation && !(animation instanceof CSSAnimation || animation instanceof CSSTransition)) animation.cancel();
   });
 });
+
+const intro = section.querySelector('.about-intro');
+const stickers = [...intro.querySelectorAll('.about-stickers li')];
+const stickerMedia = matchMedia('(min-width: 1024px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)');
+let stickerFrame, targetX = 0, targetY = 0, stickerX = 0, stickerY = 0;
+function moveStickers() {
+  stickerFrame = undefined;
+  stickerX += (targetX - stickerX) * .16;
+  stickerY += (targetY - stickerY) * .16;
+  stickers.forEach((chip, index) => {
+    chip.style.setProperty('--sticker-x', stickerX * (index + 1) / 4 + 'px');
+    chip.style.setProperty('--sticker-y', stickerY * (index + 1) / 4 + 'px');
+  });
+  if (Math.hypot(targetX - stickerX, targetY - stickerY) > .1) stickerFrame = requestAnimationFrame(moveStickers);
+}
+intro.addEventListener('pointermove', event => {
+  if (!stickerMedia.matches || event.pointerType !== 'mouse') return;
+  const box = intro.getBoundingClientRect();
+  targetX = (2 * (event.clientX - box.left) / box.width - 1) * 12;
+  targetY = (2 * (event.clientY - box.top) / box.height - 1) * 12;
+  stickerFrame ??= requestAnimationFrame(moveStickers);
+}, { passive: true });
+intro.addEventListener('pointerleave', () => {
+  targetX = targetY = 0;
+  if (stickerMedia.matches) stickerFrame ??= requestAnimationFrame(moveStickers);
+});
+const markerObserver = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  markerObserver.disconnect();
+  if (!reduced.matches) intro.querySelectorAll('.hl').forEach((mark, index) => mark.animate(
+    [{ backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%' }],
+    { duration: 700, delay: index * 150, fill: 'backwards', easing: 'ease-out' }
+  ));
+});
+markerObserver.observe(intro.querySelector('.about-intro__copy'));

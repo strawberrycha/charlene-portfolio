@@ -18,10 +18,19 @@ const block = (index, body) => {
         </div>`;
 };
 const [introStart, introEmphasis, introText] = about.intro;
+const split = introText.indexOf(' Coming from');
+const introLead = escape(introText.slice(0, split)).replace(/data analytics|full-stack web development|application development|cybersecurity/g, word => '<mark class="hl">' + word + '</mark>');
+const stickers = [
+  ['Data Analytics', 'M4 20h16M7 16v-5m5 5V5m5 11V8'],
+  ['Full-Stack', 'm8 6-6 6 6 6m8-12 6 6-6 6'],
+  ['App Dev', 'M7 3h10q1 0 1 1v16q0 1-1 1H7q-1 0-1-1V4q0-1 1-1Zm4 15h2'],
+  ['Cybersecurity', 'M12 2 4 6v5q0 7 8 11 8-4 8-11V6Zm-3 10 2 2 4-4']
+];
 sections.push(`
         <header class="about-intro">
           <h2 id="about-heading">${escape(introStart)}<em>${escape(introEmphasis)}</em></h2>
-          <p>${escape(introText)}</p>
+          <div class="about-intro__copy"><p>${introLead}</p><p>${escape(introText.slice(split + 1))}</p></div>
+          <ul class="about-stickers">${stickers.map(([label, path]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>${label}</li>`).join('')}</ul>
         </header>`);
 
 sections.push(block(1,`

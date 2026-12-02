@@ -295,3 +295,26 @@
 .section-break::after { height: 1px; opacity: .8; }
 .section-break span { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--stroke); border-radius: 999px; padding: 6px 10px; background: var(--surface); color: var(--muted); font: .6875rem/1.4 var(--font-mono); letter-spacing: .09em; }
 .section-break span::before, .section-break span::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-text); }
+
+.about-intro__copy { max-width: 62ch; margin: clamp(24px, 3vw, 32px) auto 0; color: var(--muted); text-wrap: pretty; }
+.about-intro__copy p { margin: 0; }
+.about-intro__copy p + p { margin-top: 20px; }
+.hl { color: inherit; background: linear-gradient(179.4deg, transparent 18%, color-mix(in srgb, var(--accent-soft) 35%, transparent) 22% 89%, transparent 93%) 0 100% / 100% 100% no-repeat; }
+.about-stickers { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-8); padding: 0; margin: var(--space-24) 0 0; list-style: none; }
+.about-stickers li { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--stroke); border-radius: 999px; background: var(--surface); color: var(--text); font: .75rem/1.5 var(--font-mono); }
+.about-stickers svg { width: 17px; fill: none; stroke: var(--accent-text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 1024px) {
+  .about-intro { display: grid; grid-template-columns: minmax(148px, 1fr) minmax(0, 680px) minmax(148px, 1fr); column-gap: 36px; }
+  .about-intro h2 { grid-area: 1 / 2; }
+  .about-intro__copy { grid-column: 2; }
+  .about-stickers { display: contents; }
+  .about-stickers li { grid-row: 1; justify-self: end; align-self: start; }
+  .about-stickers li:nth-child(n+3) { grid-column: 3; justify-self: start; }
+  .about-stickers li:nth-child(-n+2) { grid-column: 1; }
+  .about-stickers li:nth-child(even) { align-self: end; }
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-stickers li { transform: translate(var(--sticker-x, 0px), var(--sticker-y, 0px)) rotate(-4deg); transition: border-color 150ms, rotate 150ms; }
+  .about-stickers li:nth-child(even) { transform: translate(var(--sticker-x, 0px), var(--sticker-y, 0px)) rotate(4deg); }
+  .about-stickers li:hover { border-color: var(--accent-text); rotate: 6deg; }
+}
