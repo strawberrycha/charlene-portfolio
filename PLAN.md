@@ -133,6 +133,7 @@
   - [x] Reduce phone glyph work and allow short landscape viewports to scroll naturally.
   - [x] Verify nine phone sizes in both themes, tablet and desktop regression, 200% text-size reflow, and phone touch interactions.
   - [x] Save the supplied cha-2 photo and make phone hero actions content-sized.
+  - [x] Center the email and phone capsules without stretching their contents.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.
