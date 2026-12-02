@@ -76,6 +76,7 @@ addEventListener('resize', scheduleEducation, { passive: true });
 reduced.addEventListener('change', scheduleEducation);
 function selectCard(index) {
   active = Math.max(0, Math.min(education.length - 1, index));
+  stack.style.setProperty('--education-active', active);
   education.forEach((card, i) => {
     const depth = Math.max(0, active - i);
     card.toggleAttribute('data-active', i === active);
@@ -143,6 +144,20 @@ chips.forEach((chip, index) => chip.addEventListener('keydown', event => {
 }));
 wheelMode.addEventListener('change', configureEducation);
 configureEducation();
+function measureEducation() {
+  if (!wheelMode.matches) return;
+  const contentHeight = Math.max(...education.map(card => {
+    const padding = parseFloat(getComputedStyle(card).paddingBottom);
+    return card.querySelector('footer').offsetTop + card.querySelector('footer').offsetHeight + padding + 1;
+  }));
+  stack.style.setProperty('--education-height', Math.min(contentHeight, innerHeight * .8) + 'px');
+}
+const educationSize = new ResizeObserver(measureEducation);
+education.forEach(card => educationSize.observe(card.querySelector('ul')));
+wheelMode.addEventListener('change', measureEducation);
+addEventListener('resize', measureEducation, { passive: true });
+document.fonts.ready.then(measureEducation);
+measureEducation();
 
 const board = section.querySelector('.about-profile');
 const photo = board.querySelector('.about-profile__photo');

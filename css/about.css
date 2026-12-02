@@ -116,7 +116,7 @@
   margin: var(--space-8) 0 0;
   color: var(--muted);
 }
-.about-block, .about-end { margin-block-start: clamp(48px, 8vw, 96px); }
+.about-block { margin-block-start: clamp(48px, 8vw, 96px); }
 .about-block__header { margin-block-end: var(--space-24); }
 .about-block__header h3 { font-style: italic; font-size: clamp(2rem, 4vw, 3.5rem); }
 .about-stat h4 { margin: 0; font: 500 clamp(.875rem, 1.4vw, 1.125rem)/1.3 var(--font-body); overflow-wrap: anywhere; }
@@ -127,7 +127,6 @@
 .about-subcard ul { padding-inline-start: 1.25em; }
 .about-subcard li + li { margin-block-start: var(--space-8); }
 .about-text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-text); text-underline-offset: .2em; }
-.about-end { display: flex; gap: var(--space-8) var(--space-16); flex-wrap: wrap; align-items: center; }
 @media (min-width: 768px) { .about-subcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .about-subcards--traits { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
@@ -279,11 +278,11 @@
   }
 }
 
-.about-education__wheel-hint { margin: var(--space-8) 0 0; color: var(--muted); font: .75rem/1.5 var(--font-mono); }
-.about-education__stack--wheel { grid-template: 1fr / minmax(0, 1fr); padding-block: 0 72px; }
+.about-education__wheel-hint { margin: 12px 0 0; color: var(--muted); font: .75rem/1.5 var(--font-mono); }
+.about-education__stack--wheel { grid-template: 1fr / minmax(0, 1fr); padding-block: 0; min-height: var(--education-height, auto); margin-block-start: 72px; }
 .about-education__stack--wheel .about-education__card {
   position: relative; grid-area: 1 / 1; top: 0; z-index: var(--card-index);
-  transform: translateY(calc(var(--card-index) * 24px)) scale(var(--stack-scale, 1));
+  transform: translateY(calc((var(--card-index) - var(--education-active, 0)) * 24px)) scale(var(--stack-scale, 1));
   transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .6s, border-color .6s;
 }
 .about-education__stack--wheel .about-education__card::after { transition: opacity .6s; }
@@ -348,3 +347,7 @@
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .about-subcard:hover { transform: translateY(-5px); } }
 @keyframes about-gear { to { rotate: 360deg; } }
+
+.about-id__pin { display: grid; place-items: center; width: 30px; height: 17px; border-radius: 6px; border: 1px solid var(--muted); background: var(--surface); }
+.about-id__pin::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+.about-id__swing { transform-origin: center var(--id-pivot-y, 0px); }

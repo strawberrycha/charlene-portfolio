@@ -109,7 +109,7 @@ const logo = (await readFile(new URL('../assets/brand/logo.svg', import.meta.url
 const badge = `
           <div class="about-id">
             <div class="about-id__hanger" aria-hidden="true">
-              <span class="about-id__strap"></span><span class="about-id__clip"></span><span class="about-id__ring"></span>
+              <span class="about-id__pin"></span><span class="about-id__strap"></span><span class="about-id__clip"></span><span class="about-id__ring"></span>
             </div>
             <div class="about-id__interaction">
             <div class="about-id__swing">
@@ -171,12 +171,6 @@ ${education.map(({ level, school, years, title, details }, i) => `              
 ${badge}
         </div>`));
 
-sections.push(`
-        <div class="about-end">
-          <a class="hero-button hero-button--solid btn btn--solid" href="#projects">See Projects</a>
-          <button class="hero-button btn btn--graphite" type="button" data-resume-open>View Resume</button>
-          <a class="about-text-link" href="#tech-stack">Next: Tech Stack</a>
-        </div>`);
 
 // Additional panels are generated from the same data so their content is available without JavaScript.
 const page = await readFile(index, 'utf8');
