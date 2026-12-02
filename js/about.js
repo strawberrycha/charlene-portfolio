@@ -25,3 +25,15 @@ const statsObserver = new IntersectionObserver(entries => {
   }
 }, { threshold: .3 });
 cards.forEach(card => statsObserver.observe(card));
+const profile = section.querySelector('.about-profile');
+const profileObserver = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  profileObserver.disconnect();
+  if (reduced.matches || !matchMedia('(min-width: 1024px)').matches || document.hidden) return;
+  profile.querySelectorAll('.about-callouts li').forEach((item, index) => {
+    const options = { duration: 440, delay: index * 120, easing: 'ease-out', fill: 'backwards' };
+    item.querySelector('p').animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], options);
+    item.querySelector('path').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], options);
+  });
+}, { threshold: .2 });
+profileObserver.observe(profile);

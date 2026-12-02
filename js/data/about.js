@@ -1,4 +1,15 @@
 export const about = {
+  photo: {
+    alt: 'Charlene smiling in a pink off-shoulder top with a red lanyard, gesturing with an open hand.',
+    captions: [
+      ['Started in ABM', ', graduated with honors, then inspired by IT.'],
+      ['QA tester and documentation officer', ' on our programming team in a school organization.'],
+      ['Comfortable with basic laptop and device troubleshooting', ' and OS installation.'],
+      ['Side hustle:', ' editing videos for income.'],
+      ['Pageant stage experience since 2018', ', where my public speaking bloomed.'],
+      ['PR officer and peer counselor:', ' I like working with people.']
+    ]
+  },
   heading: '04 / About Me & Career Highlights',
   // TODO: Confirm the project and deployment counts, and supply the certification count.
   highlights: [

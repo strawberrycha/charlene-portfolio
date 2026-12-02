@@ -32,3 +32,25 @@
 .about-stat::after { content: ""; inline-size: 48px; block-size: 2px; margin-block-start: auto; background: var(--accent-gradient); }
 .about-stat__value { margin: var(--space-8) 0; font: italic 400 clamp(2.25rem, 6vw, 5rem)/1 var(--font-display); font-variant-numeric: lining-nums; }
 @media (min-width: 1024px) { .about-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.about-profile { display: grid; gap: var(--space-16); margin-block: clamp(48px, 8vw, 96px); align-items: center; }
+.about-profile__photo { display: block; justify-self: center; width: min(100%, 440px); }
+.about-profile__photo img { display: block; width: 100%; height: auto; mask-image: linear-gradient(var(--text) 86%, transparent); }
+.about-callouts { display: grid; gap: var(--space-16); list-style: none; margin: 0; padding: 0; }
+.about-callouts li { display: flex; align-items: center; min-inline-size: 0; gap: var(--space-8); }
+.about-callouts li::before { content: ""; flex: 0 0 6px; block-size: 6px; border-radius: 50%; background: var(--accent-text); }
+.about-callouts p { margin: 0; color: var(--muted); font-size: .875rem; line-height: 1.55; }
+.about-callouts strong { color: var(--text); font-weight: 500; }
+.about-callouts svg { display: none; }
+@media (480px <= width < 1024px) { .about-callouts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .about-profile { grid-template-columns: minmax(0,1fr) minmax(360px,440px) minmax(0,1fr); }
+  .about-profile__photo { grid-column: 2; grid-row: 1; }
+  .about-callouts { grid-row: 1; align-self: stretch; align-content: space-evenly; padding-block: var(--space-24); }
+  .about-callouts--left { grid-column: 1; text-align: end; }
+  .about-callouts--right { grid-column: 3; text-align: start; }
+  .about-callouts--right li { flex-direction: row-reverse; }
+  .about-callouts li::before { display: none; }
+  .about-callouts svg { display: block; flex: 0 0 clamp(28px, 4vw, 54px); color: var(--accent-text); }
+  .about-callouts--right svg { transform: scaleX(-1); }
+  .about-callouts path { stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+}
