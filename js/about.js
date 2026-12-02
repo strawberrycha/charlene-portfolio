@@ -18,7 +18,7 @@ const statsObserver = new IntersectionObserver(entries => {
     function count(now) {
       const t = reduced.matches || document.hidden ? 1 : Math.min(1, (now - start) / 900);
       const value = Math.round(finish * (1 - (1 - t) ** 3));
-      if (value !== prior) node.textContent = prior = value;
+      if (value !== prior) { prior = value; node.textContent = String(value).padStart(2, '0'); }
       if (t < 1) requestAnimationFrame(count);
     }
     requestAnimationFrame(count);

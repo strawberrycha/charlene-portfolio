@@ -11,7 +11,7 @@ sections.push(`
         <ul class="about-stats">
 ${about.highlights.map(({ value, title, subtitle }, i) => `          <li class="about-stat">
             <p class="about-eyebrow">${number(i + 1)} · Highlight</p>
-            <p class="about-stat__value"${typeof value === 'number' ? ` data-count="${value}"` : ''}>${escape(value ?? '—')}</p>
+            <p class="about-stat__value"${typeof value === 'number' ? ` data-count="${value}"` : ''}>${escape(typeof value === 'number' ? number(value) : value)}</p>
             <h3>${escape(title)}</h3>
             <p>${escape(subtitle)}</p>
           </li>`).join('\n')}

@@ -154,8 +154,8 @@
   - [x] Add the education content, scroll-linked chips and desktop sticky stack.
   - [x] Add the transparent portrait crop, six data-backed captions and decorative arrow reveals.
   - [x] Add the Highlights header, matching section numbering and four data-backed cards.
-  - [ ] TODO: Confirm project and live deployment counts and supply the certifications count.
-  - [ ] TODO: Supply elementary school, years and a verified highlight.
+  - [x] Set highlight totals, add the seven credentials, and replace elementary placeholders.
+  - [ ] Confirm the final titles of the two Soar High courses.
 - [ ] Phase 6 — Gallery
 - [ ] Phase 7 — Credentials
 - [ ] Phase 8 — Resume

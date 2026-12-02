@@ -1,3 +1,5 @@
+import { credentials } from './credentials.js';
+
 export const about = {
   photo: {
     alt: 'Charlene smiling in a pink off-shoulder top with a red lanyard, gesturing with an open hand.',
@@ -17,10 +19,10 @@ export const about = {
     alt: 'Charlene in her Bicol University uniform',
   },
   education: {
-    range: '2017 — 2027',
+    range: '2011 — 2027',
     entries: [
       {
-        level: 'College', school: 'Bicol University Polangui', years: '2023 — 2027',
+        level: 'College', school: 'Bicol University Polangui', years: '2023 – 2027',
         title: 'BS in Information Technology (4th Year)',
         details: [
           'Graduating July 2027, aiming for a career in data analytics.',
@@ -29,7 +31,7 @@ export const about = {
         ]
       },
       {
-        level: 'Senior High School', school: 'Ligao National High School', years: '2021 — 2023',
+        level: 'Senior High School', school: 'Ligao National High School', years: '2021 – 2023',
         title: 'ABM Strand (Grades 11–12)',
         details: [
           'Graduated with honors, batch 2022–2023.',
@@ -38,7 +40,7 @@ export const about = {
         ]
       },
       {
-        level: 'Junior High School', school: 'Balogo National High School · Daraga National High School', years: '2017 — 2021',
+        level: 'Junior High School', school: 'Balogo National High School · Daraga National High School', years: '2017 – 2021',
         title: 'Junior High School (Grades 7–10)',
         details: [
           'Daraga National High School, Grade 7 (2017–2018).',
@@ -47,18 +49,16 @@ export const about = {
         ]
       },
       {
-        // TODO: Replace the elementary school, years and highlight placeholders.
-        level: 'Elementary', school: '[Elementary school name]', years: '[Years]',
-        title: 'Elementary', details: ['[Add a highlight]']
+        level: 'Elementary', school: "Em's Barrio Elementary School, Legazpi City", years: '2011 – 2017',
+        title: 'Elementary', details: ['Completed elementary in 2017.']
       }
     ]
   },
   heading: '02 / About Me & Career Highlights',
-  // TODO: Confirm the project and deployment counts, and supply the certification count.
   highlights: [
     { value: '4th Yr', title: 'BSIT Student', subtitle: 'Bicol University Polangui, graduating July 2027' },
     { value: 10, title: 'Projects & Contributions', subtitle: 'Web, mobile, console and full-stack builds' },
-    { value: null, title: 'Certifications', subtitle: 'Trainings, workshops and freelancing courses' },
+    { value: credentials.length, title: 'Certifications', subtitle: 'Data, Java, digital literacy and freelancing courses.' },
     { value: 3, title: 'Live Deployments', subtitle: 'Career Compass, Chaevia and this portfolio' }
   ]
 };
