@@ -121,7 +121,7 @@ export const about = {
       }
     ]
   },
-  heading: '02 / About Me & Career Highlights',
+  heading: '01 / About Me & Career Highlights',
   highlights: [
     { value: '4th Yr', title: 'BSIT Student', subtitle: 'Bicol University Polangui, graduating July 2027' },
     { value: 10, title: 'Projects & Contributions', subtitle: 'Web, mobile, console and full-stack builds' },

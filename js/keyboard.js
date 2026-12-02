@@ -38,7 +38,7 @@ function describe() {
   const element = document.activeElement;
   const name = element.getAttribute('aria-label') || element.querySelector('.site-nav__label')?.textContent ||
     (element.matches('a,button,input') ? element.textContent.trim() : 'Section');
-  status.querySelector('[data-key-section]').textContent = String(index + 1).padStart(2, '0') + ' · ' + sections[index].querySelector('.site-nav__label').textContent;
+  status.querySelector('[data-key-section]').textContent = (index ? String(index).padStart(2, '0') + ' · ' : '') + sections[index].querySelector('.site-nav__label').textContent;
   const fullName = name || element.tagName.toLowerCase();
   const shortName = fullName.replace(/\s*\((?:opens?|open link|new tab|new window|external link)[^)]*\)\s*$/i, '').trim();
   const focusLabel = status.querySelector('[data-key-focus]');

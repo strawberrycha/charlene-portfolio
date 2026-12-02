@@ -120,6 +120,8 @@ function redirectHighlights() {
 }
 redirectHighlights();
 addEventListener('hashchange', redirectHighlights);
+history.scrollRestoration = 'manual';
 addEventListener('loader:done', () => {
-  if (location.hash === '#about') document.getElementById('about').scrollIntoView({ behavior: 'instant' });
+  history.replaceState(history.state, '', location.pathname + location.search);
+  scrollTo({ top: 0, left: 0, behavior: 'instant' });
 });
