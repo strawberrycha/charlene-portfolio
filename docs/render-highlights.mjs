@@ -93,7 +93,7 @@ ${badge}
 // Additional panels are generated from the same data so their content is available without JavaScript.
 const page = await readFile(index, 'utf8');
 const section = `      <!-- highlights:start -->
-      <section class="about-section" id="highlights" tabindex="-1" aria-labelledby="highlights-heading">
+      <section class="about-section" id="about" tabindex="-1" aria-labelledby="highlights-heading">
         <div class="site-container">${sections.join('\n')}
         </div>
       </section>

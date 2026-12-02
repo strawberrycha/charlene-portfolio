@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 const screenshotStyle = '.site-nav, .keyboard-launcher, .hero__playback, .scroll-progress { visibility: hidden; }';
 
 export async function checkAbout(page, sizes, theme, output) {
-  const section = page.locator('#highlights');
+  const section = page.locator('#about');
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height });
     const result = await section.evaluate((node, width) => {

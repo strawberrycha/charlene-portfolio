@@ -102,15 +102,15 @@ try {
     console.log(theme, 'keyboard copy and scroll PASS');
     await checkAbout(page, [[768, 900], [820, 900], [1024, 768], [1280, 800], [1366, 650], [1536, 730], [1920, 970]], theme, output);
     await page.keyboard.press('Control+k');
-    await page.keyboard.type('highlights');
+    await page.keyboard.type('about');
     await page.keyboard.press('Enter');
-    await page.waitForFunction(() => document.activeElement.id === 'highlights');
+    await page.waitForFunction(() => document.activeElement.id === 'about');
     console.log('Highlights ' + theme + ' keyboard Quick Jump and destination focus PASS');
     if (theme === 'dark') await checkStickyAbout(page, output);
     await page.close();
   }
   const staticPage = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
-  await staticPage.goto('http://127.0.0.1:' + server.address().port + '/#highlights');
+  await staticPage.goto('http://127.0.0.1:' + server.address().port + '/#about');
   for (const selector of ['.about-stat', '.about-callouts li', '.about-education__card', '.about-id__card']) {
     for (const item of await staticPage.locator(selector).all()) assert.ok(await item.isVisible(), selector + ' without JavaScript');
   }

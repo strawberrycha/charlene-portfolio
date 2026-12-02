@@ -112,3 +112,14 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-15% 0px -40% 0px', threshold: [0, 0.2, 0.45, 0.6] });
 sections.forEach(section => observer.observe(section));
+
+function redirectHighlights() {
+  if (location.hash !== '#highlights') return;
+  history.replaceState(history.state, '', '#about');
+  document.getElementById('about').scrollIntoView({ behavior: 'instant' });
+}
+redirectHighlights();
+addEventListener('hashchange', redirectHighlights);
+addEventListener('loader:done', () => {
+  if (location.hash === '#about') document.getElementById('about').scrollIntoView({ behavior: 'instant' });
+});

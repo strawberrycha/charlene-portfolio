@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — Highlights
+  - [x] Move About ahead of Tech Stack and Projects, and redirect the old hash.
   - [x] Verify all 12 target widths in both themes, keyboard navigation, reduced motion and the no-JavaScript fallback.
   - [x] Add the 2D lanyard and transparent uniform portrait on a blush surface.
   - [ ] TODO: Review the ID portrait for likeness and hair edges.

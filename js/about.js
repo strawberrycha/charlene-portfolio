@@ -1,4 +1,4 @@
-const section = document.querySelector('#highlights');
+const section = document.querySelector('#about');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const cards = section.querySelectorAll('.about-stat');
 

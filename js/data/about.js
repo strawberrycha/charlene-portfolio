@@ -53,7 +53,7 @@ export const about = {
       }
     ]
   },
-  heading: '04 / About Me & Career Highlights',
+  heading: '02 / About Me & Career Highlights',
   // TODO: Confirm the project and deployment counts, and supply the certification count.
   highlights: [
     { value: '4th Yr', title: 'BSIT Student', subtitle: 'Bicol University Polangui, graduating July 2027' },
