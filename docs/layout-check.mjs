@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { checkAbout, checkStickyAbout } from './about-check.mjs';
+import { checkAbout, checkAboutInteractions } from './about-check.mjs';
 import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
@@ -35,7 +35,7 @@ try {
       await aboutPage.locator('.loader').waitFor({ state: 'detached' });
       await aboutPage.evaluate(() => document.fonts.ready);
       await checkAbout(aboutPage, [[768, 900], [820, 900], [1024, 768], [1280, 800], [1366, 650], [1536, 730], [1920, 970]], theme, output);
-      await checkStickyAbout(aboutPage, output, theme);
+      await checkAboutInteractions(aboutPage, output, theme);
       await aboutPage.close();
     }
   } else {
@@ -117,7 +117,7 @@ try {
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.activeElement.id === 'about');
     console.log('About ' + theme + ' keyboard Quick Jump and destination focus PASS');
-    await checkStickyAbout(page, output, theme);
+    await checkAboutInteractions(page, output, theme);
     await page.close();
   }
   const staticPage = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });

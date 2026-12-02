@@ -298,7 +298,7 @@
 .about-intro__copy { max-width: 62ch; margin: clamp(24px, 3vw, 32px) auto 0; color: var(--muted); text-wrap: pretty; }
 .about-intro__copy p { margin: 0; }
 .about-intro__copy p + p { margin-top: 20px; }
-.hl { color: inherit; background: linear-gradient(179.4deg, transparent 18%, color-mix(in srgb, var(--accent-soft) 35%, transparent) 22% 89%, transparent 93%) 0 100% / 100% 100% no-repeat; }
+.hl { color: inherit; background: linear-gradient(179.4deg, transparent 18%, color-mix(in srgb, var(--accent-soft) var(--about-marker-strength), transparent) 22% 89%, transparent 93%) 0 100% / 100% 100% no-repeat; }
 .about-stickers { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-8); padding: 0; margin: var(--space-24) 0 0; list-style: none; }
 .about-stickers li { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border: 1px solid var(--stroke); border-radius: 999px; background: var(--surface); color: var(--text); font: .75rem/1.5 var(--font-mono); }
 .about-stickers svg { width: 17px; fill: none; stroke: var(--accent-text); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -331,7 +331,7 @@
 .about-ripple { border: 1px solid currentColor; border-radius: 50%; width: 80px; height: 80px; margin: -40px; }
 
 @font-face { font-family: Caveat; src: url("../assets/fonts/Caveat/caveat-latin-500-600.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
-.about-figure figcaption { font-family: Caveat, var(--font-display); font-style: normal; font-weight: 600; }
+.about-figure figcaption, .about-id__back .about-id__motto { font-family: Caveat, var(--font-display); font-style: normal; font-weight: 600; }
 .about-gaming { font-family: Caveat, var(--font-display); font-style: normal; font-weight: 500; font-size: 1.25rem; }
 
 .about-subcard { position: relative; padding-top: 66px; }

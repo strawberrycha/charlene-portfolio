@@ -21,6 +21,7 @@ html[data-theme="light"] {
   --on-accent: #2A1119;
   --disc: #542B40;
   --accent-soft: #F29BB9;
+  --about-marker-strength: 35%;
   --accent: #E8336F;
   --accent-deep: #C8165A;
   --accent-gradient-start: #BF1257;
@@ -65,6 +66,7 @@ html[data-theme="dark"] {
   --shadow-color: color-mix(in srgb, var(--on-accent) 24%, transparent);
   --on-accent: #0B0508;
   --accent-soft: #FFB3CB;
+  --about-marker-strength: 14%;
   --accent: #FF5C93;
   --accent-deep: #E8336F;
   --accent-gradient: linear-gradient(110deg, var(--accent-soft), var(--accent));

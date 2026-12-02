@@ -186,7 +186,8 @@ function edge(fraction, right, width) {
     const x = right ? silhouette.width - 1 - offset : offset;
     if (silhouette.data[(y * silhouette.width + x) * 4 + 3] >= 180) {
       const inset = fraction <= .30 ? 0 : 6;
-      return x / silhouette.width * width + (right ? -inset : inset);
+      const anchor = x / silhouette.width * width + (right ? -inset : inset);
+      return fraction <= .30 ? (right ? Math.max(anchor, width * .625) : Math.min(anchor, width * .395)) : anchor;
     }
   }
   return width * fallback;

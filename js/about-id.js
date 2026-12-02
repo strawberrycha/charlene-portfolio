@@ -54,7 +54,7 @@ new IntersectionObserver(([entry]) => {
     { transform: 'translateY(9px)', offset: .66 },
     { transform: 'translateY(0)' }
   ], { duration: 720, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-}, { threshold: .35 }).observe(badge.closest('.about-education__main').parentElement);
+}, { threshold: .35 }).observe(badge.closest('.about-education'));
 supported.addEventListener('change', sync);
 document.addEventListener('visibilitychange', sync);
 

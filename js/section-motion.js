@@ -56,4 +56,5 @@ function update() {
 function schedule() { frame ??= requestAnimationFrame(update); }
 addEventListener('scroll', schedule, { passive: true });
 addEventListener('resize', schedule, { passive: true });
+document.addEventListener('focusin', schedule);
 exits.addEventListener('change', schedule);

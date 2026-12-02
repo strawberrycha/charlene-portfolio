@@ -124,4 +124,7 @@ history.scrollRestoration = 'manual';
 document.addEventListener('loader:done', () => {
   history.replaceState(history.state, '', location.pathname + location.search);
   scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  requestAnimationFrame(() => {
+    if (!location.hash) scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  });
 });

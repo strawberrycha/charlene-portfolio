@@ -50,7 +50,7 @@ try {
       await aboutPage.goto('http://127.0.0.1:' + server.address().port);
       await aboutPage.locator('.loader').waitFor({ state: 'detached' });
       await aboutPage.evaluate(() => document.fonts.ready);
-      await checkAbout(aboutPage, [[320, 640], [360, 800], [390, 844], [430, 932], [600, 900]], theme, output);
+      await checkAbout(aboutPage, [[320, 640], [360, 800], [390, 844], [430, 932], [600, 900], [768, 900]], theme, output);
 
       await aboutPage.close();
     }
@@ -122,7 +122,7 @@ try {
       assert.equal(await page.locator('[data-motion-toggle]').isVisible(), true);
       console.log(theme, width, 'tablet overflow and controls PASS');
     }
-    await checkAbout(page, [[320, 640], [360, 800], [390, 844], [430, 932], [600, 900]], theme, output);
+    await checkAbout(page, [[320, 640], [360, 800], [390, 844], [430, 932], [600, 900], [768, 900]], theme, output);
     await page.close();
   }
   if (output) await writeFile(resolve(output, 'mobile-results.json'), JSON.stringify(results, null, 2));

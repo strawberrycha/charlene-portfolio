@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 const names = ['Home', 'About', 'Tech Stack', 'Projects', 'Gallery', 'Credentials'];
 const ids = ['home', 'about', 'tech-stack', 'projects', 'gallery', 'credentials'];
-const anchors = [[.46, .10], [.52, .52], [.60, .86], [.60, .24], [.74, .40], [.50, .70]];
+const anchors = [.10, .52, .86, .24, .40, .70];
 const shotStyle = ' .site-nav, .keyboard-launcher, .keyboard-status, .keyboard-skip, .site-skip, .back-to-top, .hero__playback, .scroll-progress { visibility: hidden; }';
 
 async function shot(target, output, name, style = shotStyle) {
@@ -13,6 +13,23 @@ async function shot(target, output, name, style = shotStyle) {
 export async function checkAbout(page, sizes, theme, output) {
   const section = page.locator('#about');
   const nav = page.locator('.site-nav__links');
+  assert.deepEqual(await page.locator('.section-break span').allTextContents(), ['01 · ABOUT', '02 · TECH STACK', '03 · PROJECTS', '04 · GALLERY', '05 · CREDENTIALS']);
+  const { about } = await import('../js/data/about.js');
+  assert.equal((await section.locator('.about-intro__copy p').allTextContents()).join(' '), about.intro[2]);
+  assert.equal(await section.locator('mark.hl').count(), 4);
+  assert.equal(await section.locator('.about-stickers li').count(), 4);
+  assert.equal(await section.locator('.about-trait-icon').count(), 4);
+  assert.equal(await section.locator('.about-id__pin').count(), 1);
+  assert.equal(await section.getByText('BICOL UNIVERSITY POLANGUI', { exact: true }).count(), 1);
+  assert.doesNotMatch(await section.textContent(), /Next: Tech Stack|See Projects|View Resume/);
+  for (const selector of ['meta[name=description]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+    assert.equal(await page.locator(selector).getAttribute('content'), 'Portfolio of Charlene Mae Tibor Adille, a BSIT student at Bicol University Polangui learning IT by building it.');
+  }
+  await page.evaluate(() => document.fonts.load('600 20px Caveat'));
+  assert.equal(await page.evaluate(() => document.fonts.check('600 20px Caveat')), true);
+  assert.match(await section.locator('figcaption').evaluate(node => getComputedStyle(node).fontFamily), /^Caveat/);
+  assert.equal(await section.locator('.about-gaming').textContent(), about.gaming);
+  assert.match(await section.locator('.about-callouts li').nth(3).textContent(), /I\u00a0edit.*I\u00a0cover/);
   assert.deepEqual(await nav.locator('[data-nav-section] .site-nav__label').allTextContents(), names);
   assert.deepEqual(await nav.locator('[data-nav-section] .site-nav__index').allTextContents(), ['', '01', '02', '03', '04', '05']);
   assert.match(await nav.locator('[data-resume-open]').first().textContent(), /Resume/i);
@@ -46,6 +63,17 @@ export async function checkAbout(page, sizes, theme, output) {
       const board = box(node.querySelector('.about-profile'));
       const figure = box(node.querySelector('.about-profile__photo'));
       if (document.scrollingElement.scrollWidth > innerWidth) issues.push('horizontal overflow');
+      const headline = box(node.querySelector('#about-heading'));
+      const copy = box(node.querySelector('.about-intro__copy'));
+      const motto = box(node.querySelector('figcaption'));
+      const gaming = box(node.querySelector('.about-gaming'));
+      if (Math.abs((gaming.left + gaming.right - figure.left - figure.right) / 2) > 8 || gaming.top < motto.bottom) issues.push('caption position');
+      if (width >= 1024 && parseFloat(getComputedStyle(node).paddingTop) < 96) issues.push('section padding');
+      for (const sticker of all('.about-stickers li')) {
+        const chip = box(sticker);
+        if (width >= 1024 ? Math.max(headline.left - chip.right, chip.left - headline.right) < 24 : chip.top < copy.bottom) issues.push('sticker clearance');
+      }
+      if (all('.about-trait-icon path').some(path => Number.parseFloat(getComputedStyle(path).strokeDashoffset) !== 0)) issues.push('trait icon');
       const notes = all('.about-callouts li');
       if (notes.length !== 6) issues.push('note count');
       notes.forEach((note, index) => {
@@ -75,9 +103,16 @@ export async function checkAbout(page, sizes, theme, output) {
           const path = all('.about-connectors path')[index];
           const start = path.getPointAtLength(0);
           const end = path.getPointAtLength(path.getTotalLength());
-          const [x, y] = anchors[index];
+          const y = anchors[index];
           if (Math.hypot(start.x - edge + board.left, start.y - bounds.top - bounds.height / 2 + board.top) > 12) issues.push('start ' + index);
-          if (Math.hypot(end.x - figure.left - figure.width * x + board.left, end.y - figure.top - figure.height * y + board.top) > 4) issues.push('end ' + index);
+          if (Math.abs(end.y - figure.top - figure.height * y + board.top) > 4) issues.push('end ' + index);
+          if (getComputedStyle(all('.about-connectors circle')[index]).fill !== 'none') issues.push('marker is filled ' + index);
+          for (let step = 0; step <= 100; step++) {
+            const point = path.getPointAtLength(path.getTotalLength() * step / 100);
+            const x = (point.x + board.left - figure.left) / figure.width;
+            const y = (point.y + board.top - figure.top) / figure.height;
+            if (x >= .40 && x <= .62 && y >= .14 && y <= .30) issues.push('face ' + index);
+          }
         }
       });
       if ([1280, 1920].includes(width)) {
@@ -85,6 +120,13 @@ export async function checkAbout(page, sizes, theme, output) {
           const length = path.getTotalLength();
           return Array.from({ length: 41 }, (_, index) => path.getPointAtLength(length * index / 40));
         });
+        const doodles = all('.about-doodle');
+        for (const doodle of doodles) {
+          const bounds = box(doodle);
+          if (getComputedStyle(doodle).visibility === 'hidden') { issues.push('hidden doodle'); continue; }
+          if (paths.flat().some(point => point.x >= bounds.left - board.left - 12 && point.x <= bounds.right - board.left + 12 &&
+            point.y >= bounds.top - board.top - 12 && point.y <= bounds.bottom - board.top + 12)) issues.push('doodle clearance');
+        }
         const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
         paths.forEach((path, i) => paths.slice(i + 1).forEach((other, j) => {
           const overlap = path.slice(1).some((b, k) => other.slice(1).some((d, l) => {
@@ -101,12 +143,16 @@ export async function checkAbout(page, sizes, theme, output) {
       return issues;
     }, { width, anchors });
     assert.deepEqual(errors, [], theme + ' ' + width + ' About checks');
+    assert.equal(await board.evaluate(node => {
+      node.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      return node.querySelectorAll('.about-particle, .about-ripple').length;
+    }), 0);
     console.log('About ' + theme + ' ' + width + '×' + height + ' PASS');
 
     if (width === 1920 || (theme === 'dark' && [360, 320].includes(width))) {
       await section.locator('img').evaluateAll(images => Promise.all(images.map(img => { img.loading = "eager"; return img.decode(); })));
       const key = theme + '-' + width + 'x' + height;
-      for (const [selector, label] of [['.about-profile','photo'], ['.about-education__main','education'], ['.about-id','id-front']]) {
+      for (const [selector, label] of [['.about-intro','intro'], ['.about-profile','photo'], ['.about-education__main','education'], ['.about-id','id-front']]) {
         await shot(section.locator(selector), output, key + '-' + label);
       }
       const middle = section.locator('.about-block').nth(2);
@@ -120,6 +166,8 @@ export async function checkAbout(page, sizes, theme, output) {
       await page.keyboard.press('Space');
       assert.equal(await flip.getAttribute('aria-pressed'), 'false');
       if (width === 1920) {
+        await page.locator('.section-break').first().evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+        await shot(page, output, key + '-divider', '');
         await section.evaluate(node => node.scrollIntoView({ block: 'start', behavior: 'instant' }));
         await shot(page, output, key + '-intro-and-nav', shotStyle.replace('.site-nav, ', ''));
         await page.setViewportSize({ width: 900, height });
@@ -151,7 +199,7 @@ export async function checkAbout(page, sizes, theme, output) {
   }
 }
 
-export async function checkStickyAbout(page, output, theme) {
+export async function checkAboutInteractions(page, output, theme) {
   await page.setViewportSize({ width: 1920, height: 970 });
   for (const [index, id] of ids.entries()) {
     await page.keyboard.press('Alt+' + index);
@@ -162,17 +210,58 @@ export async function checkStickyAbout(page, output, theme) {
   await page.waitForFunction(() => scrollY === 0 && !location.hash);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => document.querySelector('#about').classList.contains('section-motion-pending'));
-  assert.equal(await page.locator('#about').evaluate(node => getComputedStyle(node).opacity), '0');
+  await page.waitForFunction(() => document.querySelector('.about-intro').classList.contains('section-motion-pending'));
+  assert.equal(await page.locator('.about-intro').evaluate(node => getComputedStyle(node).opacity), '0');
   await page.locator('.loader').waitFor({ state: 'detached' });
-  await page.locator('#about').evaluate(node => node.scrollIntoView({ behavior: 'instant' }));
+  await page.locator('.about-intro').evaluate(node => node.scrollIntoView({ behavior: 'instant' }));
   await page.waitForFunction(() => {
-    const style = getComputedStyle(document.querySelector('#about'));
+    const style = getComputedStyle(document.querySelector('.about-intro'));
     return style.opacity === '1' && style.transform === 'none' && style.filter === 'none';
   });
+  const highlight = page.locator('.about-stat').first();
+  await highlight.scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => {
+    const node = document.querySelector('.about-stat');
+    return !node.classList.contains('section-motion-pending') && !node.getAnimations().length;
+  });
+  await highlight.evaluate(node => {
+    const nav = document.querySelector('.site-nav').getBoundingClientRect();
+    scrollBy({ top: node.getBoundingClientRect().bottom - nav.bottom - 40, behavior: 'instant' });
+  });
+  await page.waitForFunction(() => {
+    const style = getComputedStyle(document.querySelector('.about-stat'));
+    return Number(style.opacity) < 1 && style.filter.includes('blur');
+  });
+  await shot(page, output, theme + '-card-exit', '');
+  const board = page.locator('.about-profile');
+  await board.scrollIntoViewIfNeeded();
+  const portrait = board.locator('.about-profile__photo');
+  await portrait.click({ force: true });
+  assert.ok(await board.locator('.about-particle').count() >= 6);
+  assert.ok(await board.locator('.about-ripple').count() >= 1);
+  assert.ok(await board.locator('.about-particle-layer > *').count() <= 40);
+  await shot(board, output, theme + '-photo-burst');
+  await board.locator('.about-particle-layer > *').first().waitFor({ state: 'detached', timeout: 2000 });
   const stack = page.getByRole('group', { name: 'Education', exact: true });
   const chips = page.getByRole('group', { name: 'Education levels' }).getByRole('button');
+  await page.locator('.about-education').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const id = page.locator('.about-id');
+  await page.waitForFunction(() => document.querySelector('.about-id').getAnimations().some(
+    animation => animation.effect.getKeyframes()[0]?.transform === 'translateY(-140px)'
+  ), null, { timeout: 1500 }).catch(() => {});
+  const paused = await id.evaluate(node => {
+    const drop = node.getAnimations().find(animation => animation.effect.getKeyframes()[0]?.transform === 'translateY(-140px)');
+    if (!drop) return false;
+    drop.pause();
+    drop.currentTime = 190;
+    return true;
+  });
+  if (paused) {
+    await shot(page, output, theme + '-id-mid-entrance', '');
+    await id.evaluate(node => node.getAnimations().forEach(animation => { if (animation.playState === 'paused') animation.play(); }));
+  }
   await stack.scrollIntoViewIfNeeded();
+  assert.ok(await stack.evaluate(node => Math.abs(node.offsetHeight - Math.max(...[...node.children].map(card => card.offsetHeight))) <= 40 && node.nextElementSibling.getBoundingClientRect().top - node.getBoundingClientRect().bottom <= 24));
   const wheel = delta => stack.evaluate((node, deltaY) =>
     node.dispatchEvent(new WheelEvent('wheel', { deltaY, cancelable: true, bubbles: true })), delta);
   assert.equal(await wheel(-100), true);
@@ -192,7 +281,9 @@ export async function checkStickyAbout(page, output, theme) {
   await page.waitForFunction(() => {
     const cards = [...document.querySelectorAll('.about-education__card')];
     const tops = cards.map(card => card.getBoundingClientRect().top);
-    return tops.every((top, i) => !i || Math.abs(top - tops[i-1] - 24) <= 2);
+    const shade = Number(getComputedStyle(cards[0], '::after').opacity);
+    const scale = new DOMMatrix(getComputedStyle(cards[0]).transform).a;
+    return shade > 0 && scale < 1 && tops.every((top, i) => !i || Math.abs(top - tops[i-1] - 24) <= 2);
   });
   const [scale, shade] = await page.locator('#education-1').evaluate(card => [
     new DOMMatrix(getComputedStyle(card).transform).a, Number(getComputedStyle(card, '::after').opacity)
@@ -204,18 +295,25 @@ export async function checkStickyAbout(page, output, theme) {
   const box = await flip.boundingBox();
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
-  await page.mouse.move(x, y);
-  await page.mouse.down();
-  await page.mouse.move(x + 85, y, { steps: 8 });
-  await page.waitForFunction(() => {
-    const card = document.querySelector('.about-id__swing');
-    return Math.abs(new DOMMatrix(getComputedStyle(card).transform).b) > .08;
-  }, null, { timeout: 3000 });
-  await page.mouse.up();
-  assert.equal(await flip.getAttribute('aria-pressed'), 'false');
-  await page.waitForFunction(() => {
-    const card = document.querySelector('.about-id__swing');
-    return Math.abs(new DOMMatrix(getComputedStyle(card).transform).b) < .025;
-  }, null, { timeout: 3000 });
+  const pivot = await page.locator('.about-id__ring').boundingBox();
+  const pivotX = pivot.x + pivot.width / 2;
+  for (const direction of [1, -1]) {
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(pivotX + direction * 120, y, { steps: 8 });
+    const center = await page.locator('.about-id__swing').evaluate(node => {
+      const rect = node.getBoundingClientRect();
+      return rect.left + rect.width / 2;
+    });
+    assert.ok((center - pivotX) * direction > 5, 'ID follows pointer direction');
+    await page.mouse.up();
+    assert.equal(await flip.getAttribute('aria-pressed'), 'false');
+    await page.waitForFunction(() => {
+      const style = getComputedStyle(document.querySelector('.about-id__swing'));
+      return Math.abs(new DOMMatrix(style.transform).b) < .052;
+    }, null, { timeout: 2000 });
+  }
+  await page.mouse.click(x, y);
+  assert.equal(await flip.getAttribute('aria-pressed'), 'true');
   console.log('About ' + theme + ' section reveal, keyboard order, wheel limits, 24px box offsets and ID spring drag PASS');
 }

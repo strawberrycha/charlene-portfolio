@@ -139,6 +139,8 @@ On phones, the Hush spotlight follows a held touch and releases on lift or scrol
 
 About is section 01. The numbered blocks share a mono eyebrow, italic heading, and muted description. The highlight links use the existing navigation and can also be traversed with arrow keys. At 320 px the highlight cards use one column so the complete copy fits.
 
-The photo board uses the unfiltered portrait with a torn-edge mask, a separate pencil outline and a tinted hatch. The notes wrap in balanced lines. The desktop connectors are recalculated from the six note and portrait bounds. Below 768 px the portrait and numbered notes use one column. The motto uses Instrument Serif italic until Caveat can be bundled.
+The photo board uses the unfiltered portrait with a torn-edge mask, a separate pencil outline and a tinted hatch. The notes wrap in balanced lines. The desktop connectors are recalculated from the six note and portrait bounds. Below 768 px the portrait and numbered notes use one column. The motto and centered gaming caption use the bundled Latin Caveat variable font. Silhouette-derived connector rings stay beside the portrait. The mobile layout keeps the caption below the notes.
 
 Education uses a layered box for fine pointers with motion enabled. Wheel input changes one card per gesture and passes through to the page at either end. Touch layouts use the native 24 px sticky offsets. Reduced motion restores the natural document list and shows all connector lines immediately. The ID button supports native keyboard and touch activation. Its reduced-motion state switches sides immediately, and the animated swing stays within the available viewport clearance.
+
+About uses a lighter marker tint in dark mode to retain at least 5:1 resting contrast with the existing muted text. The glow dividers and per-element exit are independent of the education wheel box.
