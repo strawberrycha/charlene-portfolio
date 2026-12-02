@@ -1,0 +1,152 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { extname, resolve, sep } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const { chromium } = await import(process.env.PLAYWRIGHT_MODULE
+  ? pathToFileURL(resolve(process.env.PLAYWRIGHT_MODULE)).href : 'playwright');
+const root = fileURLToPath(new URL('../', import.meta.url));
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+const server = createServer(async (request, response) => {
+  const pathname = new URL(request.url, 'http://localhost').pathname;
+  const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
+  if (!file.startsWith(resolve(root) + sep)) { response.writeHead(404).end(); return; }
+  try {
+    const content = await readFile(file);
+    response.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' }).end(content);
+  } catch {
+    response.writeHead(404).end();
+  }
+});
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const output = process.env.LAYOUT_OUTPUT;
+if (output) await mkdir(output, { recursive: true });
+let browser;
+const dimensions = [[320,640], [360,700], [360,800], [375,667], [390,844], [412,915], [430,932], [667,375], [800,360]];
+const url = 'http://127.0.0.1:' + server.address().port;
+const results = [];
+
+async function open(theme, width, height, reducedMotion = 'reduce') {
+  const page = await browser.newPage({
+    viewport: { width, height }, colorScheme: theme, reducedMotion, isMobile: true, hasTouch: true, deviceScaleFactor: 3
+  });
+  await page.goto(url);
+  await page.locator('.loader').waitFor({ state: 'detached' });
+  await page.evaluate(() => document.fonts.ready);
+  return page;
+}
+
+async function capture(page, name) {
+  if (output) await page.screenshot({ path: resolve(output, name + '.png'), scale: 'css' });
+}
+
+try {
+  browser = await chromium.launch({ channel: 'chrome', headless: true });
+  for (const theme of ['dark', 'light']) {
+    const page = await open(theme, ...dimensions[0]);
+    for (const [width, height] of dimensions) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(280);
+      const result = await page.evaluate(({ width, height }) => {
+        const selectors = ['.site-nav', '.hero__eyebrow', '#hero-title', '.portrait__stage', '.portrait__caption',
+          '.hero__name', '.hero__role', '.hero__actions .btn', '.hero__contact-methods .hero-email',
+          '.hero__socials', '.hero__scroll', '.hero__playback'];
+        const boxes = selectors.flatMap(selector => [...document.querySelectorAll(selector)]
+          .filter(node => node.checkVisibility()).map(node => ({ selector, rect: node.getBoundingClientRect() })));
+        const errors = [];
+        const name = document.querySelector('.hero__name');
+        const range = document.createRange();
+        range.selectNodeContents(name);
+        if (range.getClientRects().length !== 1 || name.scrollWidth > name.clientWidth) errors.push('name clipped or wrapped');
+        if (document.scrollingElement.scrollWidth > innerWidth) errors.push('horizontal overflow');
+        const scroll = boxes.find(box => box.selector === '.hero__scroll')?.rect;
+        if (height >= 700 && width < height && (!scroll || scroll.bottom > height + .5)) errors.push('scroll cue below the first screen');
+        for (const [index, a] of boxes.entries()) {
+          if (a.rect.right > width + .5 || a.rect.left < -.5) errors.push(a.selector + ' overflows');
+          for (const b of boxes.slice(index + 1)) {
+            const horizontal = Math.min(a.rect.right, b.rect.right) - Math.max(a.rect.left, b.rect.left);
+            const vertical = Math.min(a.rect.bottom, b.rect.bottom) - Math.max(a.rect.top, b.rect.top);
+            if (horizontal > .5 && vertical > .5) errors.push(a.selector + ' overlaps ' + b.selector);
+          }
+        }
+        for (const target of document.querySelectorAll('[data-theme-toggle], [data-menu-toggle], .hero__actions .btn, .hero__contact-methods button, .hero__socials a, .hero__socials button, .hero__scroll, [data-music]')) {
+          if (target.checkVisibility() && target.getBoundingClientRect().height < 43.9) errors.push('short control ' + (target.textContent.trim() || target.getAttribute('aria-label')));
+        }
+        for (const target of document.querySelectorAll('.hero__motion-controls button, .keyboard-launcher, .keyboard-status, [data-quick-jump], [data-drawer-command]')) {
+          if (target.checkVisibility()) errors.push('visible phone-only exclusion ' + target.textContent.trim());
+        }
+        return { errors, scrollBottom: Math.round(scroll?.bottom ?? 0), portrait: Math.round(document.querySelector('.portrait__stage').getBoundingClientRect().height) };
+      }, { width, height });
+      results.push({ theme, width, height, ...result });
+      console.log(theme, width + '×' + height, JSON.stringify(result));
+      if (theme === 'dark' || (width === 360 && height === 800)) await capture(page, theme + '-' + width + 'x' + height);
+    }
+    for (const width of [768, 820]) {
+      await page.setViewportSize({ width, height: 1024 });
+      await page.waitForTimeout(160);
+      assert.equal(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth), true);
+      assert.equal(await page.locator('[data-motion-toggle]').isVisible(), true);
+      console.log(theme, width, 'tablet overflow and controls PASS');
+    }
+    await page.close();
+  }
+  if (output) await writeFile(resolve(output, 'mobile-results.json'), JSON.stringify(results, null, 2));
+  assert.equal(results.filter(result => result.errors.length).length, 0, 'One or more phone layouts failed');
+  const page = await open('dark', 360, 800, 'no-preference');
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.locator('[data-menu-toggle]').tap();
+  await page.locator('.site-drawer[open]').waitFor();
+  await page.waitForTimeout(450);
+  await capture(page, 'drawer-open');
+  assert.equal(await page.locator('[data-drawer-command]').isVisible(), false);
+  await page.locator('[data-menu-toggle]').tap();
+  await page.locator('.site-drawer[open]').waitFor({ state: 'hidden' });
+
+  for (const [selector, value] of [
+    ['.hero-email:not(.hero-phone) button', 'charlenemaetiboradille@gmail.com'],
+    ['.hero-phone button', '+63 967 207 0201']
+  ]) {
+    await page.locator(selector).tap();
+    await page.waitForFunction(value => navigator.clipboard.readText().then(text => text === value), value);
+  }
+
+  const client = await page.context().newCDPSession(page);
+  const portrait = page.locator('.portrait__stage');
+  const bounds = await portrait.boundingBox();
+  const canvas = portrait.locator('canvas');
+  const before = await canvas.evaluate(node => node.toDataURL());
+  const point = { x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 };
+  await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [point] });
+  await page.waitForFunction(before => document.querySelector('.portrait__canvas').toDataURL() !== before, before);
+  await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForFunction(before => document.querySelector('.portrait__canvas').toDataURL() === before, before);
+
+  await page.locator('[data-music]').tap();
+  await page.waitForFunction(() => document.querySelector('[data-music]').getAttribute('aria-pressed') === 'true');
+  await page.waitForTimeout(300);
+  await capture(page, 'music-playing');
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.evaluate(() => window.scrollTo({top: 0, behavior: 'instant'}));
+  for (const theme of ['light','dark']) {
+    await page.locator('[data-theme-toggle]').tap();
+    await page.waitForFunction(theme => document.documentElement.dataset.theme === theme, theme);
+    const toast = page.locator('#theme-toast');
+    await toast.locator('[data-theme-toast-label]').waitFor();
+    const nav = await page.locator('.site-nav').boundingBox();
+    const eyebrow = await page.locator('.hero__eyebrow').boundingBox();
+    const notice = await toast.evaluate(node => ({ top: Number.parseFloat(getComputedStyle(node).top), height: node.offsetHeight }));
+    assert.ok(Math.abs(notice.top - nav.y - nav.height - 10) <= 1, 'Phone notification gap');
+    assert.ok(notice.top + notice.height <= eyebrow.y + 1, JSON.stringify({theme, nav, eyebrow, notice, scrollY: await page.evaluate(() => scrollY)}));
+  }
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = '200%'; });
+  assert.equal(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth), true, '200% text resize reflow');
+  await page.close();
+  console.log('Phone drawer, contact copying, temporary Hush spotlight, music, and both theme notifications PASS');
+} finally {
+  await browser?.close();
+  server.closeAllConnections();
+  await new Promise(resolve => server.close(resolve));
+}

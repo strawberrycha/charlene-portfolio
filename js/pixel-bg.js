@@ -1,4 +1,4 @@
-import { finePointer } from './input-mode.js';
+import { finePointer, phoneHome } from './input-mode.js';
 
 const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%+=<>/?';
 const fontSize = 18;
@@ -104,12 +104,12 @@ export function startGlyphBackground(hero) {
     const style = getComputedStyle(hero);
     const bounds = canvas.getBoundingClientRect();
     if (!bounds.width || !bounds.height) return;
-    font = `${fontSize}px ${style.getPropertyValue('--font-mono').trim()}`;
-    const ratio = Math.min(devicePixelRatio || 1, coarse.matches ? 1.5 : 2);
+    font = `${phoneHome.matches ? 20 : fontSize}px ${style.getPropertyValue('--font-mono').trim()}`;
+    const ratio = Math.min(devicePixelRatio || 1, coarse.matches || phoneHome.matches ? 1.5 : 2);
     const width = canvas.clientWidth || bounds.width;
     const height = canvas.clientHeight || bounds.height;
-    const tileW = Math.ceil((coarse.matches ? 15 : fontSize * 0.6) * ratio);
-    const tileH = Math.ceil((coarse.matches ? 22 : 19) * ratio);
+    const tileW = Math.ceil((phoneHome.matches ? 17 : coarse.matches ? 15 : fontSize * 0.6) * ratio);
+    const tileH = Math.ceil((phoneHome.matches ? 24 : coarse.matches ? 22 : 19) * ratio);
     const stepX = tileW / ratio;
     const stepY = tileH / ratio;
     const columns = Math.ceil(width / stepX);

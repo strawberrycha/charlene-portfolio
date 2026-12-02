@@ -13,13 +13,14 @@ let keyboard = false;
 let firstTab = true;
 
 function syncInput() {
-  [launcher, skip].forEach(element => { element.hidden = !finePointer.matches; });
-  if (!finePointer.matches) {
+  [launcher, skip].forEach(element => { element.hidden = phoneHome.matches || !finePointer.matches; });
+  if (phoneHome.matches || !finePointer.matches) {
     status.hidden = true;
     if (help.open) help.close();
   }
 }
 finePointer.addEventListener('change', syncInput);
+phoneHome.addEventListener('change', syncInput);
 syncInput();
 
 function currentIndex() {

@@ -128,3 +128,9 @@ Use the shared pill button for future actions. Its solid, surface, outline and t
 ## Home layout rhythm
 
 Keep the desktop hero in a column with the portrait as its only elastic item. Put the plain 44 px scroll cue after the social links. Use 8 px between eyebrow, headline and portrait, and between name and role. Overlap the name with the transparent portrait fade by up to 16 px. At full height, allow 24 px before the actions and scroll cue and 16 px around the contact row. Reduce those gaps on short screens. Keep the primary action solid, the Resume action on the graphite button tokens, and the contact action on its theme-aware outline face.
+
+## Phone Home
+
+At 767 px and below, use a centered flex stack with a square portrait row that can grow into available space. The flanking captions move below the portrait under 340 px. Use a two-column action grid with the contact action spanning both columns. Stack both contact pills, put the social links on one row, and keep the plain scroll cue in flow. The compact landscape layout scrolls naturally.
+
+On phones, the Hush spotlight follows a held touch and releases on lift or scroll. Hide the two animation controls, Keyboard Nav, its HUD and Quick Jump. Keep the bottom-right music dock icon-only, reserve a 44 px playback target and allow the final content to scroll above it. Use 20 px glyphs and cap phone canvas density at 1.5 device pixels per CSS pixel.

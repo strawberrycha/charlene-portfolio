@@ -130,6 +130,8 @@
   - [x] Build the 767 px phone stack while preserving the desktop hero.
   - [x] Flank the portrait on phones, use a press-and-release Hush reveal, and arrange the actions and contact rows.
   - [x] Simplify phone controls and give the unlabeled music dock a safe-area position and 44 px play target.
+  - [x] Reduce phone glyph work and allow short landscape viewports to scroll naturally.
+  - [x] Verify nine phone sizes in both themes, tablet and desktop regression, 200% text-size reflow, and phone touch interactions.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

@@ -113,13 +113,14 @@ function move(direction) {
 
 const quickJump = document.querySelector('[data-quick-jump]');
 function syncInput() {
-  quickJump.hidden = !finePointer.matches;
+  quickJump.hidden = phoneHome.matches || !finePointer.matches;
   document.querySelectorAll('[data-keyboard-item], [data-keyboard-separator]').forEach(element => {
-    element.hidden = !finePointer.matches;
+    element.hidden = phoneHome.matches || !finePointer.matches;
   });
-  if (!finePointer.matches && dialog.open) dialog.close();
+  if ((phoneHome.matches || !finePointer.matches) && dialog.open) dialog.close();
 }
 finePointer.addEventListener('change', syncInput);
+phoneHome.addEventListener('change', syncInput);
 syncInput();
 quickJump.addEventListener('click', () => openCommandPalette());
 dialog.querySelector('[data-command-close]').addEventListener('click', () => dialog.close());
