@@ -10,6 +10,12 @@ export const about = {
       ['PR officer and peer counselor:', ' I like working with people.']
     ]
   },
+  id: {
+    name: 'CHARLENE MAE T. ADILLE',
+    program: 'BSIT · BICOL UNIVERSITY POLANGUI',
+    year: 'CLASS OF 2027',
+    alt: 'Charlene in her Bicol University uniform',
+  },
   education: {
     range: '2017 — 2027',
     entries: [

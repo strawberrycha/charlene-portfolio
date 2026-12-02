@@ -36,6 +36,30 @@ ${callouts(about.photo.captions.slice(0, 3), 'left', 0)}
 ${callouts(about.photo.captions.slice(3), 'right', 3)}
         </div>`);
 
+const logo = (await readFile(new URL('../assets/brand/logo.svg', import.meta.url), 'utf8')).trim()
+  .replace('<svg ', '<svg aria-hidden="true" focusable="false" ')
+  .replaceAll('#FF5C93', 'var(--logo-berry)')
+  .replaceAll('#798836', 'var(--logo-leaf)')
+  .replaceAll('#FFF5E8', 'var(--logo-seed)');
+const badge = `
+          <div class="about-id">
+            <div class="about-id__hanger" aria-hidden="true">
+              <span class="about-id__strap"></span><span class="about-id__clip"></span>
+            </div>
+            <div class="about-id__card">
+              <span class="about-id__slot" aria-hidden="true"></span>
+              ${logo}
+              <picture>
+                <source srcset="./assets/images/cha-uniform-id.webp" type="image/webp">
+                <img src="./assets/images/cha-uniform-id.png" width="480" height="644" loading="lazy" decoding="async" alt="${escape(about.id.alt)}">
+              </picture>
+              <p><strong>${escape(about.id.name)}</strong></p>
+              <p>${escape(about.id.program)}</p>
+              <p>${escape(about.id.year)}</p>
+              <span class="about-id__barcode" aria-hidden="true"></span>
+            </div>
+          </div>`;
+
 const education = about.education.entries;
 const graduationCap = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21.4 10.9a1 1 0 0 0 0-1.8l-8.6-3.9a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0zM22 10v6M6 12.5V17a6 3 0 0 0 12 0v-4.5"/></svg>';
 
@@ -63,8 +87,8 @@ ${education.map(({ level, school, years, title, details }, i) => `              
               </li>`).join('\n')}
             </ol>
           </div>
-          EDU_SIDEBAR
-        </div>`.replace('          EDU_SIDEBAR', ''));
+${badge}
+        </div>`);
 
 // Additional panels are generated from the same data so their content is available without JavaScript.
 const page = await readFile(index, 'utf8');

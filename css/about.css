@@ -85,3 +85,41 @@
   .about-education__card[data-covered] { scale: .97; opacity: .94; }
   .about-education__hint { display: inline; margin-inline-start: var(--space-8); color: var(--muted); }
 }
+
+.about-id { width: min(100%, 240px); margin: var(--space-32) auto 0; transform-origin: center top; }
+.about-id__hanger { display: grid; justify-items: center; position: relative; z-index: 1; margin-block-end: -14px; pointer-events: none; }
+.about-id__strap {
+  inline-size: 25px; block-size: clamp(44px, 7vw, 84px);
+  background: var(--on-accent);
+  border-inline: 1px solid var(--muted);
+  box-shadow: inset 0 0 0 2px var(--on-accent);
+}
+.about-id__strap::after { content: ""; display: block; height: 100%; margin-inline: 4px; border-inline: 1px dashed var(--accent-text); }
+.about-id__clip { width: 18px; height: 23px; border: 3px solid var(--muted); border-radius: 8px; }
+.about-id__card {
+  display: grid; justify-items: center; gap: var(--space-8); padding: var(--space-16);
+  border: 2px solid transparent; border-radius: 24px;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(var(--accent-soft), var(--accent-deep)) border-box;
+  text-align: center;
+}
+.about-id__slot { width: 34px; height: 7px; border: 1px solid var(--stroke); border-radius: 999px; background: var(--bg); }
+.about-id__card svg { width: 28px; height: 28px; }
+.about-id__card picture {
+  display: block; width: 100%; max-width: 176px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 12px;
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--logo-seed));
+}
+.about-id__card img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; }
+.about-id__card p { margin: 0; color: var(--muted); font: clamp(.6875rem, 1vw, .75rem)/1.4 var(--font-mono); }
+.about-id__card strong { color: var(--text); }
+.about-id__barcode {
+  width: 64%; height: 18px; margin-block-start: var(--space-8);
+  background: repeating-linear-gradient(90deg, var(--muted) 0 1px, transparent 1px 3px, var(--muted) 3px 6px, transparent 6px 10px);
+}
+@media (min-width: 1024px) {
+  .about-education { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 23vw, 320px); gap: var(--space-32); align-items: start; }
+  .about-id { position: sticky; top: 112px; width: 100%; margin: 0; }
+}
+@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .about-id { touch-action: pan-y; cursor: grab; }
+  .about-id:active { cursor: grabbing; }
+}
