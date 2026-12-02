@@ -9,6 +9,25 @@ for (const link of document.querySelectorAll('[data-phone-link]')) {
   link.href = 'tel:' + site.phone.tel;
 }
 
+const drawerActions = document.querySelector('.site-nav__drawer-actions');
+const drawerPhone = drawerActions.querySelector('[data-phone-link]');
+
+for (const kind of ['email', 'phone']) {
+  const source = document.querySelector(kind === 'phone' ? '.hero-phone' : '.hero-email:not(.hero-phone)');
+  const row = source.cloneNode(true);
+  row.className = 'drawer-contact';
+  row.dataset.drawerContact = kind;
+  const link = row.querySelector('a');
+  if (kind === 'phone') {
+    link.href = 'tel:' + site.phone.tel;
+    link.textContent = 'Call ' + site.phone.display;
+  } else {
+    link.href = 'mailto:' + site.email;
+    link.textContent = site.email;
+  }
+  drawerPhone.before(row);
+}
+
 async function writeContact(value) {
   if (navigator.clipboard) {
     try {
@@ -41,7 +60,7 @@ export async function copyEmail(control = document.querySelector('.hero-email bu
   status.textContent = '';
   const phone = control.dataset.contactKind === 'phone';
   const success = await writeContact(phone ? site.phone.display : site.email);
-  const failure = "Couldn't copy. Select the  and press Ctrl C.";
+  const failure = "Couldn't copy. Select the text and press Ctrl C.";
   control.toggleAttribute('data-copied', success);
   feedback.toggleAttribute('data-error', !success);
   feedback.textContent = success ? 'Copied' : '⚠ ' + failure;
