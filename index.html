@@ -319,26 +319,54 @@
             <p>The experiences behind what I do.</p>
           </header>
         <div class="about-profile">
-          <picture class="about-profile__photo">
-            <source srcset="./assets/images/cha-2-crop.webp" type="image/webp">
-            <img src="./assets/images/cha-2-crop.png" width="900" height="840" loading="lazy" decoding="async" alt="Charlene smiling in a pink off-shoulder top with a red lanyard, gesturing with an open hand.">
-          </picture>
-          <ul class="about-callouts about-callouts--left">
-            <li><p><strong>Started in ABM</strong>, graduated with honors, then inspired by IT.</p>
-              <svg viewBox="0 0 54 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 17 Q24 7 50 17 M43 11l7 6-7 6"/></svg></li>
-            <li><p><strong>QA tester and documentation officer</strong> on our programming team in a school organization.</p>
-              <svg viewBox="0 0 54 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 17 Q24 21 50 17 M43 11l7 6-7 6"/></svg></li>
-            <li><p><strong>Comfortable with basic laptop and device troubleshooting</strong> and OS installation.</p>
-              <svg viewBox="0 0 54 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 17 Q24 12 50 17 M43 11l7 6-7 6"/></svg></li>
-          </ul>
-          <ul class="about-callouts about-callouts--right">
-            <li><p><strong>Side hustle:</strong> editing videos for income.</p>
-              <svg viewBox="0 0 54 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 17 Q24 24 50 17 M43 11l7 6-7 6"/></svg></li>
-            <li><p><strong>Pageant stage experience since 2018</strong>, where my public speaking bloomed.</p>
-              <svg viewBox="0 0 54 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 17 Q24 8 50 17 M43 11l7 6-7 6"/></svg></li>
-            <li><p><strong>PR officer and peer counselor:</strong> I like working with people.</p>
-              <svg viewBox="0 0 54 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 17 Q24 20 50 17 M43 11l7 6-7 6"/></svg></li>
-          </ul>
+          <svg class="about-board-defs" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="about-torn" maskContentUnits="objectBoundingBox" mask-type="alpha">
+                <path d="M0 0H1V.968L.95 .982 .89 .978 .83 .991 .77 .979 .71 .987 .65 .981 .59 .994 .53 .985 .47 .992 .41 .979 .35 .987 .29 .979 .23 .991 .17 .976 .11 .987 .05 .972 0 .982Z"/>
+              </mask>
+              <filter id="about-pencil" x="-8%" y="-8%" width="116%" height="116%">
+                <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4" result="grain"/>
+                <feDisplacementMap in="SourceGraphic" in2="grain" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+          </svg>
+          <figure class="about-figure">
+            <picture class="about-profile__photo">
+              <source srcset="./assets/images/cha-2-crop.webp" type="image/webp">
+              <img src="./assets/images/cha-2-crop.png" width="900" height="840" loading="lazy" decoding="async" alt="Charlene smiling in a pink off-shoulder top with a red lanyard, gesturing with an open hand.">
+            </picture>
+            <span class="about-pencil-layer" aria-hidden="true"></span>
+            <span class="about-tape" aria-hidden="true"></span>
+            <svg class="about-doodle about-doodle--1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5c-3-4-12 0-8 7l7 8q2 2 4 0l7-8c4-7-5-11-8-7M9 3l3 3 4-5m-8 10v1m8 1v1m-4 2v1"/></svg>
+            <svg class="about-doodle about-doodle--2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5c-3-4-12 0-8 7l7 8q2 2 4 0l7-8c4-7-5-11-8-7M9 3l3 3 4-5m-8 10v1m8 1v1m-4 2v1"/></svg>
+            <svg class="about-doodle about-doodle--3" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 10c-8-12-12 2-4 2-9 6 2 13 4 5 5 9 13-2 6-5 9-7-3-12-6-2Zm0 2v2"/></svg>
+            <svg class="about-doodle about-doodle--4" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20S1 14 3 7q3-7 9 0 6-7 9 0c2 7-9 13-9 13Z"/></svg>
+            <svg class="about-doodle about-doodle--5" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 16c8 2 4-15 11-10s2 13 9 5"/></svg>
+            <svg class="about-doodle about-doodle--6" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 14q6-12 10 0t10-4"/></svg>
+            <svg class="about-doodle about-doodle--7" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18"/></svg>
+            <svg class="about-doodle about-doodle--8" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18"/></svg>
+            <figcaption>Keep it in order, give it my all.</figcaption>
+          </figure>
+
+          <ol class="about-callouts about-callouts--left" start="1">
+            <li><span class="about-note__number" aria-hidden="true">01</span><p><strong>Started in ABM</strong> and graduated with honors. IT inspired me, so that's the course I took.</p></li>
+            <li><span class="about-note__number" aria-hidden="true">02</span><p><strong>QA tester and documentation officer</strong> on our programming team in a school organization.</p></li>
+            <li><span class="about-note__number" aria-hidden="true">03</span><p><strong>Side hustle: tech support.</strong> Basic laptop and device troubleshooting and OS installation for extra income.</p></li>
+          </ol>
+
+          <ol class="about-callouts about-callouts--right" start="4">
+            <li><span class="about-note__number" aria-hidden="true">04</span><p><strong>Side hustle: video and photo.</strong> I edit videos for income, like movies and events, and sometimes I cover events with photos too.</p></li>
+            <li><span class="about-note__number" aria-hidden="true">05</span><p><strong>On the pageant stage since 2018.</strong> It's where my public speaking bloomed, and it earned me some income too.</p></li>
+            <li><span class="about-note__number" aria-hidden="true">06</span><p><strong>Leader in many organizations.</strong> PR officer and peer counselor, because I like working with people.</p></li>
+          </ol>
+          <svg class="about-connectors" aria-hidden="true" focusable="false">
+            <g><path pathLength="1"/><circle r="4"/></g>
+            <g><path pathLength="1"/><circle r="4"/></g>
+            <g><path pathLength="1"/><circle r="4"/></g>
+            <g><path pathLength="1"/><circle r="4"/></g>
+            <g><path pathLength="1"/><circle r="4"/></g>
+            <g><path pathLength="1"/><circle r="4"/></g>
+          </svg>
         </div>
         </div>
 

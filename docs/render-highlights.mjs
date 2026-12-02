@@ -35,23 +35,50 @@ ${about.highlights.map(({ value, title, subtitle }, i) => `          <li class="
           </li>`).join('\n')}
         </ul>`));
 
-const bends = [7, 21, 12, 24, 8, 20];
-const callouts = (items, side, offset) => `          <ul class="about-callouts about-callouts--${side}">
-${items.map(([lead, tail], i) => {
-  const bend = bends[offset + i];
-  return `            <li><p><strong>${escape(lead)}</strong>${escape(tail)}</p>
-              <svg viewBox="0 0 54 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 17 Q24 ${bend} 50 17 M43 11l7 6-7 6"/></svg></li>`;
-}).join('\n')}
-          </ul>`;
 
-sections.push(block(2,`
+const doodles = [
+  'M11 5c-3-4-12 0-8 7l7 8q2 2 4 0l7-8c4-7-5-11-8-7M9 3l3 3 4-5m-8 10v1m8 1v1m-4 2v1',
+  'M11 5c-3-4-12 0-8 7l7 8q2 2 4 0l7-8c4-7-5-11-8-7M9 3l3 3 4-5m-8 10v1m8 1v1m-4 2v1',
+  'M12 10c-8-12-12 2-4 2-9 6 2 13 4 5 5 9 13-2 6-5 9-7-3-12-6-2Zm0 2v2',
+  'M12 20S1 14 3 7q3-7 9 0 6-7 9 0c2 7-9 13-9 13Z',
+  'M2 16c8 2 4-15 11-10s2 13 9 5',
+  'M2 14q6-12 10 0t10-4',
+  'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18',
+  'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18',
+];
+const notes = (items, side, offset) => `
+          <ol class="about-callouts about-callouts--${side}" start="${offset + 1}">
+${items.map(([lead, tail], i) => `            <li><span class="about-note__number" aria-hidden="true">${number(offset + i + 1)}</span><p><strong>${escape(lead)}</strong>${escape(tail)}</p></li>`).join('\n')}
+          </ol>`;
+
+sections.push(block(2, `
         <div class="about-profile">
-          <picture class="about-profile__photo">
-            <source srcset="./assets/images/cha-2-crop.webp" type="image/webp">
-            <img src="./assets/images/cha-2-crop.png" width="900" height="840" loading="lazy" decoding="async" alt="${escape(about.photo.alt)}">
-          </picture>
-${callouts(about.photo.captions.slice(0, 3), 'left', 0)}
-${callouts(about.photo.captions.slice(3), 'right', 3)}
+          <svg class="about-board-defs" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="about-torn" maskContentUnits="objectBoundingBox" mask-type="alpha">
+                <path d="M0 0H1V.968L.95 .982 .89 .978 .83 .991 .77 .979 .71 .987 .65 .981 .59 .994 .53 .985 .47 .992 .41 .979 .35 .987 .29 .979 .23 .991 .17 .976 .11 .987 .05 .972 0 .982Z"/>
+              </mask>
+              <filter id="about-pencil" x="-8%" y="-8%" width="116%" height="116%">
+                <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="4" result="grain"/>
+                <feDisplacementMap in="SourceGraphic" in2="grain" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+          </svg>
+          <figure class="about-figure">
+            <picture class="about-profile__photo">
+              <source srcset="./assets/images/cha-2-crop.webp" type="image/webp">
+              <img src="./assets/images/cha-2-crop.png" width="900" height="840" loading="lazy" decoding="async" alt="${escape(about.photo.alt)}">
+            </picture>
+            <span class="about-pencil-layer" aria-hidden="true"></span>
+            <span class="about-tape" aria-hidden="true"></span>
+${doodles.map((path, index) => `            <svg class="about-doodle about-doodle--${index + 1}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`).join('\n')}
+            <figcaption>${escape(about.motto)}</figcaption>
+          </figure>
+${notes(about.photo.captions.slice(0, 3), 'left', 0)}
+${notes(about.photo.captions.slice(3), 'right', 3)}
+          <svg class="about-connectors" aria-hidden="true" focusable="false">
+${about.photo.captions.map(() => '            <g><path pathLength="1"/><circle r="4"/></g>').join('\n')}
+          </svg>
         </div>`));
 
 sections.push(block(3, `
@@ -134,3 +161,4 @@ const section = `      <!-- highlights:start -->
       </section>
       <!-- highlights:end -->`;
 await writeFile(index, page.replace(/^[ \t]*<!-- highlights:start -->[\s\S]*?<!-- highlights:end -->/m, () => section));
+

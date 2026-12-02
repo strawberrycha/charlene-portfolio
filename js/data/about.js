@@ -67,15 +67,16 @@ export const about = {
     ]
   ],
   pageants: "Pageants 2018 – 2025 are in the Gallery",
+  motto: 'Keep it in order, give it my all.',
   photo: {
     alt: 'Charlene smiling in a pink off-shoulder top with a red lanyard, gesturing with an open hand.',
     captions: [
-      ['Started in ABM', ', graduated with honors, then inspired by IT.'],
-      ['QA tester and documentation officer', ' on our programming team in a school organization.'],
-      ['Comfortable with basic laptop and device troubleshooting', ' and OS installation.'],
-      ['Side hustle:', ' editing videos for income.'],
-      ['Pageant stage experience since 2018', ', where my public speaking bloomed.'],
-      ['PR officer and peer counselor:', ' I like working with people.']
+      ["Started in ABM"," and graduated with honors. IT inspired me, so that's the course I took."],
+      ["QA tester and documentation officer"," on our programming team in a school organization."],
+      ["Side hustle: tech support."," Basic laptop and device troubleshooting and OS installation for extra income."],
+      ["Side hustle: video and photo."," I edit videos for income, like movies and events, and sometimes I cover events with photos too."],
+      ["On the pageant stage since 2018."," It's where my public speaking bloomed, and it earned me some income too."],
+      ["Leader in many organizations."," PR officer and peer counselor, because I like working with people."]
     ]
   },
   id: {

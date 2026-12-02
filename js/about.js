@@ -25,19 +25,6 @@ const statsObserver = new IntersectionObserver(entries => {
   }
 }, { threshold: .3 });
 cards.forEach(card => statsObserver.observe(card));
-const profile = section.querySelector('.about-profile');
-const profileObserver = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) return;
-  profileObserver.disconnect();
-  if (reduced.matches || !matchMedia('(min-width: 1024px)').matches || document.hidden) return;
-  profile.querySelectorAll('.about-callouts li').forEach((item, index) => {
-    const options = { duration: 440, delay: index * 120, easing: 'ease-out', fill: 'backwards' };
-    item.querySelector('p').animate([{ opacity: 0, translate: '0 10px' }, { opacity: 1, translate: '0 0' }], options);
-    item.querySelector('path').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], options);
-  });
-}, { threshold: .2 });
-profileObserver.observe(profile);
-
 const stack = section.querySelector('.about-education__stack');
 const education = [...stack.children];
 const chips = [...section.querySelectorAll('.about-education__chips button')];
@@ -72,3 +59,45 @@ addEventListener('scroll', scheduleEducation, { passive: true });
 addEventListener('resize', scheduleEducation, { passive: true });
 reduced.addEventListener('change', scheduleEducation);
 scheduleEducation();
+
+const board = section.querySelector('.about-profile');
+const photo = board.querySelector('.about-profile__photo');
+const notes = [...board.querySelectorAll('.about-callouts li')];
+const lines = [...board.querySelectorAll('.about-connectors g')];
+const anchors = [[.46, .10], [.60, .86], [.52, .52], [.60, .24], [.74, .40], [.50, .70]];
+
+function drawConnectors() {
+  const area = board.getBoundingClientRect();
+  const figure = photo.getBoundingClientRect();
+  notes.forEach((note, i) => {
+    const box = note.getBoundingClientRect();
+    const [anchorX, anchorY] = anchors[i];
+    const x = (i < 3 ? box.right : box.left) - area.left;
+    const y = box.top + box.height / 2 - area.top;
+    const endX = figure.left + figure.width * anchorX - area.left;
+    const endY = figure.top + figure.height * anchorY - area.top;
+    const span = endX - x;
+    const bend = ((i * 17 + 11) % 29) - 14;
+    lines[i].querySelector('path').setAttribute('d', 'M' + x + ' ' + y + 'C' +
+      (x + span * .34) + ' ' + (y + bend) + ' ' + (endX - span * .24) + ' ' + (endY - bend) + ' ' + endX + ' ' + endY);
+    const circle = lines[i].querySelector('circle');
+    circle.setAttribute('cx', endX);
+    circle.setAttribute('cy', endY);
+  });
+}
+const boardResize = new ResizeObserver(drawConnectors);
+[board, photo, ...notes].forEach(element => boardResize.observe(element));
+document.fonts.ready.then(drawConnectors);
+const boardReveal = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  boardReveal.disconnect();
+  if (reduced.matches) return;
+  section.querySelector('#about-block-2').animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 500, pseudoElement: '::after' });
+  if (!matchMedia('(min-width: 768px)').matches) return;
+  lines.forEach((line, i) => {
+    const options = { duration: 540, delay: i * 90, fill: 'backwards', easing: 'ease-out' };
+    line.querySelector('path').animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], options);
+    line.querySelector('circle').animate([{ opacity: 0 }, { opacity: 1 }], { ...options, duration: 140, delay: options.delay + 400 });
+  });
+}, { threshold: .1 });
+boardReveal.observe(board);
