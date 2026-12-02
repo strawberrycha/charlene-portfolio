@@ -100,9 +100,11 @@ const logo = (await readFile(new URL('../assets/brand/logo.svg', import.meta.url
 const badge = `
           <div class="about-id">
             <div class="about-id__hanger" aria-hidden="true">
-              <span class="about-id__strap"></span><span class="about-id__clip"></span>
+              <span class="about-id__strap"></span><span class="about-id__clip"></span><span class="about-id__ring"></span>
             </div>
-            <div class="about-id__card">
+            <div class="about-id__swing">
+            <div class="about-id__faces">
+            <div class="about-id__card about-id__front">
               <span class="about-id__slot" aria-hidden="true"></span>
               ${logo}
               <picture>
@@ -114,6 +116,17 @@ const badge = `
               <p>${escape(about.id.year)}</p>
               <span class="about-id__barcode" aria-hidden="true"></span>
             </div>
+            <div class="about-id__card about-id__back" aria-hidden="true">
+              <span class="about-id__slot" aria-hidden="true"></span>
+              ${logo}
+              <p><strong>@strawberrycha</strong></p>
+              <p class="about-id__motto">${escape(about.motto)}</p>
+              <span class="about-id__barcode" aria-hidden="true"></span>
+            </div>
+            </div>
+            <button class="about-id__flip" type="button" aria-label="Flip portfolio ID card" aria-pressed="false" hidden></button>
+            </div>
+            <p class="about-id__hint" hidden>Drag the card, click to flip</p>
           </div>`;
 
 const education = about.education.entries;

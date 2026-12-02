@@ -1,5 +1,10 @@
 const badge = document.querySelector('.about-id');
-const supported = matchMedia('(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+const supported = matchMedia('(prefers-reduced-motion: no-preference)');
+const swing = badge.querySelector('.about-id__swing');
+const button = badge.querySelector('.about-id__flip');
+const front = badge.querySelector('.about-id__front');
+const back = badge.querySelector('.about-id__back');
+let suppressClick = false;
 let visible = false;
 let frame = 0;
 let angle = 0;
@@ -11,10 +16,10 @@ let last = 0;
 function move(now) {
   const elapsed = last ? Math.min((now - last) / (1000 / 60), 2) : 1;
   last = now;
-  const rest = drag ? target : target + 1.5 * Math.sin(now * 2 * Math.PI / 6000);
+  const rest = drag ? target : target + Math.sin(now * 2 * Math.PI / 8500);
   velocity += ((rest - angle) * .07 - velocity * .23) * elapsed;
   angle += velocity * elapsed;
-  badge.style.transform = `rotate(${Math.max(-6, Math.min(6, angle))}deg)`;
+  swing.style.transform = `rotate(${Math.max(-18, Math.min(18, angle))}deg)`;
   frame = requestAnimationFrame(move);
 }
 
@@ -24,10 +29,10 @@ function sync() {
     return;
   }
   cancelAnimationFrame(frame);
-  if (drag && badge.hasPointerCapture(drag.id)) badge.releasePointerCapture(drag.id);
+  if (drag && button.hasPointerCapture(drag.id)) button.releasePointerCapture(drag.id);
   drag = undefined;
   frame = last = angle = velocity = target = 0;
-  badge.style.removeProperty('transform');
+  swing.style.removeProperty('transform');
 }
 
 const observer = new IntersectionObserver(([entry]) => {
@@ -38,15 +43,30 @@ observer.observe(badge);
 supported.addEventListener('change', sync);
 document.addEventListener('visibilitychange', sync);
 
-badge.addEventListener('pointermove', event => {
-  if (!frame || event.pointerType === 'touch') return;
-  const center = drag ? drag.x : badge.offsetWidth / 2 + badge.getBoundingClientRect().left;
-  target = Math.max(-6, Math.min(6, (event.clientX - center) / (drag ? 10 : 28)));
-});
-badge.addEventListener('pointerdown', event => {
-  if (!frame || event.button !== 0 || event.pointerType === 'touch') return;
+
+button.addEventListener('pointerdown', event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  suppressClick = false;
+  if (!frame) return;
   drag = { id: event.pointerId, x: event.clientX };
-  badge.setPointerCapture(event.pointerId);
+  target = angle;
+  button.setPointerCapture(event.pointerId);
 });
-badge.addEventListener('lostpointercapture', () => { drag = undefined; target = 0; });
-badge.addEventListener('pointerleave', () => { if (!drag) target = 0; });
+button.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  const delta = event.clientX - drag.x;
+  if (Math.abs(delta) > 6) suppressClick = true;
+  if (suppressClick) target = Math.max(-18, Math.min(18, delta / 5));
+});
+button.addEventListener('lostpointercapture', () => { drag = undefined; target = 0; });
+
+button.addEventListener('click', event => {
+  if (event.detail && suppressClick) return;
+  const flipped = !badge.hasAttribute('data-flipped');
+  badge.toggleAttribute('data-flipped', flipped);
+  button.setAttribute('aria-pressed', String(flipped));
+  front.setAttribute('aria-hidden', String(flipped));
+  back.setAttribute('aria-hidden', String(!flipped));
+});
+button.hidden = false;
+badge.querySelector('.about-id__hint').hidden = false;
