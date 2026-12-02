@@ -146,7 +146,8 @@
   - [ ] Optional: Add a royalty-free recording and its attribution.
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
-- [x] Phase 5 — Highlights
+- [x] Phase 5 — About and Career Highlights
+  - [x] Verify the revised About layout at 12 widths in both themes, including connector placement, local hash redirect, keyboard and touch interactions, and reduced motion.
   - [x] Add the pink lanyard strap, spring drag and accessible two-sided ID.
   - [x] Add accessible stat links, staggered reveals and scroll-linked education scaling.
   - [x] Redesign the portrait as an annotated sticker board with the Instrument Serif motto fallback.

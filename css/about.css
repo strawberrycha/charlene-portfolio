@@ -32,7 +32,7 @@
 .about-stat__value { margin: var(--space-8) 0; font: italic 400 clamp(2.25rem, 6vw, 5rem)/1 var(--font-display); font-variant-numeric: lining-nums; }
 @media (min-width: 1024px) { .about-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .about-education__header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8) var(--space-16); margin-block-end: var(--space-16); }
-.about-education__header h3 { margin-inline-end: auto; }
+#education-heading { margin-inline-end: auto; }
 .about-education__chips { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .about-education__chips[hidden] { display: none; }
 .about-education__chips button {
@@ -147,7 +147,7 @@
   scale: 1.015; opacity: .55;
 }
 .about-profile__photo img { display: block; width: 100%; height: auto; mask: url(#about-torn); }
-.about-pencil-layer { position: absolute; inset: 0; pointer-events: none; filter: url(#about-pencil); z-index: -1; }
+.about-pencil-layer { position: absolute; inset: 0 0 auto; aspect-ratio: 900 / 840; pointer-events: none; filter: url(#about-pencil); z-index: -1; }
 .about-tape { position: absolute; bottom: 34px; right: 21%; width: 64px; height: 17px; background: var(--accent-soft); opacity: .68; rotate: -8deg; pointer-events: none; }
 .about-figure figcaption { color: var(--accent-text); text-align: center; font: italic clamp(1.25rem, 3vw, 2rem)/1.2 var(--font-display); margin-top: var(--space-8); }
 .about-board-defs { position: absolute; width: 0; height: 0; }
@@ -242,3 +242,16 @@
   .about-id[data-flipped] .about-id__faces { transform: rotateY(180deg); }
   .about-id__card, .about-id[data-flipped] .about-id__front { visibility: visible; }
 }
+
+@media (min-width: 1024px) {
+  .about-education__stack { grid-auto-rows: 1fr; }
+}
+
+.about-section { padding-block-start: clamp(48px, 5vw, 64px); }
+.about-intro + .about-block { margin-block-start: clamp(48px, 5vw, 64px); }
+@media (max-width: 767px) {
+  .about-profile { row-gap: var(--space-8); }
+  .about-figure { margin-block-end: var(--space-16); }
+}
+
+.about-id__interaction { position: relative; }

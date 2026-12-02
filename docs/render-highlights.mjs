@@ -102,6 +102,7 @@ const badge = `
             <div class="about-id__hanger" aria-hidden="true">
               <span class="about-id__strap"></span><span class="about-id__clip"></span><span class="about-id__ring"></span>
             </div>
+            <div class="about-id__interaction">
             <div class="about-id__swing">
             <div class="about-id__faces">
             <div class="about-id__card about-id__front">
@@ -124,6 +125,7 @@ const badge = `
               <span class="about-id__barcode" aria-hidden="true"></span>
             </div>
             </div>
+            </div>
             <button class="about-id__flip" type="button" aria-label="Flip portfolio ID card" aria-pressed="false" hidden></button>
             </div>
             <p class="about-id__hint" hidden>Drag the card, click to flip</p>
@@ -136,7 +138,7 @@ sections.push(block(5,`
         <div class="about-education">
           <div class="about-education__main">
             <div class="about-education__header">
-              <h3 class="about-eyebrow" id="education-heading">Education</h3>
+              <p class="about-eyebrow" id="education-heading">Education</p>
               <div class="about-education__chips" role="group" aria-label="Education levels" hidden>
 ${education.map(({ level }, i) => `                <button type="button" aria-label="${escape(level)}" aria-controls="education-${i + 1}"${i === 0 ? ' aria-current="true"' : ''}>${number(i + 1)}</button>`).join('\n')}
               </div>
@@ -162,7 +164,7 @@ ${badge}
 sections.push(`
         <div class="about-end">
           <a class="hero-button hero-button--solid btn btn--solid" href="#projects">See Projects</a>
-          <button class="hero-button hero-button--graphite btn btn--graphite" type="button" data-resume-open>View Resume</button>
+          <button class="hero-button btn btn--graphite" type="button" data-resume-open>View Resume</button>
           <a class="about-text-link" href="#tech-stack">Next: Tech Stack</a>
         </div>`);
 

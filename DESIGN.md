@@ -137,8 +137,8 @@ On phones, the Hush spotlight follows a held touch and releases on lift or scrol
 
 ## About Me & Career Highlights
 
-The section uses the mono divider and two equal-height stats columns through 1023px. At 1024px, the stats form one row and the six captions sit beside the portrait with accent arrows. Below that breakpoint the captions move under the portrait. They use two columns from 480px and one column on narrower phones.
+About is section 02. The numbered blocks share a mono eyebrow, italic heading, and muted description. The highlight links use the existing navigation and can also be traversed with arrow keys. At 320 px the highlight cards use one column so the complete copy fits.
 
-The education controls are 44px pills with a contrasting border, focus outline and active fill. Desktop cards stack at 112px plus 16px per card. Narrow layouts and reduced motion use the natural list order without stacking. The strawberry ID uses the logo and accent tokens, a surface inner panel and a blush portrait matte. Fine-pointer motion runs only while the card is visible on desktop and reduced motion is disabled.
+The photo board uses the unfiltered portrait with a torn-edge mask, a separate pencil outline and a tinted hatch. The notes wrap in balanced lines. The desktop connectors are recalculated from the six note and portrait bounds. Below 768 px the portrait and numbered notes use one column. The motto uses Instrument Serif italic until Caveat can be bundled.
 
-Highlights uses the existing text, muted and accent text tokens over the page or card surface. These pairs range from 5.95:1 to 17.86:1. The chip border uses the muted token, which meets 3:1 against the page and card surface in both themes.
+Education uses native sticky positioning with 24 px offsets when motion is available. Covered cards scale and dim as the next card approaches. Reduced motion restores the natural document list and displays all connector lines without animation. The ID button supports native keyboard and touch activation. Its reduced-motion state switches sides immediately, and the animated swing stays within the available viewport clearance.

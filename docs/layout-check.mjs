@@ -28,6 +28,17 @@ const sizes = [[1920, 1080], [1920, 970], [1680, 900], [1536, 730], [1440, 700],
 const results = [];
 try {
   browser = await chromium.launch({ channel: 'chrome', headless: true });
+  if (process.env.ABOUT_ONLY) {
+    for (const theme of ['dark', 'light']) {
+      const aboutPage = await browser.newPage({ viewport: { width: 1920, height: 970 }, colorScheme: theme, reducedMotion: 'reduce' });
+      await aboutPage.goto('http://127.0.0.1:' + server.address().port);
+      await aboutPage.locator('.loader').waitFor({ state: 'detached' });
+      await aboutPage.evaluate(() => document.fonts.ready);
+      await checkAbout(aboutPage, [[768, 900], [820, 900], [1024, 768], [1280, 800], [1366, 650], [1536, 730], [1920, 970]], theme, output);
+      await checkStickyAbout(aboutPage, output, theme);
+      await aboutPage.close();
+    }
+  } else {
   for (const theme of ['dark', 'light']) {
     const page = await browser.newPage({ colorScheme: theme, reducedMotion: 'reduce' });
     const pageErrors = [];
@@ -105,8 +116,8 @@ try {
     await page.keyboard.type('about');
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.activeElement.id === 'about');
-    console.log('Highlights ' + theme + ' keyboard Quick Jump and destination focus PASS');
-    if (theme === 'dark') await checkStickyAbout(page, output);
+    console.log('About ' + theme + ' keyboard Quick Jump and destination focus PASS');
+    await checkStickyAbout(page, output, theme);
     await page.close();
   }
   const staticPage = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
@@ -116,7 +127,7 @@ try {
   }
   assert.equal(await staticPage.locator('.about-education__chips').isVisible(), false);
   await staticPage.close();
-  console.log('Highlights static content visible without JavaScript PASS');
+  console.log('About static content visible without JavaScript PASS');
   const motionPage = await browser.newPage({ viewport: { width: 1920, height: 970 }, colorScheme: 'dark' });
   await motionPage.goto('http://127.0.0.1:' + server.address().port);
   await motionPage.locator('.loader').waitFor({ state: 'detached' });
@@ -144,6 +155,7 @@ try {
   console.log('Desktop hover, magnetic ring, animated canvases, role rotation and scroll blur PASS');
   if (output) await writeFile(resolve(output, 'layout-results.json'), JSON.stringify(results, null, 2));
   assert.equal(results.filter(result => result.errors.length).length, 0, 'One or more layouts failed');
+  }
 } finally {
   await browser?.close();
   server.closeAllConnections();

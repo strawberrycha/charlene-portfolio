@@ -56,7 +56,11 @@ button.addEventListener('pointermove', event => {
   if (drag?.id !== event.pointerId) return;
   const delta = event.clientX - drag.x;
   if (Math.abs(delta) > 6) suppressClick = true;
-  if (suppressClick) target = Math.max(-18, Math.min(18, delta / 5));
+  if (suppressClick) {
+    const clearance = Math.min(badge.getBoundingClientRect().left, innerWidth - badge.getBoundingClientRect().right);
+    const maxSwing = Math.min(18, Math.max(1, Math.atan2(clearance - 4, swing.offsetHeight) * 180 / Math.PI));
+    target = Math.max(-maxSwing, Math.min(maxSwing, delta / 5));
+  }
 });
 button.addEventListener('lostpointercapture', () => { drag = undefined; target = 0; });
 

@@ -44,6 +44,17 @@ async function capture(page, name) {
 
 try {
   browser = await chromium.launch({ channel: 'chrome', headless: true });
+  if (process.env.ABOUT_ONLY) {
+    for (const theme of ['dark', 'light']) {
+      const aboutPage = await browser.newPage({ viewport: { width: 360, height: 800 }, colorScheme: theme, reducedMotion: 'reduce', isMobile: true, hasTouch: true });
+      await aboutPage.goto('http://127.0.0.1:' + server.address().port);
+      await aboutPage.locator('.loader').waitFor({ state: 'detached' });
+      await aboutPage.evaluate(() => document.fonts.ready);
+      await checkAbout(aboutPage, [[320, 640], [360, 800], [390, 844], [430, 932], [600, 900]], theme, output);
+
+      await aboutPage.close();
+    }
+  } else {
   for (const theme of ['dark', 'light']) {
     const page = await open(theme, ...dimensions[0]);
     for (const [width, height] of dimensions) {
@@ -236,6 +247,7 @@ try {
   assert.equal(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth), true, '200% text resize reflow');
   await page.close();
   console.log('Phone drawer, contact copying, temporary Hush spotlight, music, and both theme notifications PASS');
+  }
 } finally {
   await browser?.close();
   server.closeAllConnections();
