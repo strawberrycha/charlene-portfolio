@@ -132,6 +132,7 @@
   - [x] Simplify phone controls and give the unlabeled music dock a safe-area position and 44 px play target.
   - [x] Reduce phone glyph work and allow short landscape viewports to scroll naturally.
   - [x] Verify nine phone sizes in both themes, tablet and desktop regression, 200% text-size reflow, and phone touch interactions.
+  - [x] Save the supplied cha-2 photo and make phone hero actions content-sized.
   - [ ] TODO: Build the Say hi contact popup.
   - [ ] TODO: Replace the current city placeholder in the Resume.
   - [ ] TODO: Add the LinkedIn URL.

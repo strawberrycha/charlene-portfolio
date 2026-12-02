@@ -179,3 +179,24 @@
 @media (max-width: 767px) {
   #theme-toast { inline-size: max-content; }
 }
+
+@media (max-width: 767px) {
+  .hero__content .hero__contact { inline-size: min(100%, 27rem); }
+  .hero__contact .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-8);
+    inline-size: auto;
+    max-inline-size: 100%;
+  }
+  html[data-theme] .hero__contact .hero__actions .btn {
+    flex: 0 0 auto;
+    inline-size: auto;
+    block-size: 42px;
+    min-block-size: 42px;
+    padding: 0 18px;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
+}
