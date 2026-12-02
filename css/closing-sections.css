@@ -31,3 +31,16 @@ html:has(.closing-dialog[open]) { overflow: hidden; }
 .closing-dialog::backdrop { background: color-mix(in srgb, var(--on-accent) 65%, transparent); backdrop-filter: blur(5px); }
 .credential-image { overflow: auto; margin-block: var(--space-16); max-block-size: min(58dvh, 32rem); }
 .credential-lightbox:has([data-credential-zoom][aria-pressed="true"]) img { width: 160%; max-width: none; }
+.connect { isolation: isolate; position: relative; background: var(--surface); border-block-start: 1px solid var(--stroke); }
+.connect__glyphs { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: -1; pointer-events: none; }
+.connect__layout { display: grid; align-items: center; gap: var(--space-32); }
+.connect__layout .closing-actions { margin-block-start: var(--space-24); }
+.connect-ticket { position: relative; display: flex; align-items: stretch; overflow: hidden; border-radius: 16px; border: 1px solid var(--accent-text); background: var(--nav-active); }
+.connect-ticket__body { flex: 1; min-inline-size: 0; padding: var(--space-24); background: repeating-linear-gradient(135deg, transparent 0 18px, color-mix(in srgb, var(--accent-soft) 20%, transparent) 18px 19px); }
+.connect-ticket__name { font: italic var(--step-1)/1.1 var(--font-display); margin-block: var(--space-8); }
+.connect-ticket__stub.btn { align-self: stretch; border-radius: 0; border: 0; border-inline-start: 2px dashed var(--accent-text); background: var(--surface); white-space: normal; touch-action: pan-y; }
+.connect-ticket[data-used] .connect-ticket__stub { color: var(--muted); }
+.connect__links { margin-block: var(--space-32); }
+.connect__links > a, .connect__credits a { color: var(--accent-text); min-block-size: 44px; display: inline-flex; align-items: center; }
+.connect__credits { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-16); border-block-start: 1px solid var(--stroke); padding-block-start: var(--space-16); color: var(--muted); }
+@media (min-width: 768px) { .connect__layout { grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); } }

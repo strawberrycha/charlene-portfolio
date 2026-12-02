@@ -382,3 +382,48 @@ export function startGlyphBackground(hero) {
   reset();
   if (font) document.fonts.load(font, glyphs).then(reset, () => {});
 }
+
+export function startQuietGlyphs(section) {
+  const canvas = section.querySelector('canvas');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let shown = false;
+  let timer;
+  let phase = 0;
+  function paint() {
+    const { clientWidth: width, clientHeight: height } = canvas;
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+    }
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    context.clearRect(0, 0, width, height);
+    const style = getComputedStyle(section);
+    context.fillStyle = style.getPropertyValue('--bg-glyph').trim();
+    context.font = '14px ' + style.getPropertyValue('--font-mono');
+    context.globalAlpha = .16;
+    let index = 0;
+    const step = document.documentElement.hasAttribute('data-low-power') ? 40 : 26;
+    for (let y = 16; y < height; y += step) {
+      for (let x = 8; x < width; x += step) {
+        context.fillText(glyphs[(index * 7 + Math.floor(index / 13) + (index % 17 === 0 ? phase : 0)) % glyphs.length], x, y);
+        index++;
+      }
+    }
+  }
+  function sync() {
+    clearInterval(timer);
+    if (!shown || document.hidden) return;
+    paint();
+    if (!reduced.matches && !document.documentElement.hasAttribute('data-low-power')) {
+      timer = setInterval(() => { phase++; paint(); }, 950);
+    }
+  }
+  new IntersectionObserver(([entry]) => { shown = entry.isIntersecting; sync(); }).observe(section);
+  new ResizeObserver(sync).observe(canvas);
+  new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ['data-theme', 'data-low-power'] });
+  document.addEventListener('visibilitychange', sync);
+  reduced.addEventListener('change', sync);
+}

@@ -85,6 +85,7 @@
     <script type="module" src="./js/keyboard.js"></script>
     <link rel="stylesheet" href="./css/closing-sections.css">
     <script type="module" src="./js/credentials.js"></script>
+    <script type="module" src="./js/connect.js"></script>
   </head>
   <body>
     <div class="loader">
@@ -309,6 +310,54 @@
           </div>
         </dialog>
       </section>
+      <footer class="closing-section connect" id="connect" tabindex="-1" aria-labelledby="connect-heading">
+        <canvas class="connect__glyphs" aria-hidden="true"></canvas>
+        <div class="site-container">
+          <div class="connect__layout">
+            <div>
+              <p class="closing-kicker">Connect · Portfolio ’26</p>
+              <h2 id="connect-heading">Let’s get in touch.</h2>
+              <div class="closing-actions">
+                <a class="btn btn--solid" href="mailto:charlenemaetiboradille@gmail.com" data-open-contact>Send Interactive Message</a>
+                <button class="btn btn--surface" type="button" data-resume-open>View Resume</button>
+              </div>
+            </div>
+            <div class="connect-ticket">
+              <div class="connect-ticket__body">
+                <img src="./assets/brand/logo.svg" alt="" width="38" height="38" loading="lazy">
+                <p class="closing-kicker">Portfolio ’26</p>
+                <p class="connect-ticket__name">Charlene Mae Tibor Adille</p>
+                <p>BSIT Student</p>
+              </div>
+              <button class="btn btn--compact connect-ticket__stub" type="button" aria-describedby="ticket-directions">Tear ticket</button>
+              <p id="ticket-directions" class="visually-hidden">Drag the stub or activate the button to start a message.</p>
+              <p class="visually-hidden" data-ticket-status role="status"></p>
+            </div>
+          </div>
+          <div class="connect__links closing-actions">
+            <a href="https://github.com/strawberrycha">GitHub</a>
+            <span>LinkedIn · Coming soon</span>
+            <a data-connect-facebook href="https://www.facebook.com/charlene.adille.3">Facebook</a>
+            <span class="visually-hidden">Email</span>
+                      <div class="hero-email">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a data-email-link href="mailto:charlenemaetiboradille@gmail.com">charlenemaetiboradille@gmail.com</a>
+            <span class="hero-email__divider" aria-hidden="true"></span>
+            <button type="button" data-copy-email aria-label="Copy email address" hidden>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <svg class="email-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5"/></svg>
+            </button>
+            <span class="email-feedback" aria-hidden="true" hidden></span>
+            <span class="visually-hidden" role="status"></span>
+          </div>
+          </div>
+          <div class="connect__credits">
+            <small>© 2026 Charlene Mae Tibor Adille</small>
+            <small>Hush artwork is a fan tribute and not affiliated with Riot Games.</small>
+            <a href="#home">Back to top ↑</a>
+          </div>
+        </div>
+      </footer>
     </main>
         <button class="keyboard-launcher" type="button" data-key-open hidden>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1m-12 3h12"/></svg>

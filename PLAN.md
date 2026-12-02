@@ -158,3 +158,5 @@
   - [x] Verify the dusty pink deployment, contrast pairs, and unchanged dark rendering.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.
+
+- [x] Add Connect, the tear ticket and a quiet footer glyph grid.
