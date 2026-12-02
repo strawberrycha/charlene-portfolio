@@ -194,27 +194,6 @@ statLinks.forEach((link, index) => link.addEventListener('keydown', event => {
   statLinks[(index + direction + statLinks.length) % statLinks.length].focus();
 }));
 
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(({ target, isIntersecting }) => {
-    if (!isIntersecting) return;
-    revealObserver.unobserve(target);
-    if (reduced.matches) return;
-    const educationHeader = target.matches('.about-education__header');
-    target.animate([
-      { opacity: 0, transform: educationHeader ? 'translateY(18px)' : 'translateY(22px) scale(.985)', filter: educationHeader ? 'none' : 'blur(8px)' },
-      { opacity: 1, transform: 'none', filter: 'none' }
-    ], {
-      duration: educationHeader ? 560 : 680,
-      delay: 30 + (Number(target.dataset.aboutStagger) || 0) * 90,
-      easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-      fill: 'backwards'
-    });
-  });
-}, { rootMargin: '-24px' });
-section.querySelectorAll('.about-intro, .about-block__header, .about-stat, .about-subcard, .about-education__header, .about-end').forEach(node => {
-  if (node.matches('.about-stat, .about-subcard')) node.dataset.aboutStagger = [...node.parentElement.children].indexOf(node);
-  revealObserver.observe(node);
-});
 reduced.addEventListener('change', () => {
   if (reduced.matches) section.getAnimations({ subtree: true }).forEach(animation => {
     if (animation instanceof Animation && !(animation instanceof CSSAnimation || animation instanceof CSSTransition)) animation.cancel();

@@ -247,7 +247,7 @@
   .about-education__stack { grid-auto-rows: 1fr; }
 }
 
-.about-section { padding-block-start: clamp(48px, 5vw, 64px); }
+.about-section, .section-break + .section-placeholder { padding-block-start: clamp(96px, 14vh, 160px); }
 .about-intro + .about-block { margin-block-start: clamp(48px, 5vw, 64px); }
 @media (max-width: 767px) {
   .about-profile { row-gap: var(--space-8); }
@@ -270,8 +270,10 @@
 }
 @media (min-width: 768px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference) {
   .section-motion-exit {
-    transform: translateY(calc(-40px * var(--section-exit))) scale(calc(1 - .03 * var(--section-exit)));
-    opacity: calc(1 - .75 * var(--section-exit));
+    translate: 0 calc(-40px * var(--section-exit));
+    scale: calc(1 - .03 * var(--section-exit));
+    transform-origin: center top;
+    opacity: calc(1 - .85 * var(--section-exit));
     filter: blur(calc(6px * var(--section-exit)));
     will-change: transform, opacity, filter;
   }
@@ -286,3 +288,10 @@
 }
 .about-education__stack--wheel .about-education__card::after { transition: opacity .6s; }
 .about-education__stack--wheel [data-waiting] { visibility: hidden; opacity: 0; pointer-events: none; }
+
+.section-break { position: relative; display: flex; align-items: center; justify-content: flex-end; width: min(calc(100% - 32px), 1312px); margin: clamp(48px, 8vh, 96px) auto 0; }
+.section-break::before, .section-break::after { content: ""; position: absolute; inset-inline: 0 0; background: linear-gradient(90deg, transparent, var(--accent-fill), transparent); }
+.section-break::before { height: 12px; opacity: .22; filter: blur(5px); }
+.section-break::after { height: 1px; opacity: .8; }
+.section-break span { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--stroke); border-radius: 999px; padding: 6px 10px; background: var(--surface); color: var(--muted); font: .6875rem/1.4 var(--font-mono); letter-spacing: .09em; }
+.section-break span::before, .section-break span::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent-text); }
