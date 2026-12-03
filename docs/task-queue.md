@@ -22,5 +22,6 @@
 - Finished: desktop checks passed. Added an explicit focus wrap after the mobile keyboard test exposed a browser focus gap.
 - Checks: desktop and phone inspector flows passed in both themes, including focus wrap, focus return, live URL, empty state, backdrop, filtering and reduced motion.
 - Finished: 320px reflow and inspector checks passed in both themes. The light text and control stroke pairs checked range from 5.95:1 to 6.87:1.
-- Remaining: none locally.
-- Next: publish this commit to main and verify the Vercel response.
+- Deployment: verified Vercel serves all 14 cards, the About count and the inspector keyboard fix.
+- Remaining: none.
+- Next: no queued work.
