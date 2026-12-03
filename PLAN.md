@@ -184,8 +184,8 @@
   - [ ] Confirm the final titles of the two Soar High courses.
 - [x] Phase 6 — Gallery
 - [x] Phase 7 — Credentials
-- [ ] Phase 8 — Resume
-- [ ] Phase 9 — QA + polish + deploy
+- [x] Phase 8 — Resume
+- [x] Phase 9 — QA + polish + deploy
   - [x] Commit pending artwork and glyph changes, remove the superseded Hush file, and review ignored files.
   - [x] Add GitHub Pages metadata and verify the portfolio under the former local preview subpath.
   - [x] Deploy to [Vercel](https://strawberrycha.vercel.app/) and verify the production routes, metadata, and browser interactions.

@@ -132,6 +132,8 @@ try {
     const drawerPage = await open(theme, 360, 800);
     for (const [width, height] of [[320,568], [360,640], [360,700], [360,800], [375,667], [390,844], [412,915], [430,932], [667,375]]) {
       await drawerPage.setViewportSize({ width, height });
+      // Chromium updates mobile touch hit testing after the viewport resumes painting.
+      await drawerPage.waitForTimeout(250);
       await drawerPage.locator('[data-menu-toggle]').tap();
       const panel = drawerPage.locator('.site-drawer__panel');
       await panel.waitFor();

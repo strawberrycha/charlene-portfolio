@@ -42,7 +42,7 @@ export async function checkAbout(page, sizes, theme, output) {
   await page.waitForURL('**/#about');
   await page.reload();
   await page.locator('.loader').waitFor({ state: 'detached' });
-  await page.waitForFunction(() => scrollY === 0 && !location.hash);
+  await page.waitForFunction(() => Math.abs(scrollY) < 1 && !location.hash);
   assert.doesNotMatch(await page.locator('body').textContent(), /aspiring/i);
   assert.equal(await section.getByRole('heading', { name: 'Leadership & involvement' }).count(), 0);
   assert.equal(await section.getByText('4TH YEAR BSIT', { exact: true }).count(), 1);

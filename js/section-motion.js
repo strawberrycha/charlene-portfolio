@@ -113,6 +113,8 @@ function onScroll() {
   clearTimeout(settled);
   settled = setTimeout(schedule, 150);
 }
+// Listen on both window and document for viewport and overflow-container scrolls.
+window.addEventListener('scroll', onScroll, { passive: true });
 document.addEventListener('scroll', onScroll, { capture: true, passive: true });
 document.addEventListener('scrollend', schedule, { capture: true, passive: true });
 for (const event of ['resize', 'orientationchange', 'load', 'hashchange', 'popstate', 'pageshow']) {
@@ -125,6 +127,10 @@ document.fonts.ready.then(schedule);
 document.fonts.addEventListener('loadingdone', schedule);
 const layout = new ResizeObserver(schedule);
 layout.observe(document.body);
-dividers.forEach(({ node }) => layout.observe(node));
+const boundaryViewport = new IntersectionObserver(schedule, { rootMargin: '144px 0px', threshold: [0, .25, .5, .75, 1] });
+dividers.forEach(({ node }) => {
+  layout.observe(node);
+  boundaryViewport.observe(node);
+});
 reduced.addEventListener('change', prepare);
 prepare();
