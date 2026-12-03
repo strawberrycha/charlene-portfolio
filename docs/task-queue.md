@@ -12,7 +12,7 @@
 - Finished: implemented the responsive clearcoat-style reflection, accessible back contacts and scroll exit.
 - Checks: desktop and phone Chrome suites passed in both themes, including drag, spring return, tap, keyboard flip and reduced motion. LinkedIn has no confirmed URL and remains unlinked.
 - Remaining: none locally.
-- Next: deploy the validated card, then begin Tech Stack.
+- Deployment: pushed the validated card and verified the Vercel response includes the reflection.
 
 ## 2. Tech Stack — in progress
 
@@ -20,4 +20,5 @@
 - Remaining: build and verify the data-driven Tech Stack and Inspect dialog.
 - Finished: built the responsive editorial grid, counted filters, paused marquee, scoped inspection dialog and fine-pointer halo.
 - Finished: desktop checks passed. Added an explicit focus wrap after the mobile keyboard test exposed a browser focus gap.
-- Next: rerun mobile focus, reflow and reduced-motion checks, then deploy.
+- Checks: desktop and phone inspector flows passed in both themes, including focus wrap, focus return, live URL, empty state, backdrop, filtering and reduced motion.
+- Next: confirm 320px and deploy the completed stack.

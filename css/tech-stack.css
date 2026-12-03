@@ -45,14 +45,16 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .tech-card:hover, .tech-inspector button:hover { border-color: var(--accent-text); }
-  .tech-marquee__item:hover .tech-icon { scale: 1.1; }
 }
 [data-scroll-motion="tech-card"] { --scroll-motion-duration: 450ms; --scroll-motion-delay: var(--tech-delay, 0ms); --scroll-motion-offset: 20px; --scroll-motion-scale: .985; --scroll-motion-blur: 0px; }
 [data-scroll-motion="tech-marquee"] { --scroll-motion-duration: 600ms; --scroll-motion-offset: 18px; --scroll-motion-blur: 6px; }
 [data-scroll-motion="tech-filters"] { --scroll-motion-duration: 560ms; --scroll-motion-offset: 16px; --scroll-motion-blur: 5px; }
 @media (prefers-reduced-motion: no-preference) {
   .tech-card { transition: border-color 300ms, translate 300ms; }
-  @media (hover: hover) and (pointer: fine) { .tech-card:hover { translate: 0 -4px; } }
+  @media (hover: hover) and (pointer: fine) {
+    .tech-card:hover { translate: 0 -4px; }
+    .tech-marquee__item:hover .tech-icon { scale: 1.1; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .tech-marquee__pause { display: none; }
