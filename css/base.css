@@ -33,6 +33,9 @@ html {
   outline-offset: 3px;
 }
 
+/* Programmatic section focus moves the reading position without framing the page. */
+main section[tabindex="-1"]:focus-visible { outline: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
