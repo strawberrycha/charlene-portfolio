@@ -526,7 +526,6 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
                     <button
                       key={proj.id}
                       type="button"
-                      disabled={!proj.url}
                       onClick={() => {
                         setInspectedTech(null);
                         onSelectProject(proj);

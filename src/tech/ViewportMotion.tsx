@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { observeScrollMotion } from 'portfolio:section-motion';
 
 // Use the site's viewport observer while retaining the reference motion values.
-export function viewportMotion(Component: typeof motion.div | typeof motion.button) {
+export function viewportMotion(Component: typeof motion.div | typeof motion.button | typeof motion.article) {
   return function ViewportMotion({
     ref, viewport, whileInView, initial, ...props
   }: any) {
@@ -28,3 +28,5 @@ export function viewportMotion(Component: typeof motion.div | typeof motion.butt
 
 export const ViewportDiv = viewportMotion(motion.div);
 export const ViewportButton = viewportMotion(motion.button);
+
+export const ViewportArticle = viewportMotion(motion.article);

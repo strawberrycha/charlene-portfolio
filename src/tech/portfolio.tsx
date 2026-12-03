@@ -1,3 +1,4 @@
+import '../projects/portfolio';
 import React, { useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
@@ -30,7 +31,7 @@ if (host) {
       <MotionConfig reducedMotion="user">
         <CustomCursor host={host!} />
         <TechStackSection onSelectProject={project => {
-          if (project.url) window.open(project.url, '_blank', 'noopener,noreferrer');
+          window.dispatchEvent(new CustomEvent('portfolio:project', { detail: project.name }));
         }} />
       </MotionConfig>
     );

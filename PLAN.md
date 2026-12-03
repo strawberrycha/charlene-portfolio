@@ -144,7 +144,7 @@
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
   - [x] Verify the Home light mode at four viewport sizes, capture the loader and interactive states, and compare the unchanged dark styling.
   - [ ] Optional: Add a royalty-free recording and its attribution.
-- [ ] Phase 3 — Projects
+- [x] Phase 3 — Projects
 - [x] Phase 4 — Tech Stack
   - [x] Build the data-driven technology grid, filters, icon marquee and accessible project inspector.
 - [x] Phase 5 — About and Career Highlights

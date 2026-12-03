@@ -22,3 +22,7 @@ button:disabled { cursor: default; }
 .font-mono { font-family: var(--font-mono); }
 #tech-reference button:not(:disabled) { min-height: 44px; }
 #tech-reference [role="dialog"] button:not(:disabled) { min-width: 44px; }
+
+@source "../projects";
+#projects-reference :is(button, a[href]), [role="dialog"] button { min-height:44px; }
+#projects-reference img[src$="logo.svg"], [role="dialog"] img[src$="logo.svg"] { object-fit: contain; }

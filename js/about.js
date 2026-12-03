@@ -1,6 +1,10 @@
+import { projects } from '../assets/data/projects.js';
+
 const section = document.querySelector('#about');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const cards = section.querySelectorAll('.about-stat');
+const projectCount = section.querySelector('a[href="#projects"]').closest('.about-stat').querySelector('[data-count]');
+projectCount.dataset.count = projectCount.textContent = String(projects.length);
 
 const statsObserver = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
