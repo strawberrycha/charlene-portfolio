@@ -1,6 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { about } from '../js/data/about.js';
-import { site } from '../js/data/site.js';
 
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const number = value => String(value).padStart(2, '0');
@@ -135,13 +134,6 @@ const badge = `
               <p><strong>${escape(about.id.name)}</strong></p>
               <p>BSIT · BICOL UNIVERSITY POLANGUI</p>
               <p>@strawberrycha</p>
-              <p><a href="mailto:${site.email}">${escape(site.email)}</a></p>
-              <p><a href="tel:${site.phone.tel}">${escape(site.phone.display)}</a></p>
-              <div class="about-id__socials">
-                <a href="https://github.com/strawberrycha">GitHub</a>
-                ${site.linkedIn ? `<a href="${escape(site.linkedIn)}">LinkedIn</a>` : '<span aria-disabled="true">LinkedIn</span>'}
-                <a href="https://www.facebook.com/charlene.adille.3">Facebook</a>
-              </div>
               <p class="about-id__motto">${escape(about.motto)}</p>
               <span class="about-id__barcode" aria-hidden="true"></span>
             </div>
@@ -194,4 +186,3 @@ const section = `      <!-- highlights:start -->
       </section>
       <!-- highlights:end -->`;
 await writeFile(index, page.replace(/^[ \t]*<!-- highlights:start -->[\s\S]*?<!-- highlights:end -->/m, () => section));
-
