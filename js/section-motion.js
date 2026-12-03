@@ -4,7 +4,8 @@ const observer = new IntersectionObserver(entries => {
     target.classList.toggle('scroll-motion-outside', !isIntersecting);
   }
 }, { rootMargin: '-60px 0px' });
-document.querySelectorAll('[data-scroll-motion]:not([data-scroll-motion="divider"])').forEach(node => observer.observe(node));
+export function observeScrollMotion(node) { observer.observe(node); }
+document.querySelectorAll('[data-scroll-motion]:not([data-scroll-motion="divider"])').forEach(observeScrollMotion);
 
 const clamp = n => Math.max(0, Math.min(1, n));
 const eased = 'cubic-bezier(.22, 1, .36, 1)';

@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { about } from '../js/data/about.js';
+import { site } from '../js/data/site.js';
 
 const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const number = value => String(value).padStart(2, '0');
@@ -115,7 +116,7 @@ const badge = `
             <div class="about-id__interaction">
             <div class="about-id__swing">
             <div class="about-id__faces">
-            <div class="about-id__card about-id__front">
+            <div class="about-id__card about-id__front" role="group" aria-label="ID card front">
               <span class="about-id__slot" aria-hidden="true"></span>
               ${logo}
               <picture>
@@ -126,11 +127,21 @@ const badge = `
               <p>${escape(about.id.program)}</p>
               <p>${escape(about.id.year)}</p>
               <span class="about-id__barcode" aria-hidden="true"></span>
+              <span class="about-id__reflection" aria-hidden="true"></span>
             </div>
-            <div class="about-id__card about-id__back" aria-hidden="true">
+            <div class="about-id__card about-id__back" role="group" aria-label="ID card back" aria-hidden="true" inert>
               <span class="about-id__slot" aria-hidden="true"></span>
               ${logo}
-              <p><strong>@strawberrycha</strong></p>
+              <p><strong>${escape(about.id.name)}</strong></p>
+              <p>BSIT · BICOL UNIVERSITY POLANGUI</p>
+              <p>@strawberrycha</p>
+              <p><a href="mailto:${site.email}">${escape(site.email)}</a></p>
+              <p><a href="tel:${site.phone.tel}">${escape(site.phone.display)}</a></p>
+              <div class="about-id__socials">
+                <a href="https://github.com/strawberrycha">GitHub</a>
+                ${site.linkedIn ? `<a href="${escape(site.linkedIn)}">LinkedIn</a>` : '<span aria-disabled="true">LinkedIn</span>'}
+                <a href="https://www.facebook.com/charlene.adille.3">Facebook</a>
+              </div>
               <p class="about-id__motto">${escape(about.motto)}</p>
               <span class="about-id__barcode" aria-hidden="true"></span>
             </div>
@@ -138,7 +149,7 @@ const badge = `
             </div>
             <button class="about-id__flip" type="button" aria-label="Flip portfolio ID card" aria-pressed="false" hidden></button>
             </div>
-            <p class="about-id__hint" hidden>Drag the card, click to flip</p>
+            <p class="about-id__hint" hidden><span class="about-id__hint-fine">Drag or click pass to flip · @strawberrycha</span><span class="about-id__hint-touch">Tap to flip</span></p>
           </div>`;
 
 const education = about.education.entries;

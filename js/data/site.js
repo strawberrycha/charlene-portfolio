@@ -10,7 +10,7 @@ export const site = Object.freeze({
   linkedIn: null
 });
 
-const interests = document.querySelector('.hero__interests ul');
+const interests = typeof document === 'undefined' ? null : document.querySelector('.hero__interests ul');
 interests?.replaceChildren(...site.interests.map(text => {
   const item = document.createElement('li');
   item.textContent = text;

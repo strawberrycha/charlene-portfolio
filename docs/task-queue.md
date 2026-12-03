@@ -9,7 +9,8 @@
 ## 1. ID card — in progress
 
 - Finished: inspected the reference lanyard and identified its clearcoat materials and directional lights.
-- Remaining: preserve the front, add the back contact layout and reflection, and verify motion, touch, keyboard and both themes before deployment.
+- Finished: implemented the responsive clearcoat-style reflection, accessible back contacts and scroll exit.
+- Remaining: verify motion, touch, keyboard and both themes before deployment.
 - Next: implement and test the card.
 
 ## 2. Tech Stack — not started
