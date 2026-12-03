@@ -47,7 +47,7 @@ dialog.innerHTML = `
       <li><a data-resume-github target="_blank" rel="noopener noreferrer"></a> ${icon('external')}</li>
       <li><button type="button" data-resume-linkedin>LinkedIn</button> <span role="status"></span></li>
     </ul>
-    <div class="resume__sections"></div>
+    <div class="resume__sections" data-scroll-motion></div>
   </article>`;
 
 const select = selector => dialog.querySelector(selector);

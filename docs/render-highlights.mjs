@@ -9,7 +9,7 @@ const statTargets = ['#education', '#tech-stack', '#projects', '#credentials'];
 const block = (index, body) => {
   const [title, description] = about.blocks[index - 1];
   return `
-        <div class="about-block" aria-labelledby="about-block-${index}">
+        <div class="about-block" data-scroll-motion aria-labelledby="about-block-${index}">
           <header class="about-block__header">
             <p class="about-eyebrow">01.${index} · ${escape(title)}</p>
             <h3 id="about-block-${index}">${escape(title)}</h3>
@@ -27,7 +27,7 @@ const stickers = [
   ['Cybersecurity', 'M12 2 4 6v5q0 7 8 11 8-4 8-11V6Zm-3 10 2 2 4-4']
 ];
 sections.push(`
-        <header class="about-intro">
+        <header class="about-intro" data-scroll-motion>
           <h2 id="about-heading">${escape(introStart)}<em>${escape(introEmphasis)}</em></h2>
           <div class="about-intro__copy"><p>${introLead}</p><p>${escape(introText.slice(split + 1))}</p></div>
           <ul class="about-stickers">${stickers.map(([label, path]) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>${label}</li>`).join('')}</ul>
@@ -177,7 +177,7 @@ const page = await readFile(index, 'utf8');
 const section = `      <!-- highlights:start -->
       <section class="about-section" id="about" tabindex="-1" aria-labelledby="about-heading">
         <div class="site-container">
-        <p class="about-heading">${escape(about.heading)}</p>${sections.join('\n')}
+        <p class="about-heading" data-scroll-motion>${escape(about.heading)}</p>${sections.join('\n')}
         </div>
       </section>
       <!-- highlights:end -->`;
