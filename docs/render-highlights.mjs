@@ -116,7 +116,7 @@ const badge = `
             <div class="about-id__interaction">
             <div class="about-id__swing">
             <div class="about-id__faces">
-            <div class="about-id__card about-id__front" role="group" aria-label="ID card front">
+            <div class="about-id__card about-id__front">
               <span class="about-id__slot" aria-hidden="true"></span>
               ${logo}
               <picture>
@@ -127,7 +127,6 @@ const badge = `
               <p>${escape(about.id.program)}</p>
               <p>${escape(about.id.year)}</p>
               <span class="about-id__barcode" aria-hidden="true"></span>
-              <span class="about-id__reflection" aria-hidden="true"></span>
             </div>
             <div class="about-id__card about-id__back" role="group" aria-label="ID card back" aria-hidden="true" inert>
               <span class="about-id__slot" aria-hidden="true"></span>
