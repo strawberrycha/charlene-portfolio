@@ -339,7 +339,7 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
           transition={{ duration: 0.56, ease: [0.22, 1, 0.36, 1] }}
           role="group"
           aria-label="Filter technologies by category"
-          className="flex flex-wrap items-center gap-2 pb-8 mb-10 border-b border-stroke"
+          className="flex items-center gap-2 overflow-x-auto sm:flex-wrap pb-8 mb-10 border-b border-stroke"
         >
           {FILTER_TABS.map((category, idx) => {
             const isActive = selectedCategory === category;
@@ -360,7 +360,7 @@ export const TechStackSection: React.FC<TechStackSectionProps> = ({
                 aria-pressed={isActive}
                 onClick={() => setSelectedCategory(category)}
                 onKeyDown={(e) => handleCategoryKeyDown(e, idx)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap border ${
+                className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm transition-all cursor-pointer whitespace-nowrap border ${
                   isActive
                     ? 'bg-text-primary text-bg border-text-primary font-medium'
                     : 'bg-surface/60 text-muted border-stroke hover:text-text-primary hover:border-accent/50'
