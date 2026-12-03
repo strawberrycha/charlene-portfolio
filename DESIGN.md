@@ -144,3 +144,5 @@ The photo board uses the unfiltered portrait with a torn-edge mask, a separate p
 Education uses a layered box for fine pointers with motion enabled. Wheel input changes one card per gesture and passes through to the page at either end. Touch layouts use the native 24 px sticky offsets. Reduced motion restores the natural document list and shows all connector lines immediately. The ID button supports native keyboard and touch activation. Its reduced-motion state switches sides immediately, and the animated swing stays within the available viewport clearance.
 
 About uses a lighter marker tint in dark mode to retain at least 5:1 resting contrast with the existing muted text. The glow dividers and per-element exit are independent of the education wheel box.
+
+Scroll motion uses a shared viewport observer. Sections replay the reference entrance in both directions, with an opacity-only transition under reduced motion. Resume content uses the same observer inside its modal. The lanyard uses the reference 640 ms entrance independently of its local pendulum.

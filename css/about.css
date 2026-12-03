@@ -385,3 +385,14 @@
   [data-scroll-motion="divider"].scroll-motion-outside::after { opacity: 0; scale: 0 1; filter: blur(8px); }
   [data-scroll-motion="divider"].scroll-motion-outside span { opacity: 0; scale: .86; translate: 0 6px; filter: blur(10px); }
 }
+
+.about-hand-anchor { position: absolute; left: 49%; top: 0; margin-top: 63.47%; width: 1px; height: 1px; pointer-events: none; }
+
+@media (max-width: 767px), (pointer: coarse) {
+  [data-scroll-motion="education-controls"] { transition-property: opacity; }
+  [data-scroll-motion="education-controls"].scroll-motion-outside { translate: none; scale: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-id--awaiting-entrance { opacity: 0; transform: translateY(26px) scale(.985); }
+}

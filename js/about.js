@@ -67,7 +67,10 @@ chips.forEach((chip, index) => chip.addEventListener('click', () => {
   const offset = reduced.matches ? 112 : restingTop(index);
   const gap = parseFloat(getComputedStyle(stack).rowGap);
   const offsetTop = education.slice(0, index).reduce((total, card) => total + card.offsetHeight + gap, 0);
-  const origin = stack.getBoundingClientRect().top + scrollY;
+  // Measure the layout position independently of the section entrance.
+  const translate = getComputedStyle(stack).translate;
+  const animatedOffset = parseFloat(translate.split(' ')[1]) || 0;
+  const origin = stack.getBoundingClientRect().top + scrollY - animatedOffset;
   scrollTo({ top: origin + offsetTop - offset, behavior: reduced.matches ? 'instant' : 'smooth' });
 }));
 section.querySelector('.about-education__chips').hidden = false;
@@ -349,7 +352,7 @@ let canSeeHand = false;
 const handReveal = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {
     if (target === boardIntro && isIntersecting) sawBoardIntro = true;
-    if (target === photo) canSeeHand = isIntersecting;
+    if (target !== boardIntro) canSeeHand = isIntersecting;
   }
   if (!sawBoardIntro || !canSeeHand) return;
   handReveal.disconnect();
@@ -358,7 +361,7 @@ const handReveal = new IntersectionObserver(entries => {
   playPhotoBurst(image.left + image.width * .49, image.top + image.height * .68, true);
 }, { threshold: .2 });
 handReveal.observe(boardIntro);
-handReveal.observe(photo);
+handReveal.observe(board.querySelector('.about-hand-anchor'));
 
 const traits = [...section.querySelectorAll('.about-subcard')];
 function drawTrait(card, stagger = 0) {

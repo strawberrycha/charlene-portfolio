@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — About and Career Highlights
+  - [x] Use the reference lanyard entrance on the existing 2D ID and retain the drag and flip.
   - [x] Reuse the photo burst once at the image-relative open hand when the board appears.
   - [x] Give the separator glow lines and labels reversible viewport motion.
   - [x] Share reversible viewport transitions across About blocks, portfolio sections and Resume.

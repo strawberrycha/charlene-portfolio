@@ -196,6 +196,24 @@ export async function checkAbout(page, sizes, theme, output) {
     assert.equal(await flip.getAttribute('aria-pressed'), 'true');
     await flip.tap();
     assert.equal(await flip.getAttribute('aria-pressed'), 'false');
+    const divider = page.locator('.section-break').first();
+    for (const width of [320, 360, 767, 768]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await divider.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('.section-break')).opacity === '1');
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await page.waitForFunction(() => {
+        const style = getComputedStyle(document.querySelector('.section-break'));
+        return style.opacity === '0' && style.filter === 'blur(10px)';
+      });
+      assert.ok(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth));
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      assert.deepEqual(await divider.evaluate(node => {
+        const style = getComputedStyle(node);
+        return [style.translate, style.filter];
+      }), ['none', 'none']);
+    }
   }
 }
 
@@ -210,52 +228,60 @@ export async function checkAboutInteractions(page, output, theme) {
   await page.waitForFunction(() => scrollY === 0 && !location.hash);
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForFunction(() => document.querySelector('.about-intro').classList.contains('section-motion-pending'));
-  assert.equal(await page.locator('.about-intro').evaluate(node => getComputedStyle(node).opacity), '0');
   await page.locator('.loader').waitFor({ state: 'detached' });
-  await page.locator('.about-intro').evaluate(node => node.scrollIntoView({ behavior: 'instant' }));
+  const intro = page.locator('.about-intro');
+  const divider = page.locator('.section-break').first();
+  await intro.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.about-intro')).opacity === '1');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
   await page.waitForFunction(() => {
-    const style = getComputedStyle(document.querySelector('.about-intro'));
-    return style.opacity === '1' && style.transform === 'none' && style.filter === 'none';
+    const intro = getComputedStyle(document.querySelector('.about-intro'));
+    return intro.opacity === '0' && intro.filter === 'blur(8px)';
   });
-  const highlight = page.locator('.about-stat').first();
-  await highlight.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => {
-    const node = document.querySelector('.about-stat');
-    return !node.classList.contains('section-motion-pending') && !node.getAnimations().length;
-  });
-  await highlight.evaluate(node => {
-    const nav = document.querySelector('.site-nav').getBoundingClientRect();
-    scrollBy({ top: node.getBoundingClientRect().bottom - nav.bottom - 40, behavior: 'instant' });
-  });
-  await page.waitForFunction(() => {
-    const style = getComputedStyle(document.querySelector('.about-stat'));
-    return Number(style.opacity) < 1 && style.filter.includes('blur');
-  });
-  await shot(page, output, theme + '-card-exit', '');
+  await divider.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.section-break')).opacity === '1');
+  await intro.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const board = page.locator('.about-profile');
-  await board.scrollIntoViewIfNeeded();
   const portrait = board.locator('.about-profile__photo');
-  await portrait.click({ force: true });
-  assert.ok(await board.locator('.about-particle').count() >= 6);
+  await page.locator('#about-block-2').evaluate(node => node.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await portrait.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const particles = board.locator('.about-particle');
+  await particles.first().waitFor({ state: 'attached' });
+  assert.ok(await particles.count() >= 6);
   assert.ok(await board.locator('.about-ripple').count() >= 1);
   assert.ok(await board.locator('.about-particle-layer > *').count() <= 40);
+  const recordedPosition = await particles.first().evaluate(node => {
+    const photo = document.querySelector('.about-profile__photo img').getBoundingClientRect();
+    const layer = node.parentElement.getBoundingClientRect();
+    return [
+      (layer.left + layer.width * parseFloat(node.style.left) / 100 - photo.left) / photo.width,
+      (layer.top + layer.height * parseFloat(node.style.top) / 100 - photo.top) / photo.height,
+    ];
+  });
+  assert.ok(Math.abs(recordedPosition[0] - .49) < .02 && Math.abs(recordedPosition[1] - .68) < .02);
+  await particles.first().waitFor({ state: 'detached', timeout: 2000 });
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await portrait.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('[aria-labelledby="about-block-2"]')).opacity === '1');
+  assert.equal(await particles.count(), 0);
+  await portrait.click({ force: true });
+  assert.ok(await particles.count() >= 6);
   await shot(board, output, theme + '-photo-burst');
-  await board.locator('.about-particle-layer > *').first().waitFor({ state: 'detached', timeout: 2000 });
   const stack = page.getByRole('group', { name: 'Education', exact: true });
   const chips = page.getByRole('group', { name: 'Education levels' }).getByRole('button');
   await page.locator('.about-education').evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const id = page.locator('.about-id');
   await page.waitForFunction(() => document.querySelector('.about-id').getAnimations().some(
-    animation => animation.effect.getKeyframes()[0]?.transform === 'translateY(-140px)'
+    animation => animation.effect.getKeyframes()[0]?.transform === 'translateY(26px) scale(0.985)'
   ), null, { timeout: 1500 }).catch(() => {});
   const paused = await id.evaluate(node => {
-    const drop = node.getAnimations().find(animation => animation.effect.getKeyframes()[0]?.transform === 'translateY(-140px)');
+    const drop = node.getAnimations().find(animation => animation.effect.getKeyframes()[0]?.transform === 'translateY(26px) scale(0.985)');
     if (!drop) return false;
     drop.pause();
     drop.currentTime = 190;
     return true;
   });
+  assert.equal(paused, true, 'Reference lanyard entrance starts when visible');
   if (paused) {
     await shot(page, output, theme + '-id-mid-entrance', '');
     await id.evaluate(node => node.getAnimations().forEach(animation => { if (animation.playState === 'paused') animation.play(); }));

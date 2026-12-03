@@ -9,8 +9,8 @@ const statTargets = ['#education', '#tech-stack', '#projects', '#credentials'];
 const block = (index, body) => {
   const [title, description] = about.blocks[index - 1];
   return `
-        <div class="about-block" data-scroll-motion aria-labelledby="about-block-${index}">
-          <header class="about-block__header">
+        <div class="about-block"${index === 4 ? '' : ' data-scroll-motion'} aria-labelledby="about-block-${index}">
+          <header class="about-block__header"${index === 4 ? ' data-scroll-motion' : ''}>
             <p class="about-eyebrow">01.${index} · ${escape(title)}</p>
             <h3 id="about-block-${index}">${escape(title)}</h3>
             <p>${escape(description)}</p>
@@ -78,6 +78,7 @@ sections.push(block(2, `
               <img src="./assets/images/cha-2-crop.png" width="900" height="840" loading="lazy" decoding="async" alt="${escape(about.photo.alt)}">
             </picture>
             <span class="about-pencil-layer" aria-hidden="true"></span>
+            <span class="about-hand-anchor" aria-hidden="true"></span>
             <span class="about-tape" aria-hidden="true"></span>
 ${doodles.map((path, index) => `            <svg class="about-doodle about-doodle--${index + 1}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${index < 2 ? '<path class="about-berry-body" d="M12 6Q3 3 3 11q0 5 7 10 2 2 4 0 7-5 7-10 0-8-9-5Z"/><path class="about-berry-cap" d="M12 7 7 4l4 1 1-3 2 3 4-1-5 3"/><path d="M8 11v1m8-1v1m-4 3v1m-3 1v1m6-1v1"/>' : '<path d="' + path + '"/>'}</svg>`).join('\n')}
             <figcaption>${escape(about.motto)}</figcaption>
@@ -146,14 +147,14 @@ const graduationCap = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="fa
 sections.push(block(4,`
         <div class="about-education">
           <div class="about-education__main">
-            <div class="about-education__header">
+            <div class="about-education__header" data-scroll-motion="education-controls">
               <p class="about-eyebrow" id="education-heading">Education</p>
               <div class="about-education__chips" role="group" aria-label="Education levels" hidden>
 ${education.map(({ level }, i) => `                <button type="button" aria-label="${escape(level)}" aria-controls="education-${i + 1}"${i === 0 ? ' aria-current="true"' : ''}>${number(i + 1)}</button>`).join('\n')}
               </div>
               <p class="about-eyebrow">${escape(about.education.range)}</p>
             </div>
-            <ol id="education" class="about-education__stack" tabindex="-1" aria-labelledby="education-heading">
+            <ol id="education" class="about-education__stack" data-scroll-motion="education-controls" tabindex="-1" aria-labelledby="education-heading">
 ${education.map(({ level, school, years, title, details }, i) => `              <li class="about-education__card" id="education-${i + 1}" tabindex="-1" style="--card-index: ${i}">
                 <div class="about-education__meta">
                   <span class="about-education__tag">${graduationCap} ${escape(level)}</span>

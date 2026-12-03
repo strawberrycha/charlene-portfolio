@@ -1,6 +1,5 @@
 const badge = document.querySelector('.about-id');
 const supported = matchMedia('(prefers-reduced-motion: no-preference)');
-const entranceMode = matchMedia('(min-width: 768px) and (pointer: fine) and (hover: hover) and (prefers-reduced-motion: no-preference)');
 const swing = badge.querySelector('.about-id__swing');
 const ring = badge.querySelector('.about-id__ring');
 const button = badge.querySelector('.about-id__flip');
@@ -37,24 +36,24 @@ function sync() {
 }
 
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(badge);
-let armed = true;
-new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) {
-    if (entry.boundingClientRect.top > 0) armed = true;
-    return;
-  }
-  if (!armed || !entranceMode.matches) return;
-  armed = false;
-  angle = 24;
-  velocity = 0;
-  render();
-  entrance?.cancel();
+// AboutSection.tsx uses this entrance around its separate 3D lanyard.
+const entranceObserver = new IntersectionObserver(([entry]) => {
+  if (entry.intersectionRatio < .15) return;
+  entranceObserver.unobserve(badge);
+  badge.classList.remove('about-id--awaiting-entrance');
+  if (!supported.matches || badge.contains(document.activeElement)) return;
   entrance = badge.animate([
-    { transform: 'translateY(-140px)' },
-    { transform: 'translateY(9px)', offset: .66 },
-    { transform: 'translateY(0)' }
-  ], { duration: 720, easing: 'cubic-bezier(.22, 1, .36, 1)' });
-}, { threshold: .35 }).observe(badge.closest('.about-education'));
+    { opacity: 0, transform: 'translateY(26px) scale(.985)' },
+    { opacity: 1, transform: 'none' }
+  ], { duration: 640, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+}, { threshold: .15, rootMargin: '-20px 0px' });
+badge.classList.add('about-id--awaiting-entrance');
+entranceObserver.observe(badge);
+badge.addEventListener('focusin', () => {
+  entranceObserver.unobserve(badge);
+  badge.classList.remove('about-id--awaiting-entrance');
+  entrance?.cancel();
+});
 supported.addEventListener('change', sync);
 document.addEventListener('visibilitychange', sync);
 
