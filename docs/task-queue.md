@@ -14,8 +14,8 @@
 - Remaining: none locally.
 - Next: deploy the validated card, then begin Tech Stack.
 
-## 2. Tech Stack — not started
+## 2. Tech Stack — in progress
 
-- Finished: brief recorded.
+- Finished: reviewed the source and defined all 14 technologies and the supplied project notes. About derives its count from that shared data.
 - Remaining: build and verify the data-driven Tech Stack and Inspect dialog.
-- Next: begin after the ID card is verified and deployed.
+- Next: render the original editorial grid and implement the inspector.

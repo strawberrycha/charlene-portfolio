@@ -50,7 +50,7 @@ export async function checkAbout(page, sizes, theme, output) {
     return targets.every(target => ['wheel', 'touchmove'].every(type =>
       target.dispatchEvent(new Event(type, { bubbles: true, cancelable: true }))));
   }), true, 'Wheel and touch move remain uncanceled');
-  assert.deepEqual(await section.locator('.about-stat__value').allTextContents(), ['4th Yr', '12', '10', '07']);
+  assert.deepEqual(await section.locator('.about-stat__value').allTextContents(), ['4th Yr', String(about.highlights[1].value), '10', '07']);
   assert.equal(await section.locator('.about-education__header > p:last-child').textContent(), '2011 — 2027');
   assert.doesNotMatch((await section.textContent()).replace('2011 — 2027',''), /[—\[\]]/u);
 

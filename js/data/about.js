@@ -1,4 +1,4 @@
-import { technologies } from './tech.js';
+import { technologies } from '../../assets/data/tech-stack.js';
 import { credentials } from './credentials.js';
 
 export const about = {
