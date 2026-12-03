@@ -21,7 +21,7 @@ const presets = {
 };
 const dividers = [...document.querySelectorAll('[data-scroll-motion="divider"]')].map(node => {
   node.querySelector('.section-break__label').textContent = node.dataset.label;
-  return { node, beam: node.querySelector('.section-break__beam'), row: node.querySelector('.section-break__row'), dialog: node.closest('dialog') };
+  return { node, row: node.querySelector('.section-break__row'), dialog: node.closest('dialog') };
 });
 let frame;
 let settled;
@@ -73,7 +73,6 @@ function draw() {
     if (divider.previous === progress) return;
     divider.previous = progress;
     const time = progress * 1150;
-    drawBeam(divider.beam, clamp(time / 850));
     divider.row.style.opacity = reduced.matches ? progress : '';
     for (const [name, effect] of divider.effects) {
       // The reference pulse loops in real time. Scrub one 5s cycle so reversal

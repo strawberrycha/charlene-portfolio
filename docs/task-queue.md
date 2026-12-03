@@ -1,27 +1,11 @@
 # Portfolio task queue
 
-## 0. Earlier separator and fade fixes — done
-
-- Finished: verified the deployed two-line boundary, shared fade code and section-focus outline fix. The existing Chrome regression covered both themes and phone widths.
-- Remaining: none.
-- Next: ID card.
-
-## 1. ID card — done
-
-- Finished: inspected the reference lanyard and identified its clearcoat materials and directional lights.
-- Finished: implemented the responsive clearcoat-style reflection, accessible back contacts and scroll exit.
-- Checks: desktop and phone Chrome suites passed in both themes, including drag, spring return, tap, keyboard flip and reduced motion. LinkedIn has no confirmed URL and remains unlinked.
-- Remaining: none locally.
-- Deployment: pushed the validated card and verified the Vercel response includes the reflection.
-
-## 2. Tech Stack — done
-
-- Finished: reviewed the source and defined all 14 technologies and the supplied project notes. About derives its count from that shared data.
-- Remaining: build and verify the data-driven Tech Stack and Inspect dialog.
-- Finished: built the responsive editorial grid, counted filters, paused marquee, scoped inspection dialog and fine-pointer halo.
-- Finished: desktop checks passed. Added an explicit focus wrap after the mobile keyboard test exposed a browser focus gap.
-- Checks: desktop and phone inspector flows passed in both themes, including focus wrap, focus return, live URL, empty state, backdrop, filtering and reduced motion.
-- Finished: 320px reflow and inspector checks passed in both themes. The light text and control stroke pairs checked range from 5.95:1 to 6.87:1.
-- Deployment: verified Vercel serves all 14 cards, the About count and the inspector keyboard fix.
-- Remaining: none.
-- Next: no queued work.
+| Order | Task | Status | Finished, remaining and next step |
+| --- | --- | --- | --- |
+| 0 | Earlier separator and fade work | done | Prior release verified on Vercel and in desktop/phone Chrome. No local unfinished work at the start of this queue. |
+| 1 | ID Card redo | in progress | Restored the front HTML and hanger from `1ea20fd`, removed the substitute reflection and front style overrides, and isolated the back from the front's sizing. Verified source equality and browser layout equality for the front, photo, hanger and Education geometry at 320, 390 and 1440 px. Both phone themes passed. A targeted Chrome check passed in desktop and touch-emulated layouts in both themes for the 640 ms entrance, tap or Enter, Space, labeled faces, pan-y, no horizontal overflow and reduced-motion swing shutdown. The broader desktop suite hit timing-sensitive wheel and entrance assertions on separate runs. Exact WebGL rope, flip and clearcoat are pending: the source depends on React, Three.js vectors, a PMREM environment and per-frame WebGL rendering. Copying them requires changes outside the permitted edits and transform/opacity-only constraints. Keep the local restore commit; hold deployment for 1R. |
+| 3 | Separator rule (1B, before Task 2) | done | Kept the Home beam and removed the five later beams. The same labeled single-line divider and scroll timeline remain. Chrome desktop and phone checks passed at 100% in both themes with slow and fast scrolls, nav jumps and the Resume dialog. Runtime changes are independent of the unpublished ID redo. Next: publish the isolated 1B patch. |
+| 2 | Tech Stack rules review | in progress | Audited the existing diff against the real TechStackSection.tsx. The deployed section is a vanilla implementation and did not meet the new literal-code provenance rule. The reference depends on React, Framer Motion, Lucide and React Icons. No out-of-scope portfolio changes were found in the scoped implementation. Keep the verified live version pending a permitted port. |
+| 4 | Projects | not started | Brief received. The reference component uses React and separate animation packages. Start only with an approved way to meet the literal-copy rule in this plain HTML/CSS/JS repo. |
+| 5 | Gallery | not started | No build brief was supplied for this task. The current section is a placeholder. |
+| 6 | Credentials | not started | Brief received, including the Chaevia source requirement. The reference uses React and Framer Motion. Existing credential data is unchanged. |
