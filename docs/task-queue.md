@@ -14,11 +14,13 @@
 - Remaining: none locally.
 - Deployment: pushed the validated card and verified the Vercel response includes the reflection.
 
-## 2. Tech Stack — in progress
+## 2. Tech Stack — done
 
 - Finished: reviewed the source and defined all 14 technologies and the supplied project notes. About derives its count from that shared data.
 - Remaining: build and verify the data-driven Tech Stack and Inspect dialog.
 - Finished: built the responsive editorial grid, counted filters, paused marquee, scoped inspection dialog and fine-pointer halo.
 - Finished: desktop checks passed. Added an explicit focus wrap after the mobile keyboard test exposed a browser focus gap.
 - Checks: desktop and phone inspector flows passed in both themes, including focus wrap, focus return, live URL, empty state, backdrop, filtering and reduced motion.
-- Next: confirm 320px and deploy the completed stack.
+- Finished: 320px reflow and inspector checks passed in both themes. The light text and control stroke pairs checked range from 5.95:1 to 6.87:1.
+- Remaining: none locally.
+- Next: publish this commit to main and verify the Vercel response.
