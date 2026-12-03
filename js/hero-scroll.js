@@ -10,7 +10,6 @@ function draw() {
   frame = undefined;
   if (compact.matches || reduced.matches || !started) {
     for (const layer of [content, stage]) layer.removeAttribute('style');
-    hero.style.removeProperty('--horizon');
     position = 0;
     return;
   }
@@ -23,7 +22,6 @@ function draw() {
   content.style.transform = 'translateY(' + -p * 76 + 'px) scale(' + (1 - p * 0.06) + ')';
   content.style.opacity = 1 - p;
   content.style.filter = p ? 'blur(' + p * 6 + 'px)' : '';
-  hero.style.setProperty('--horizon', Math.min(1, 0.14 + p * 2));
   if (target !== position) schedule();
 }
 function schedule() { frame ??= requestAnimationFrame(draw); }

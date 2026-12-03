@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — About and Career Highlights
+  - [x] Remove the duplicate Home horizon and synchronize all section fades with current geometry.
   - [x] Use the reference lanyard entrance on the existing 2D ID and retain the drag and flip.
   - [x] Reuse the photo burst once at the image-relative open hand when the board appears.
   - [x] Give the separator glow lines and labels reversible viewport motion.
