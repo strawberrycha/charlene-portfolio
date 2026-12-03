@@ -1,3 +1,4 @@
+import '../credentials/portfolio';
 import '../gallery/portfolio';
 import '../projects/portfolio';
 import React, { useLayoutEffect } from 'react';

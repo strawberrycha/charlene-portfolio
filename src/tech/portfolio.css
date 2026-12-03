@@ -41,3 +41,8 @@ button:disabled { cursor: default; }
 }
 
 @theme inline { --color-photo-text: var(--photo-text); --color-photo-muted: var(--photo-muted); --color-photo-shade: var(--photo-shade); }
+
+@source "../credentials";
+#credentials-reference :is(button, a[href]) { min-height:44px; }
+#credentials-reference [role="dialog"] button { min-width:44px; }
+#credentials-reference img[src$="logo.svg"] { object-fit:contain; padding: var(--space-8); }

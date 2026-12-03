@@ -183,7 +183,7 @@
   - [x] Set highlight totals, add the seven credentials, and replace elementary placeholders.
   - [ ] Confirm the final titles of the two Soar High courses.
 - [x] Phase 6 — Gallery
-- [ ] Phase 7 — Credentials
+- [x] Phase 7 — Credentials
 - [ ] Phase 8 — Resume
 - [ ] Phase 9 — QA + polish + deploy
   - [x] Commit pending artwork and glyph changes, remove the superseded Hush file, and review ignored files.

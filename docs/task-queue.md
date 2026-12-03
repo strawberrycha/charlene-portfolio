@@ -10,7 +10,7 @@ Brief: `e637bd98-740b-49fb-8607-27b95521a90b/Pasted text.txt`.
 | 3. Separator 1B | done | The requested two-line Home boundary and one-line later boundaries were already deployed as `e94137f`. |
 | 4. Projects | done | Ported ProjectsSection.tsx and ProjectModal.tsx. Verified 10 projects, filters, case studies, keyboard focus return, live links and reflow on Chrome desktop and phone in both themes. Next: Gallery. |
 | 5. Gallery | done | Ported ExplorationsSection.tsx, its GSAP columns and keyboard lightbox. Removed its star canvas. Added the supplied local photos, placeholders, and counted filters. Chrome passed in both themes on desktop and phone, including reflow at 320 px. Next: Credentials. |
-| 6. Credentials | not started | Keep the supplied brief and Chaevia source reference. |
+| 6. Credentials | done | Ported the reference credentials grid, archive list and zoomable dialog. Imported the complete Chaevia certificates and achievements records plus the current About honors. Both themes and phone Chrome passed the tabs, Highlights only, keyboard dialog, focus return and 320 px reflow checks. Next: final whole-site cross-check. |
 | 7. Final cross-check | not started | Run the full-site checks after the permitted implementations. |
 
 The supplied archive identifies Yashiro as its author, marks the package private, and contains no license file. It declares React 19, Three.js 0.187, Vite 8 and Framer Motion 14, while this portfolio runs on static HTML/CSS/JS. Charlene confirmed permission to reuse the reference. The branch adds only the reference React and Three.js runtime with Vite, leaving the published static page untouched. The WebGL release is now the production baseline.
@@ -60,3 +60,7 @@ The port retains the 260/24/.65 card tilt spring, reference grid and list, and .
 ## Gallery release
 
 The reference columns travel from 120 to −260 px and from 260 to −380 px with linear GSAP ScrollTrigger scrubbing. The card uses the original .55 s reveal. Photo and placeholder filters, modal focus return, and the no-star rule are portfolio adaptations. The phone and reduced-motion layouts use in-flow columns to keep all cards reachable. Files changed: src/gallery, assets/data/gallery.js, index.html, css/tokens.css, src/tech/portfolio.tsx and portfolio.css, and the package files for GSAP 3.15.1. The live desktop comparison measured the same 60 px heading with a 2 px difference in block width at 1366 px. The first 1920 px reference run timed out.
+
+## Credentials release
+
+Source: CertificationsSection.tsx. Retained the 260/24/.65 tilt spring, grid and archive modes, index controls, lightbox zoom and .2 s backdrop fade. Omitted the testimonial deck and verification links because the brief supplies neither testimonials nor verification URLs. Data comes from Chaevia assets/data/certificates.js and achievements.js plus President’s Lister in current About. No certificate file or date was added without source data. Local and reference headings measured 60 px on desktop and 36 px on phone, with matching 342 px phone block width. The first live 1920 px reference capture timed out. Files changed: src/credentials, assets/data/credentials.js, index.html, js/about.js and the entry and scoped CSS in src/tech.
