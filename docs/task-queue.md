@@ -9,3 +9,12 @@
 | 4 | Projects | not started | Brief received. The reference component uses React and separate animation packages. Start only with an approved way to meet the literal-copy rule in this plain HTML/CSS/JS repo. |
 | 5 | Gallery | not started | No build brief was supplied for this task. The current section is a placeholder. |
 | 6 | Credentials | not started | Brief received, including the Chaevia source requirement. The reference uses React and Framer Motion. Existing credential data is unchanged. |
+
+## Revised 1R source inventory
+
+- `src/components/AboutSection.tsx` mounts the lanyard, passes the card settings and owns the 640 ms viewport entrance.
+- `src/components/Lanyard.tsx` contains canvas setup, procedural fabric, clip and hook geometry, pointer and touch handlers, physics, materials and off-screen handling. The mounted component passes no strap image and imports no strap, clip or hook asset.
+- `public/assets/aistudio/Graphite_Portrait_Cutout_ab45af46.png` and `public/assets/aistudio/Orbital_Rift_Star_Emblem_85bf5aba.png` are the original face textures. No reference artwork was added to this portfolio.
+- `package.json` declares the React and Three.js runtime. The four-joint solver uses a 1/960 s maximum substep and a flip impulse of 9. Its glass is clearcoat lighting rendered by Three.js each frame.
+
+An unchanged replica would require the WebGL rendering pipeline and the reference star artwork. That conflicts with the transform/opacity-only and no-star requirements. The isolated replica and mechanics swap are pending. No substitute physics or lighting were added.

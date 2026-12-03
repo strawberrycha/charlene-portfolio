@@ -453,17 +453,12 @@
 }
 .about-id__faces { position: relative; z-index: 2; pointer-events: none; }
 .about-id__flip { z-index: 1; }
-.about-id[data-flipped] .about-id__back a { pointer-events: auto; }
 .about-id__back { position: absolute; inset: 0; overflow: auto; padding-inline: 12px; gap: 5px; }
 .about-id__back p { min-width: 0; overflow-wrap: anywhere; }
-.about-id__back a { color: var(--accent-text); }
-.about-id__socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 8px; font: .6875rem/1.4 var(--font-mono); }
-.about-id__back a { display: inline-flex; align-items: center; justify-content: center; min-height: 24px; }
 .about-id__hint-touch { display: none; }
 @media (pointer: coarse) {
   .about-id__hint-fine { display: none; }
   .about-id__hint-touch { display: inline; }
-  .about-id__back a { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .about-id .about-id__card { visibility: visible; transition: opacity 150ms; }
