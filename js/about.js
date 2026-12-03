@@ -317,7 +317,7 @@ const particleShapes = [
   '<svg viewBox="0 0 16 16"><path d="M8 14 2 8C-2 3 4 0 8 4c4-4 10-1 6 4Z"/></svg>',
   '<svg viewBox="0 0 16 16"><path d="M6 2h4v2h4v6h-2v2h-2v2H6v-2H4v-2H2V4h4Z"/></svg>'
 ];
-board.addEventListener('click', event => {
+function playPhotoBurst(x, y, automatic = false) {
   const now = performance.now();
   if (reduced.matches || now - lastBurst < 120) return;
   lastBurst = now;
@@ -330,17 +330,35 @@ board.addEventListener('click', event => {
     const node = document.createElement('span');
     node.className = ripple ? 'about-ripple' : 'about-particle';
     if (!ripple) node.innerHTML = particleShapes[i % 2];
-    node.style.left = (event.clientX - bounds.left) / bounds.width * 100 + '%';
-    node.style.top = (event.clientY - bounds.top) / bounds.height * 100 + '%';
+    node.style.left = (x - bounds.left) / bounds.width * 100 + '%';
+    node.style.top = (y - bounds.top) / bounds.height * 100 + '%';
     particleLayer.append(node);
     const transform = ripple ? 'scale(1)' : 'translate(' + random(-40,40) + 'px,-' + random(60,140) + 'px) rotate(' + random(-30,30) + 'deg) scale(' + random(.6,1.1) + ')';
     const animation = node.animate([
       { transform: ripple ? 'scale(0)' : 'none', opacity: .95 },
       { transform, opacity: 0 }
-    ], { duration: ripple ? 600 : random(900,1300), delay: ripple ? (i-count)*120 : 0, easing: 'ease-out', fill: 'backwards' });
+    ].flatMap((keyframe, index) => automatic && index === 0 ? [{ ...keyframe, opacity: 0 }, { opacity: .95, offset: .18 }] : [keyframe]), { duration: ripple ? 600 : random(900,1300), delay: ripple ? (i-count)*120 : 0, easing: 'ease-out', fill: 'backwards' });
     animation.finished.catch(() => {}).finally(() => node.remove());
   }
-});
+}
+board.addEventListener('click', event => playPhotoBurst(event.clientX, event.clientY));
+
+const boardIntro = section.querySelector('#about-block-2').closest('header');
+let sawBoardIntro = false;
+let canSeeHand = false;
+const handReveal = new IntersectionObserver(entries => {
+  for (const { target, isIntersecting } of entries) {
+    if (target === boardIntro && isIntersecting) sawBoardIntro = true;
+    if (target === photo) canSeeHand = isIntersecting;
+  }
+  if (!sawBoardIntro || !canSeeHand) return;
+  handReveal.disconnect();
+  if (reduced.matches) return;
+  const image = photo.querySelector('img').getBoundingClientRect();
+  playPhotoBurst(image.left + image.width * .49, image.top + image.height * .68, true);
+}, { threshold: .2 });
+handReveal.observe(boardIntro);
+handReveal.observe(photo);
 
 const traits = [...section.querySelectorAll('.about-subcard')];
 function drawTrait(card, stagger = 0) {
