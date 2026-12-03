@@ -18,4 +18,5 @@
 
 - Finished: reviewed the source and defined all 14 technologies and the supplied project notes. About derives its count from that shared data.
 - Remaining: build and verify the data-driven Tech Stack and Inspect dialog.
-- Next: render the original editorial grid and implement the inspector.
+- Finished: built the responsive editorial grid, counted filters, paused marquee, scoped inspection dialog and fine-pointer halo.
+- Next: test dark and light desktop, phone, keyboard navigation and reduced motion.
