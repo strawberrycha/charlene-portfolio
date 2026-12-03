@@ -5,7 +5,7 @@ Brief: `e637bd98-740b-49fb-8607-27b95521a90b/Pasted text.txt`.
 | Task | Status | Work and exact next step |
 | --- | --- | --- |
 | 0. Pre-check | done | Chrome passed in both themes on desktop and mobile. Verified the Home beam, six labeled cores, slow and fast scrolls, fade-out and re-entry, nav jumps and the Resume boundary. No runtime changes needed. |
-| 1. ID card 1R | blocked | The contact-only fix is live. The restored front remains local and measured equal to the approved baseline. The exact-copy request needs permission to reproduce the reference interface and bundle its source. Inspect permissions before creating a dependency branch. |
+| 1. ID card 1R | in progress | Reference permission confirmed by Charlene. Working on the port/yashiro-lanyard branch. Copied Lanyard.tsx byte for byte and added the reference canvas CSS and pinned runtime. The isolated Vite preview rendered in Chrome with WebGL and its canvas changed during a drag. Next: verify original material and flip behavior, map the approved front/back to textures, add keyboard/reduced-motion support, and test the integrated card before merging. |
 | 2. Tech Stack 2R | not started | Keep the shipped 14-card data and behavior. Begin only after 1R and after the same reference permission is established. |
 | 3. Separator 1B | done | The requested two-line Home boundary and one-line later boundaries were already deployed as `e94137f`. |
 | 4. Projects | not started | Keep the supplied project brief. No section edits until the preceding tasks and reference permission are resolved. |
@@ -13,7 +13,7 @@ Brief: `e637bd98-740b-49fb-8607-27b95521a90b/Pasted text.txt`.
 | 6. Credentials | not started | Keep the supplied brief and Chaevia source reference. |
 | 7. Final cross-check | not started | Run the full-site checks after the permitted implementations. |
 
-The supplied archive identifies Yashiro as its author, marks the package private, and contains no license file. It declares React 19, Three.js 0.187, Vite 8 and Framer Motion 14, while this portfolio runs on static HTML/CSS/JS. The revised brief authorizes tooling on a branch, but permission to duplicate the reference interface is still missing. No tooling, assets, replica code or automation were added. The existing local ID work stays unpublished.
+The supplied archive identifies Yashiro as its author, marks the package private, and contains no license file. It declares React 19, Three.js 0.187, Vite 8 and Framer Motion 14, while this portfolio runs on static HTML/CSS/JS. Charlene confirmed permission to reuse the reference. The branch adds only the reference React and Three.js runtime with Vite, leaving the published static page untouched. The existing ID work stays unpublished.
 
 ## Earlier queue notes
 
