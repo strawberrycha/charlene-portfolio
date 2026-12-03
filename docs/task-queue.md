@@ -6,12 +6,13 @@
 - Remaining: none.
 - Next: ID card.
 
-## 1. ID card — in progress
+## 1. ID card — done
 
 - Finished: inspected the reference lanyard and identified its clearcoat materials and directional lights.
 - Finished: implemented the responsive clearcoat-style reflection, accessible back contacts and scroll exit.
-- Remaining: verify motion, touch, keyboard and both themes before deployment.
-- Next: implement and test the card.
+- Checks: desktop and phone Chrome suites passed in both themes, including drag, spring return, tap, keyboard flip and reduced motion. LinkedIn has no confirmed URL and remains unlinked.
+- Remaining: none locally.
+- Next: deploy the validated card, then begin Tech Stack.
 
 ## 2. Tech Stack — not started
 
