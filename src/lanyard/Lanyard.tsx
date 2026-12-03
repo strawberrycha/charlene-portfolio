@@ -188,6 +188,9 @@ export interface LanyardProps {
   orientation?: CardOrientation;
   finish?: CardFinish;
   cornerRadius?: number;
+  faceAspect?: number;
+  onFlip?: (back: boolean) => void;
+  onReady?: () => void;
   size?: number;
   anchor?: AnchorMode;
   strapLength?: number;
@@ -310,9 +313,11 @@ interface CardLayoutInfo {
 
 const cardLayout = (
   orientation: CardOrientation,
-  cornerRadius: number
+  cornerRadius: number,
+  faceAspect?: number
 ): CardLayoutInfo => {
-  const [width, height] = CARD_SIZES[orientation] || CARD_SIZES.portrait;
+  const [width, nativeHeight] = CARD_SIZES[orientation] || CARD_SIZES.portrait;
+  const height = faceAspect ? width / faceAspect : nativeHeight;
   const radius = mix(
     0.03,
     Math.min(width, height) * 0.2,
@@ -587,7 +592,7 @@ const paintFace = (
       canvas.height * 0.48,
       canvas.height * 0.65
     );
-    grad.addColorStop(0, 'rgba(137, 170, 204, 0.14)');
+    grad.addColorStop(0, 'rgba(255, 92, 147, 0.14)');
     grad.addColorStop(0.55, 'rgba(28, 30, 36, 0.25)');
     grad.addColorStop(1, 'rgba(0, 0, 0, 0.35)');
     ctx.fillStyle = grad;
@@ -1020,6 +1025,7 @@ interface ResolvedSettings {
   orientation: CardOrientation;
   finish: CardFinish;
   cornerRadius: number;
+  faceAspect?: number;
   size: number;
   anchor: AnchorMode;
   strapLength: number;
@@ -1044,6 +1050,9 @@ export const Lanyard: React.FC<LanyardProps> = ({
   orientation = 'portrait',
   finish = 'glossy',
   cornerRadius = 0.3,
+  faceAspect,
+  onFlip,
+  onReady,
   size = 0.6,
   anchor = 'center',
   strapLength = 0.5,
@@ -1071,6 +1080,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
     orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
     finish,
     cornerRadius,
+    faceAspect,
     size,
     anchor,
     strapLength,
@@ -1086,6 +1096,8 @@ export const Lanyard: React.FC<LanyardProps> = ({
     intro,
   });
   const applyRef = useRef<(() => void) | null>(null);
+  const callbacks = useRef({ onFlip, onReady });
+  callbacks.current = { onFlip, onReady };
 
   settingsRef.current = {
     frontImage,
@@ -1097,6 +1109,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
     orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
     finish,
     cornerRadius,
+    faceAspect,
     size,
     anchor,
     strapLength,
@@ -1372,9 +1385,9 @@ export const Lanyard: React.FC<LanyardProps> = ({
 
     const apply = () => {
       const s = settingsRef.current;
-      const layoutKey = `${s.orientation}|${s.cornerRadius}`;
+      const layoutKey = `${s.orientation}|${s.cornerRadius}|${s.faceAspect}`;
       if (layoutKey !== applied.layoutKey) {
-        layout = cardLayout(s.orientation, s.cornerRadius);
+        layout = cardLayout(s.orientation, s.cornerRadius, s.faceAspect);
         const geometry = buildCardGeometry(layout);
         bodyMesh.geometry.dispose();
         frontMesh.geometry.dispose();
@@ -1413,6 +1426,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
           images.strap = strap;
           paintFaces();
           repaintStrap();
+          if (front && back) callbacks.current.onReady?.();
         });
       }
       const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}|${s.backImageFit}`;
@@ -1666,6 +1680,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
       }
       sim.turn = sim.turn === 0 ? Math.PI * direction : 0;
       body.angular.addScaledVector(up, FLIP_SPIN * direction);
+      callbacks.current.onFlip?.(sim.turn !== 0);
     };
 
     const onPointerDown = (event: PointerEvent) => {
@@ -1691,7 +1706,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
       };
       canvas.setPointerCapture?.(event.pointerId);
       setCursor('grabbing');
-      event.preventDefault();
+      if (event.pointerType !== 'touch') event.preventDefault();
       start();
     };
 
@@ -1723,11 +1738,10 @@ export const Lanyard: React.FC<LanyardProps> = ({
       start();
     };
 
-    const onTouchStart = (event: TouchEvent) => {
-      if (!settingsRef.current.interactive || event.touches.length !== 1) return;
-      const touch = event.touches[0];
-      toPointer(touch.clientX, touch.clientY);
-      if (pickCard()) event.preventDefault();
+    const onKeyboardFlip = () => {
+      if (!settingsRef.current.interactive) return;
+      flip(sim.body.position.clone());
+      start();
     };
 
     canvas.addEventListener('pointerdown', onPointerDown);
@@ -1735,7 +1749,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
     canvas.addEventListener('pointerup', onPointerUp);
     canvas.addEventListener('pointercancel', onPointerUp);
     canvas.addEventListener('lostpointercapture', onPointerUp);
-    canvas.addEventListener('touchstart', onTouchStart, { passive: false });
+    container.addEventListener('lanyard:flip', onKeyboardFlip);
 
     const resize = () => {
       view.width = Math.max(1, container.clientWidth);
@@ -1773,7 +1787,7 @@ export const Lanyard: React.FC<LanyardProps> = ({
       canvas.removeEventListener('pointerup', onPointerUp);
       canvas.removeEventListener('pointercancel', onPointerUp);
       canvas.removeEventListener('lostpointercapture', onPointerUp);
-      canvas.removeEventListener('touchstart', onTouchStart);
+      container.removeEventListener('lanyard:flip', onKeyboardFlip);
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(
         (mesh) => mesh.geometry?.dispose()
       );

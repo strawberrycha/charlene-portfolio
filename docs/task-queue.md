@@ -5,15 +5,15 @@ Brief: `e637bd98-740b-49fb-8607-27b95521a90b/Pasted text.txt`.
 | Task | Status | Work and exact next step |
 | --- | --- | --- |
 | 0. Pre-check | done | Chrome passed in both themes on desktop and mobile. Verified the Home beam, six labeled cores, slow and fast scrolls, fade-out and re-entry, nav jumps and the Resume boundary. No runtime changes needed. |
-| 1. ID card 1R | in progress | Reference permission confirmed by Charlene. Working on the port/yashiro-lanyard branch. Copied Lanyard.tsx byte for byte and added the reference canvas CSS and pinned runtime. The isolated Vite preview rendered in Chrome with WebGL and its canvas changed during a drag. Integration is blocked by two verified conflicts: the source hard-codes a 1.6 × 2.25 portrait mesh, while the approved front is 320 × 415 on desktop and 280 × 411 on phones; its touchstart handler calls preventDefault when a touch hits the card. Next: get approval for two narrow adaptations, content-driven face dimensions and an input/accessibility adapter that allows vertical scroll and keyboard flipping. Then apply our face textures without changing the solver or material values. Preview commit: `690a14b`. Nothing was merged or pushed. |
-| 2. Tech Stack 2R | not started | Keep the shipped 14-card data and behavior. Begin only after 1R and after the same reference permission is established. |
+| 1. ID card 1R | done | Ported the actual Lanyard.tsx solver, fabric, hardware, materials and flip. The original HTML face generated local theme/size textures and remains the reduced-motion and unavailable-WebGL fallback. Adapted face ratio, touch and keyboard only. Chrome passed at 1366 × 768, 1920 × 1080 and 390 × 844 in both tested themes, including real emulated raycast taps, a vertical swipe starting on the card, Enter/Space, reduced motion and reflow. Next: deploy the tested branch and verify Vercel. |
+| 2. Tech Stack 2R | not started | Keep the shipped 14-card data and behavior. Next after the ID deployment: port the actual TechStackSection.tsx and its dependencies in isolation. |
 | 3. Separator 1B | done | The requested two-line Home boundary and one-line later boundaries were already deployed as `e94137f`. |
-| 4. Projects | not started | Keep the supplied project brief. No section edits until the preceding tasks and reference permission are resolved. |
+| 4. Projects | not started | Keep the supplied project brief. No section edits until the preceding tasks are complete. |
 | 5. Gallery | not started | Keep the supplied Gallery brief and existing assets. |
 | 6. Credentials | not started | Keep the supplied brief and Chaevia source reference. |
 | 7. Final cross-check | not started | Run the full-site checks after the permitted implementations. |
 
-The supplied archive identifies Yashiro as its author, marks the package private, and contains no license file. It declares React 19, Three.js 0.187, Vite 8 and Framer Motion 14, while this portfolio runs on static HTML/CSS/JS. Charlene confirmed permission to reuse the reference. The branch adds only the reference React and Three.js runtime with Vite, leaving the published static page untouched. The existing ID work stays unpublished.
+The supplied archive identifies Yashiro as its author, marks the package private, and contains no license file. It declares React 19, Three.js 0.187, Vite 8 and Framer Motion 14, while this portfolio runs on static HTML/CSS/JS. Charlene confirmed permission to reuse the reference. The branch adds only the reference React and Three.js runtime with Vite, leaving the published static page untouched. The older contact-only patch is still the production baseline until the new WebGL build is verified on Vercel.
 
 ## Earlier queue notes
 
@@ -38,3 +38,9 @@ The supplied archive identifies Yashiro as its author, marks the package private
 An unchanged replica would require the WebGL rendering pipeline and the reference star artwork. That conflicts with the transform/opacity-only and no-star requirements. The isolated replica and mechanics swap are pending. No substitute physics or lighting were added.
 
 Contact-only verification passed on Vercel and in desktop and touch-emulated Chrome in both themes. The front and other contact locations were kept.
+
+## Integrated lanyard verification
+
+The source still uses four rope joints, a 1/960s maximum step, flip impulse 9, roughness .42, clearcoat 1 and clearcoat roughness .06. The adapter measures the local face aspect and routes keyboard activation through the existing source flip. The original mobile-canceling touch listener was removed so CSS pan-y can handle a vertical gesture. The 640 ms About entrance and shared scroll exit remain.
+
+Side-by-side Chrome comparison at 1920 × 1080, 1366 × 768 and 390 × 844 showed different scene bounds because this card remains in Charlene’s approved Education column. The port uses Charlene’s textures and pink strap. The live reference shows its own portrait, black strap, and caption. The port adds keyboard handling and a stationary reduced-motion HTML fallback.

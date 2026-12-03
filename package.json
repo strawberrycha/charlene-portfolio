@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev:port": "vite --host 127.0.0.1"
+    "dev:port": "vite --host 127.0.0.1",
+    "build": "node scripts/build.mjs"
   },
   "dependencies": {
     "react": "19.0.1",

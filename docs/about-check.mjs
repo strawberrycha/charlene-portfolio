@@ -323,28 +323,10 @@ export async function checkAboutInteractions(page, output, theme) {
   await shot(page, output, theme + '-stack-4');
   const flip = page.getByRole('button', { name: 'Flip portfolio ID card' });
   await flip.scrollIntoViewIfNeeded();
-  const box = await flip.boundingBox();
-  const x = box.x + box.width / 2;
-  const y = box.y + box.height / 2;
-  const pivot = await page.locator('.about-id__ring').boundingBox();
-  const pivotX = pivot.x + pivot.width / 2;
-  for (const direction of [1, -1]) {
-    await page.mouse.move(x, y);
-    await page.mouse.down();
-    await page.mouse.move(pivotX + direction * 120, y, { steps: 8 });
-    const center = await page.locator('.about-id__swing').evaluate(node => {
-      const rect = node.getBoundingClientRect();
-      return rect.left + rect.width / 2;
-    });
-    assert.ok((center - pivotX) * direction > 5, 'ID follows pointer direction');
-    await page.mouse.up();
-    assert.equal(await flip.getAttribute('aria-pressed'), 'false');
-    await page.waitForFunction(() => {
-      const style = getComputedStyle(document.querySelector('.about-id__swing'));
-      return Math.abs(new DOMMatrix(style.transform).b) < .052;
-    }, null, { timeout: 2000 });
-  }
-  await page.mouse.click(x, y);
+  await flip.focus();
+  await page.keyboard.press('Enter');
   assert.equal(await flip.getAttribute('aria-pressed'), 'true');
-  console.log('About ' + theme + ' section reveal, keyboard order, wheel limits, 24px box offsets and ID spring drag PASS');
+  await page.keyboard.press('Space');
+  assert.equal(await flip.getAttribute('aria-pressed'), 'false');
+  console.log('About ' + theme + ' section reveal, keyboard order, wheel limits, and static ID keyboard flip PASS');
 }
