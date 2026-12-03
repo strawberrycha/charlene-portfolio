@@ -155,3 +155,5 @@ html[data-theme="dark"] {
   --touch-target: 44px;
   --tap-highlight: color-mix(in srgb, var(--accent) 22%, transparent);
 }
+
+:root { --photo-text: #FFF1F5; --photo-muted: #D8C2C9; --photo-shade: #141014; }

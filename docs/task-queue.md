@@ -9,7 +9,7 @@ Brief: `e637bd98-740b-49fb-8607-27b95521a90b/Pasted text.txt`.
 | 2. Tech Stack 2R | done | Port and mobile filter strip passed the production Chrome checks at 1366 px dark and light, 390 px dark, and 320 px light with reduced motion. The mobile strip scrolls horizontally by requirement. Proceed to Projects. |
 | 3. Separator 1B | done | The requested two-line Home boundary and one-line later boundaries were already deployed as `e94137f`. |
 | 4. Projects | done | Ported ProjectsSection.tsx and ProjectModal.tsx. Verified 10 projects, filters, case studies, keyboard focus return, live links and reflow on Chrome desktop and phone in both themes. Next: Gallery. |
-| 5. Gallery | not started | The archive mounts `ExplorationsSection.tsx` for Gallery. Its falling-star canvas conflicts with the no-star rule. Keep this conflict visible when starting the task. |
+| 5. Gallery | done | Ported ExplorationsSection.tsx, its GSAP columns and keyboard lightbox. Removed its star canvas. Added the supplied local photos, placeholders, and counted filters. Chrome passed in both themes on desktop and phone, including reflow at 320 px. Next: Credentials. |
 | 6. Credentials | not started | Keep the supplied brief and Chaevia source reference. |
 | 7. Final cross-check | not started | Run the full-site checks after the permitted implementations. |
 
@@ -56,3 +56,7 @@ Side-by-side Chrome comparison at 1920 × 1080, 1366 × 768 and 390 × 844 showe
 ## Projects release
 
 The port retains the 260/24/.65 card tilt spring, reference grid and list, and .22 s case-study transition. It uses supplied project facts, a strawberry screenshot placeholder, and the two approved live links. The source-code tab and GitHub actions were removed by requirement. About reads the new data length. The Tech Stack inspector opens the matching case study. Local comparison used 1920 × 1080, 1366 × 768 and 390 × 844. The 72 px and 36 px heading sizes matched. The desktop heading block is wider with the portfolio data and filter controls. The source-only tab and sound popover are omitted. The files are in src/projects, with assets/data/projects.js, the section host in index.html, About count wiring in js/about.js, and the Tech Stack bridge and shared styles in src/tech.
+
+## Gallery release
+
+The reference columns travel from 120 to −260 px and from 260 to −380 px with linear GSAP ScrollTrigger scrubbing. The card uses the original .55 s reveal. Photo and placeholder filters, modal focus return, and the no-star rule are portfolio adaptations. The phone and reduced-motion layouts use in-flow columns to keep all cards reachable. Files changed: src/gallery, assets/data/gallery.js, index.html, css/tokens.css, src/tech/portfolio.tsx and portfolio.css, and the package files for GSAP 3.15.1. The live desktop comparison measured the same 60 px heading with a 2 px difference in block width at 1366 px. The first 1920 px reference run timed out.

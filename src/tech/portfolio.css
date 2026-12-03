@@ -26,3 +26,18 @@ button:disabled { cursor: default; }
 @source "../projects";
 #projects-reference :is(button, a[href]), [role="dialog"] button { min-height:44px; }
 #projects-reference img[src$="logo.svg"], [role="dialog"] img[src$="logo.svg"] { object-fit: contain; }
+
+@source "../gallery";
+.gallery-heading { padding-block: var(--space-48); }
+.gallery-columns { padding-block-end: var(--space-64); }
+.gallery-heading button, #gallery-reference [role="dialog"] button { min-height: 44px; min-width: 44px; }
+.gallery-heading [aria-pressed="true"] { background: var(--text); color: var(--bg); }
+#gallery-reference img[src$="logo.svg"] { object-fit: contain; padding: var(--space-16); }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .gallery-layout { min-height: 280vh; }
+  .gallery-heading { position: sticky; height: 100vh; }
+  .gallery-columns { position: absolute; inset: 0; overflow: hidden; padding-block-end: 0; }
+  .gallery-grid { padding-block: 25vh; }
+}
+
+@theme inline { --color-photo-text: var(--photo-text); --color-photo-muted: var(--photo-muted); --color-photo-shade: var(--photo-shade); }

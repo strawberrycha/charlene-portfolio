@@ -182,7 +182,7 @@
   - [x] Add the Highlights header, matching section numbering and four data-backed cards.
   - [x] Set highlight totals, add the seven credentials, and replace elementary placeholders.
   - [ ] Confirm the final titles of the two Soar High courses.
-- [ ] Phase 6 — Gallery
+- [x] Phase 6 — Gallery
 - [ ] Phase 7 — Credentials
 - [ ] Phase 8 — Resume
 - [ ] Phase 9 — QA + polish + deploy

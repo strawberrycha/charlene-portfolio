@@ -1,3 +1,4 @@
+import '../gallery/portfolio';
 import '../projects/portfolio';
 import React, { useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
