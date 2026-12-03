@@ -322,8 +322,8 @@ html[data-loader] .site-skip { visibility: hidden; }
     background: color-mix(in srgb, var(--surface) 95%, transparent);
   }
   .site-nav.site-nav--ready .site-nav__logo { flex: none; border: 0; background: none; margin: 0; }
-  .site-nav.site-nav--ready .site-nav__brand { display: inline-flex; flex: 1 1 auto; gap: 4px; padding-inline: 2px; font-size: .75rem; }
-  .site-nav__brand [data-active-section] { font: .625rem/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
+  .site-nav.site-nav--ready .site-nav__brand { display: inline-flex; flex: 1 1 auto; min-inline-size: 0; gap: 4px; padding-inline: 2px; font-size: .75rem; }
+  .site-nav__brand [data-active-section] { font: .625rem/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); overflow-wrap: anywhere; min-inline-size: 0; }
   .site-nav.site-nav--ready .site-nav__menu { order: 4; flex: none; min-block-size: 44px; padding-inline: 8px; font: .6875rem var(--font-mono); text-transform: uppercase; }
   .site-nav__actions { padding-inline-start: 0; border: 0; }
   .site-nav__actions .theme-toggle { min-inline-size: 44px; padding: 0; justify-content: center; }

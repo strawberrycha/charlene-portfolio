@@ -117,6 +117,8 @@ function showLoader() {
 
     removal = setTimeout(() => {
       reset();
+      // Restore the initial position once touch browsers can scroll the page again.
+      if (!location.hash) scrollTo({ top: 0, left: 0, behavior: 'instant' });
       document.querySelector('#home').focus({ preventScroll: true });
       live.textContent = 'Loading complete';
     }, exitDuration);
