@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — About and Career Highlights
+  - [x] Use a shared beam and labeled divider at all boundaries, including the Resume dialog.
   - [x] Remove full-width focus outlines from programmatic section destinations while preserving control focus rings.
   - [x] Use the reference lanyard entrance on the existing 2D ID and retain the drag and flip.
   - [x] Reuse the photo burst once at the image-relative open hand when the board appears.

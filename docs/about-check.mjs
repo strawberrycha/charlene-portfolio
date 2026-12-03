@@ -12,8 +12,11 @@ async function shot(target, output, name, style = shotStyle) {
 
 export async function checkAbout(page, sizes, theme, output) {
   const section = page.locator('#about');
+  assert.equal(await page.locator('[data-hero-beam]').count(), 1);
+  assert.equal(await page.locator('.section-break__core').count(), 6);
+  assert.equal(await page.locator('.section-break__beam').count(), 6);
   const nav = page.locator('.site-nav__links');
-  assert.deepEqual(await page.locator('.section-break span').allTextContents(), ['01 · ABOUT', '02 · TECH STACK', '03 · PROJECTS', '04 · GALLERY', '05 · CREDENTIALS']);
+  assert.deepEqual(await page.locator('.section-break__label').allTextContents(), ['01 · ABOUT', '02 · STACK', '03 · PROJECTS', '04 · GALLERY', '05 · CREDENTIALS', '06 · RESUME']);
   const { about } = await import('../js/data/about.js');
   assert.equal((await section.locator('.about-intro__copy p').allTextContents()).join(' '), about.intro[2]);
   assert.equal(await section.locator('mark.hl').count(), 4);
@@ -186,6 +189,7 @@ export async function checkAbout(page, sizes, theme, output) {
     assert.equal(await section.locator('#education').evaluate(node =>
       node.dispatchEvent(new WheelEvent('wheel', { deltaY: 100, cancelable: true, bubbles: true }))), true);
     const chip = section.getByRole('group', { name: 'Education levels' }).getByRole('button').last();
+    await chip.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await chip.tap();
     await page.waitForFunction(() => document.querySelector('#education-4').getBoundingClientRect().top <= 186);
     assert.equal(await chip.getAttribute('aria-current'), 'true');
@@ -201,16 +205,16 @@ export async function checkAbout(page, sizes, theme, output) {
       await page.setViewportSize({ width, height: 800 });
       await page.emulateMedia({ reducedMotion: 'no-preference' });
       await divider.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
-      await page.waitForFunction(() => getComputedStyle(document.querySelector('.section-break')).opacity === '1');
+      await page.waitForFunction(() => getComputedStyle(document.querySelector('.section-break__row')).opacity === '1');
       await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
       await page.waitForFunction(() => {
-        const style = getComputedStyle(document.querySelector('.section-break'));
+        const style = getComputedStyle(document.querySelector('.section-break__row'));
         return style.opacity === '0' && style.filter === 'blur(10px)';
       });
       assert.ok(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth));
       await page.emulateMedia({ reducedMotion: 'reduce' });
       assert.deepEqual(await divider.evaluate(node => {
-        const style = getComputedStyle(node);
+        const style = getComputedStyle(node.querySelector('.section-break__row'));
         return [style.translate, style.filter];
       }), ['none', 'none']);
     }
@@ -239,7 +243,7 @@ export async function checkAboutInteractions(page, output, theme) {
     return intro.opacity === '0' && intro.filter === 'blur(8px)';
   });
   await divider.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
-  await page.waitForFunction(() => getComputedStyle(document.querySelector('.section-break')).opacity === '1');
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('.section-break__row')).opacity === '1');
   await intro.evaluate(node => node.scrollIntoView({ block: 'center', behavior: 'instant' }));
   const board = page.locator('.about-profile');
   const portrait = board.locator('.about-profile__photo');

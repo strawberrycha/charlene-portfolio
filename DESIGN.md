@@ -146,3 +146,5 @@ Education uses a layered box for fine pointers with motion enabled. Wheel input 
 About uses a lighter marker tint in dark mode to retain at least 5:1 resting contrast with the existing muted text. The glow dividers and per-element exit are independent of the education wheel box.
 
 Scroll motion uses a shared viewport observer. Sections replay the reference entrance in both directions, with an opacity-only transition under reduced motion. Resume content uses the same observer inside its modal. The lanyard uses the reference 640 ms entrance independently of its local pendulum.
+
+The boundary component uses a separate 2px beam and a 1px tapered core with a 6px aura. Its paused animation tracks are scrubbed from current scroll geometry. Resume uses the same component inside its dialog. The Home focus outline stays suppressed at the section level.

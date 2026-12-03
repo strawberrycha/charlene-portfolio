@@ -22,6 +22,8 @@ html[data-theme="light"] {
   --disc: #542B40;
   --accent-soft: #F29BB9;
   --about-marker-strength: 35%;
+  --separator-ink: var(--accent-text);
+  --separator-soft: var(--accent);
   --accent: #E8336F;
   --accent-deep: #C8165A;
   --accent-gradient-start: #BF1257;
@@ -67,6 +69,8 @@ html[data-theme="dark"] {
   --on-accent: #0B0508;
   --accent-soft: #FFB3CB;
   --about-marker-strength: 14%;
+  --separator-ink: var(--accent);
+  --separator-soft: var(--accent-soft);
   --accent: #FF5C93;
   --accent-deep: #E8336F;
   --accent-gradient: linear-gradient(110deg, var(--accent-soft), var(--accent));
