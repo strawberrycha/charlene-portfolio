@@ -96,3 +96,6 @@ html.tech-inspector-open, html.tech-inspector-open body { overflow: hidden; }
   .tech-cursor--active::before { scale: 1.35; }
 }
 @media (prefers-reduced-motion: reduce) { .tech-inspector::backdrop { backdrop-filter: none; } }
+
+/* The static section remains available if the enhanced bundle fails. */
+#tech-stack:has(> #tech-port:not([hidden])) > :not(#tech-port) { display: none; }

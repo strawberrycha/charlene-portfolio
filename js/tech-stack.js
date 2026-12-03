@@ -206,7 +206,7 @@ cursor.setAttribute('aria-hidden', 'true');
 document.body.append(cursor);
 let cursorFrame;
 window.addEventListener('pointermove', event => {
-  if (!hover.matches || reduced.matches || event.pointerType !== 'mouse' || dialog.open) {
+  if (!hover.matches || reduced.matches || event.pointerType !== 'mouse' || dialog.open || event.target.closest('#tech-port')) {
     cursor.classList.remove('tech-cursor--visible');
     return;
   }

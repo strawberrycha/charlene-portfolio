@@ -1,0 +1,24 @@
+@import "tailwindcss" source(none);
+@import "./ribbon.css";
+@source "./";
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-stroke: var(--stroke);
+  --color-text-primary: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent-text);
+}
+.accent-gradient { background: var(--accent-gradient); }
+.tech-icon { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+button:disabled { cursor: default; }
+@media (prefers-reduced-motion: reduce) {
+  * { filter: none !important; transition-duration: 0s !important; }
+}
+
+#tech-reference { font-family: var(--font-body); }
+.font-display { font-family: var(--font-display); }
+.font-mono { font-family: var(--font-mono); }
+#tech-reference button:not(:disabled) { min-height: 44px; }
+#tech-reference [role="dialog"] button:not(:disabled) { min-width: 44px; }

@@ -4,8 +4,33 @@ const observer = new IntersectionObserver(entries => {
     target.classList.toggle('scroll-motion-outside', !isIntersecting);
   }
 }, { rootMargin: '-60px 0px' });
-export function observeScrollMotion(node) { observer.observe(node); }
-document.querySelectorAll('[data-scroll-motion]:not([data-scroll-motion="divider"])').forEach(observeScrollMotion);
+const customObservers = new Map();
+export function observeScrollMotion(node, onVisibility, options = {}) {
+  if (typeof onVisibility !== 'function') {
+    observer.observe(node);
+    return () => observer.unobserve(node);
+  }
+
+  const { rootMargin = '0px', threshold = 0 } = options;
+  const key = JSON.stringify([rootMargin, threshold]);
+  if (!customObservers.has(key)) {
+    const callbacks = new Map();
+    const viewport = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        callbacks.get(entry.target)?.(entry.isIntersecting && entry.intersectionRatio >= threshold);
+      }
+    }, { rootMargin, threshold });
+    customObservers.set(key, { callbacks, viewport });
+  }
+  const { callbacks, viewport } = customObservers.get(key);
+  callbacks.set(node, onVisibility);
+  viewport.observe(node);
+  return () => {
+    viewport.unobserve(node);
+    callbacks.delete(node);
+  };
+}
+document.querySelectorAll('[data-scroll-motion]:not([data-scroll-motion="divider"])').forEach(node => observeScrollMotion(node));
 
 const clamp = n => Math.max(0, Math.min(1, n));
 const eased = 'cubic-bezier(.22, 1, .36, 1)';

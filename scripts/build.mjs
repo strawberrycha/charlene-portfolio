@@ -1,5 +1,6 @@
-import { cp, mkdir } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { build } from 'vite';
+import tailwind from '@tailwindcss/vite';
 
 await mkdir('dist', { recursive: true });
 await Promise.all(['index.html', 'css', 'js', 'assets', 'robots.txt', 'sitemap.xml', '404.html', 'vercel.json'].map(async path => {
@@ -16,3 +17,19 @@ await build({
     lib: { entry: 'src/lanyard/portfolio.tsx', formats: ['es'], fileName: () => 'id-webgl.js' }
   }
 });
+
+await build({
+  configFile: false,
+  publicDir: false,
+  plugins: [tailwind()],
+  define: { "process.env.NODE_ENV": JSON.stringify("production") },
+  build: {
+    outDir: 'dist/js',
+    emptyOutDir: false,
+    rolldownOptions: { external: ['portfolio:section-motion'], output: { paths: { 'portfolio:section-motion': './section-motion.js' } } },
+    lib: { entry: 'src/tech/portfolio.tsx', formats: ['es'], fileName: () => 'tech-reference.js' }
+  }
+});
+
+const html = await readFile('dist/index.html', 'utf8');
+await writeFile('dist/index.html', html.replace('</head>', '  <script type="module" src="./js/tech-reference.js"></script>\n  </head>'));
