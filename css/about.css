@@ -361,3 +361,27 @@
 .about-id__pin { display: grid; place-items: center; width: 30px; height: 17px; border-radius: 6px; border: 1px solid var(--muted); background: var(--surface); }
 .about-id__pin::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
 .about-id__swing { transform-origin: center var(--id-pivot-y, 0px); }
+
+[data-scroll-motion="divider"] {
+  --scroll-motion-duration: 750ms;
+  --scroll-motion-delay: 40ms;
+  --scroll-motion-offset: 16px;
+  --scroll-motion-blur: 10px;
+  --scroll-motion-scale: .985;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-motion="divider"]::before,
+  [data-scroll-motion="divider"]::after,
+  [data-scroll-motion="divider"] span {
+    transition: opacity var(--divider-duration) cubic-bezier(.22, 1, .36, 1),
+      scale var(--divider-duration) cubic-bezier(.22, 1, .36, 1),
+      translate var(--divider-duration) cubic-bezier(.22, 1, .36, 1),
+      filter var(--divider-duration) cubic-bezier(.22, 1, .36, 1);
+  }
+  [data-scroll-motion="divider"]::before { --divider-duration: 1150ms; }
+  [data-scroll-motion="divider"]::after { --divider-duration: 950ms; }
+  [data-scroll-motion="divider"] span { --divider-duration: 720ms; }
+  [data-scroll-motion="divider"].scroll-motion-outside::before { opacity: 0; scale: .15 1; filter: blur(16px); }
+  [data-scroll-motion="divider"].scroll-motion-outside::after { opacity: 0; scale: 0 1; filter: blur(8px); }
+  [data-scroll-motion="divider"].scroll-motion-outside span { opacity: 0; scale: .86; translate: 0 6px; filter: blur(10px); }
+}

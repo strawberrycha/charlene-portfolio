@@ -147,6 +147,7 @@
 - [ ] Phase 3 — Projects
 - [ ] Phase 4 — Tech Stack
 - [x] Phase 5 — About and Career Highlights
+  - [x] Give the separator glow lines and labels reversible viewport motion.
   - [x] Share reversible viewport transitions across About blocks, portfolio sections and Resume.
   - [x] Update the three descriptions and verify About layout, font, motion, photo burst and education interactions.
   - [x] Remove the About end row, mount the strap and refine the lanyard entrance, drag and education box spacing.
