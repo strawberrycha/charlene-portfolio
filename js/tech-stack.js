@@ -129,6 +129,16 @@ dialog.querySelectorAll('[data-tech-step]').forEach(button => {
   button.addEventListener('click', () => turn(Number(button.dataset.techStep)));
 });
 dialog.addEventListener('keydown', event => {
+  if (event.key === 'Tab') {
+    const stops = [...dialog.querySelectorAll('button:not(:disabled), a[href]')].filter(node => node.checkVisibility());
+    const destination = event.shiftKey && document.activeElement === stops[0] ? stops.at(-1)
+      : !event.shiftKey && document.activeElement === stops.at(-1) ? stops[0] : null;
+    if (destination) {
+      event.preventDefault();
+      destination.focus();
+    }
+    return;
+  }
   const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
   if (!direction) return;
   event.preventDefault();

@@ -19,4 +19,5 @@
 - Finished: reviewed the source and defined all 14 technologies and the supplied project notes. About derives its count from that shared data.
 - Remaining: build and verify the data-driven Tech Stack and Inspect dialog.
 - Finished: built the responsive editorial grid, counted filters, paused marquee, scoped inspection dialog and fine-pointer halo.
-- Next: test dark and light desktop, phone, keyboard navigation and reduced motion.
+- Finished: desktop checks passed. Added an explicit focus wrap after the mobile keyboard test exposed a browser focus gap.
+- Next: rerun mobile focus, reflow and reduced-motion checks, then deploy.
