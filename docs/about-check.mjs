@@ -14,7 +14,8 @@ export async function checkAbout(page, sizes, theme, output) {
   const section = page.locator('#about');
   assert.equal(await page.locator('[data-hero-beam]').count(), 1);
   assert.equal(await page.locator('.section-break__core').count(), 6);
-  assert.equal(await page.locator('.section-break__beam').count(), 6);
+  assert.equal(await page.locator('.section-break__beam').count(), 1);
+  assert.equal(await page.locator('.section-break .section-break__beam').count(), 0);
   const nav = page.locator('.site-nav__links');
   assert.deepEqual(await page.locator('.section-break__label').allTextContents(), ['01 · ABOUT', '02 · STACK', '03 · PROJECTS', '04 · GALLERY', '05 · CREDENTIALS', '06 · RESUME']);
   const { about } = await import('../js/data/about.js');
