@@ -189,6 +189,8 @@ const details = stage.querySelector('.tech-key-detail');
 const detailName = details.querySelector('strong');
 const detailDescription = details.querySelector('p');
 const siteLink = details.querySelector('a');
+const siteHint = details.querySelector('.tech-key-detail__hint');
+const tip = stage.querySelector('.tech-tip');
 const touch = matchMedia('(max-width: 767px), (hover: none), (pointer: coarse)');
 const glide = matchMedia('(min-width: 1024px) and (min-height: 720px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 let hovered;
@@ -203,6 +205,14 @@ function showKey() {
     active?.removeAttribute('data-active');
     active = key;
     active?.setAttribute('data-active', '');
+    const caps = [...board.children];
+    const index = caps.indexOf(active);
+    const adjacent = index < 0 ? [] : [
+      index - 6, index + 6,
+      index % 6 > 0 ? index - 1 : -1,
+      index % 6 < 5 ? index + 1 : -1
+    ];
+    caps.forEach((cap, i) => cap.toggleAttribute('data-neighbor', adjacent.includes(i)));
   }
   details.toggleAttribute('data-visible', Boolean(key));
   if (!key) {
@@ -211,14 +221,15 @@ function showKey() {
   }
   const item = byId.get(key.dataset.techKey);
   if (detailName.textContent !== item.name) detailName.textContent = item.name;
-  const description = locked || !glide.matches || key === selected ? item.description : '';
-  details.toggleAttribute('data-peek', !description);
+  const description = item.description;
+  siteHint.hidden = touch.matches || !item.url;
   if (detailDescription.textContent !== description) detailDescription.textContent = description;
   siteLink.hidden = !touch.matches || !item.url || selected !== key;
   if (item.url) siteLink.href = item.url;
 }
 
 function syncKeyControls() {
+  tip.textContent = touch.matches ? 'Tap a key to check my technologies' : 'Hover to check my technologies';
   const current = document.activeElement.closest('[data-tech-key]')?.dataset.techKey;
   for (const key of board.querySelectorAll('[data-tech-key]')) {
     const item = byId.get(key.dataset.techKey);
@@ -244,6 +255,23 @@ function syncKeyControls() {
 }
 touch.addEventListener('change', syncKeyControls);
 syncKeyControls();
+
+function highlightCategory(category) {
+  for (const key of board.querySelectorAll('[data-tech-key]')) {
+    key.toggleAttribute('data-category-match', byId.get(key.dataset.techKey).category === category);
+  }
+}
+for (const [index, chip] of chips.entries()) {
+  const preview = () => highlightCategory(index);
+  const clear = () => {
+    const current = chips.findIndex(tab => tab.matches(':focus-visible, :hover'));
+    highlightCategory(current);
+  };
+  chip.addEventListener('focus', preview);
+  chip.addEventListener('blur', () => queueMicrotask(clear));
+  chip.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') preview(); });
+  chip.addEventListener('pointerleave', clear);
+}
 
 board.addEventListener('pointerover', event => {
   if (touch.matches || event.pointerType === 'touch') return;
@@ -273,7 +301,8 @@ board.addEventListener('click', event => {
   showKey();
   if (touch.matches) {
     if (!siteLink.hidden && event.detail === 0) siteLink.focus({ preventScroll: true });
-    details.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+    const block = board.getBoundingClientRect().bottom > innerHeight - 72 ? 'start' : 'nearest';
+    details.scrollIntoView({ block, inline: 'nearest', behavior: 'instant' });
   }
 });
 position.addEventListener('keydown', event => {
@@ -294,11 +323,14 @@ function drawGlide() {
   const eased = progress * progress * (3 - 2 * progress);
   const offset = (stage.clientWidth + parseFloat(getComputedStyle(feature).columnGap)) / 4;
   position.style.setProperty('--tech-shift', offset * (1 - eased) + 'px');
+  position.style.setProperty('--tech-angle', (-13 + 26 * eased) + 'deg');
+  position.style.setProperty('--tech-pitch', (5 + 22 * Math.abs(2 * eased - 1)) + 'deg');
+  stage.style.setProperty('--tech-code-shift', clamp((travel - 280) / 165) * -14 + 'px');
   position.style.setProperty('--tech-scale', String(1 - clamp((travel - 305) / 100) * .09));
   feature.style.setProperty('--tech-intro-alpha', String(1 - clamp((travel - 45) / 115)));
   if (locked !== (progress === 1)) {
     locked = progress === 1;
-    showKey();
+    stage.toggleAttribute('data-locked', locked);
   }
 }
 function scheduleGlide() {
@@ -307,6 +339,7 @@ function scheduleGlide() {
 function syncGlide() {
   feature.toggleAttribute('data-glide', glide.matches);
   locked = false;
+  stage.removeAttribute('data-locked');
   if (!glide.matches) feature.style.removeProperty('--tech-intro-alpha');
   showKey();
   if (glide.matches) drawGlide();

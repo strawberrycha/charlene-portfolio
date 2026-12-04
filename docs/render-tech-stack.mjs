@@ -1,25 +1,20 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { categories, technologies } from '../assets/data/tech-stack.js';
+import { techLogos } from './tech-logos.mjs';
 
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-const paths = {
-  html: 'M4 3h16l-2 16-6 2-6-2L4 3Zm4 5h8l-.6 7-3.4 1-3.4-1-.2-3H15',
-  css: 'M4 3h16l-2 16-6 2-6-2L4 3Zm4 5h8l-1 3H9m6 0-.4 4-2.6 1-2.6-1-.2-2',
-  next: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM8 16V8l9 11m-1-11v6',
-  tailwind: 'M2 11q3-6 8-2t7 0q2-2 5-1-3 6-8 2T7 10q-2 2-5 1Zm0 5q3-6 8-2t7 0q2-2 5-1-3 6-8 2T7 15q-2 2-5 1Z',
-  bootstrap: 'M3 5h18v14H3zM9 8h4q4 0 2 4-1 1-3 1H9m4 0q4 0 2 3-1 1-3 1H9V8',
-  react: 'M22 12a10 4 0 1 0-20 0 10 4 0 1 0 20 0ZM17 20.66a10 4 60 1 0-10-17.32 10 4 60 1 0 10 17.32ZM7 20.66a10 4-60 1 0 10-17.32 10 4-60 1 0-10 17.32ZM12 12h.01',
-  node: 'm12 2 9 5v10l-9 5-9-5V7Zm0 8v5l-2 1-2-1m6-5h3l1 1m-4 0 4 3-1 2h-3',
-  figma: 'M12 3H9a3 3 0 1 0 0 6h3V3Zm0 0h3a3 3 0 0 1 0 6h-3m0 0H9a3 3 0 0 0 0 6h3m0-6v9a3 3 0 1 1-3-3m9-3a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
-  vercel: 'M12 4 22 20H2Z',
-  git: 'm12 2 10 10-10 10L2 12Zm-4 4 8 8m-4-4v7',
-  chart: 'M4 3v17h17M8 16v-3m4 3V9m4 7V5m4 11v-5',
+const genericMarks = {
   data: 'M3 19h18M5 16l4-5 4 2 6-8m-4 0h4v4',
   security: 'm12 2 8 4v5q0 7-8 11-8-4-8-11V6Zm-3 10 2 2 4-4',
 };
-const mark = item => paths[item.id]
-  ? `<svg class="tech-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${paths[item.id]}"/></svg>`
-  : `<span class="tech-mark" aria-hidden="true">${escape(item.mark)}</span>`;
+function mark(item) {
+  const path = genericMarks[item.id];
+  const logo = techLogos[item.id];
+  if (!path && !logo) throw new Error('Missing tech logo: ' + item.id);
+  const [viewBox, shapes] = logo || ['0 0 24 24', '<path d="' + path + '"/>'];
+  return '<svg class="tech-icon' + (logo ? ' tech-icon--brand' : '') + '" viewBox="' + viewBox +
+    '" aria-hidden="true" focusable="false">' + shapes + '</svg>';
+}
 
 const key = item => {
   const attrs = `class="tech-key" data-tech-key="${item.id}" aria-label="${escape(item.name)}"`;
@@ -65,16 +60,19 @@ const markup = `      <!-- tech-stack:start -->
           </header>
           <div class="tech-stage">
             <div class="tech-stage__position">
+              <div class="tech-key-detail" id="tech-key-detail">
+                <div role="status" aria-atomic="true"><strong></strong><p></p></div>
+                <span class="tech-key-detail__hint" hidden>Open official site ↗</span>
+                <a target="_blank" rel="noopener noreferrer" hidden>Open site <span aria-hidden="true">↗</span></a>
+              </div>
               <div class="tech-board-space">
                 <div class="tech-board" role="group" aria-label="Technology keys">
                 ${keycaps}
                 </div>
               </div>
-              <div class="tech-key-detail" id="tech-key-detail">
-                <div role="status" aria-atomic="true"><strong></strong><p></p></div>
-                <a class="btn btn--compact" target="_blank" rel="noopener noreferrer" hidden>Open site <span aria-hidden="true">↗</span></a>
-              </div>
+              <p class="tech-tip">Hover to check my technologies</p>
             </div>
+            <div class="tech-code" aria-hidden="true"><span>&lt;Cha /&gt;</span><span>const hello = "world";</span><span>git commit -m "strawberry"</span><span>npm run cute</span><span>SELECT * FROM skills;</span><span>{ }</span><span>&lt;/&gt;</span><span>print("hi")</span></div>
           </div>
         </div>
         <div class="site-container tech-stack__body">

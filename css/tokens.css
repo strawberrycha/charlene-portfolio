@@ -27,6 +27,7 @@ html[data-theme="light"] {
   --tech-cap-ink: #2A1119;
   --tech-cap-leaf: #4C5924;
   --tech-cap-blank: #CC7897;
+  --tech-code-leaf: #465421;
   --disc: #542B40;
   --accent-soft: #F29BB9;
   --about-marker-strength: 35%;
@@ -75,6 +76,7 @@ html[data-theme="dark"] {
   --stroke-strong: var(--muted);
   --shadow-color: color-mix(in srgb, var(--on-accent) 24%, transparent);
   --on-accent: #0B0508;
+  --tech-code-leaf: #A9B966;
   --accent-soft: #FFB3CB;
   --about-marker-strength: 14%;
   --separator-ink: var(--accent);

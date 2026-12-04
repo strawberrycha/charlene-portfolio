@@ -192,5 +192,6 @@
   - [x] Verify the dusty pink deployment, contrast pairs, and unchanged dark rendering.
   - [x] Remove the custom keyboard dock and background pause, and give the menu drawer contact actions a clear hierarchy.
   - [x] Replace the Tech Stack ribbon with a CSS keyboard, four category tabs, and project matches from the portfolio data.
+  - [x] Deepen the Tech Stack keycaps and refine the scroll rotation, floating labels, and category previews.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.
