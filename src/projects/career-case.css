@@ -6,42 +6,74 @@
 .career-case__subtitle { margin-top: 8px; color: var(--muted); }
 .career-case__share-error { margin-block: 8px; color: var(--error); }
 .career-case button[aria-label^="Share direct link"] { min-inline-size: 120px; }
-.career-case__screen-options {
-  display: inline-flex;
-  gap: 3px;
-  padding: 3px;
-  margin-block-end: 8px;
+.career-case__header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px; margin-block-end: 24px; }
+.career-case__header > div:first-child { min-inline-size: 0; overflow-wrap: anywhere; }
+.career-case__gallery { margin-block-end: 24px; }
+.career-case__controls, .career-case__navigation { display: flex; align-items: center; gap: 8px; }
+.career-case__controls { margin-block-end: 8px; }
+.career-case__caption { display: flex; align-items: baseline; gap: 12px; flex: 1; min-inline-size: 0; }
+.career-case__caption span { flex: none; font: .75rem var(--font-mono); color: var(--accent-text); }
+.career-case__caption strong { font-size: .875rem; line-height: 1.3; }
+.career-case__controls button {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: 8px;
   border: 1px solid var(--stroke);
   border-radius: 999px;
   background: var(--bg);
-}
-.career-case__screen-options button {
-  border: 1px solid transparent;
-  border-radius: inherit;
-  padding-inline: 12px;
-  color: var(--muted);
+  color: var(--text);
   font: .75rem var(--font-mono);
   cursor: pointer;
 }
-.career-case__screen-options[data-inactive] { visibility: hidden; }
-.career-case__screen-options button[aria-pressed="true"] {
-  border-color: var(--stroke);
+.project-gallery {
+  position: relative;
+  inline-size: min(100%, 880px);
+  aspect-ratio: 16 / 10;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 16px;
+  outline: 1px solid var(--stroke);
+  background: var(--bg);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.project-gallery[data-slide-type="diagram"] { background: transparent; }
+.project-gallery img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+.career-case__thumbnails {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(44px, 1fr);
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px;
+  margin: 8px -4px 0;
+}
+.career-case__thumbnails button {
+  position: relative;
+  display: block;
+  min-block-size: 54px;
+  block-size: clamp(54px, 9vw, 92px);
+  border: 2px solid var(--stroke);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.career-case__thumbnails button[aria-pressed="true"] { border-color: var(--accent-text); }
+.career-case__thumbnails img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top; }
+.career-case__thumbnails span {
+  position: absolute;
+  inset: auto auto 4px 4px;
+  padding: 3px 4px;
+  border-radius: 4px;
   background: var(--surface);
-  color: var(--accent-text);
+  color: var(--text);
+  font: .6875rem var(--font-mono);
 }
-.career-case__gallery { height: min(56dvh, 470px); }
-.project-gallery picture { display: block; inline-size: 100%; block-size: 100%; }
-.career-case__gallery img.object-contain { padding: 57px 15px 18px; }
-.career-case__gallery [aria-live] .text-accent { color: var(--tech-cap-cream); }
-.career-case__gallery :is([aria-label="Previous screenshot"], [aria-label="Next screenshot"]) {
-  min-inline-size: 44px;
-  opacity: .9;
-}
-.career-case [aria-label="Project screenshot thumbnails"] button > div {
-  padding-inline: 5px;
-  background: color-mix(in srgb, var(--on-accent) 90%, transparent);
-}
-.career-case [aria-label="Project screenshot thumbnails"] button > div span:first-child { color: var(--tech-cap-cream); }
+.career-case__steps { display: grid; gap: 6px; padding-inline-start: 1.5em; list-style: decimal; color: var(--muted); }
+.career-case__steps li { padding-inline-start: 4px; line-height: 1.55; }
+.career-case__steps li::marker { color: var(--accent-text); font-family: var(--font-mono); }
 .career-case__section { border-block-start: 1px solid var(--stroke); padding-block: 20px; }
 .career-case__section h4, .career-case__stats dt {
   margin-block-end: 8px;
@@ -100,31 +132,18 @@
   cursor: pointer;
 }
 .project-inquire:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
-.career-case__footer :is(a, button):hover, .career-case__screen-options button:hover { border-color: var(--accent-text); }
+.career-case__footer :is(a, button):hover, .career-case__controls button:hover { border-color: var(--accent-text); }
 @media (min-width: 640px) {
-  .career-case__summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .career-case__stats { grid-template-columns: 1fr 1fr 1.2fr; }
+  .career-case__summary, .career-case__stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
 }
 @media (max-width: 639px) {
   .career-case-backdrop { align-items: end; padding: 4px; }
-  .career-case { max-block-size: 94dvh; padding: 14px; border-radius: 20px; }
-  .career-case__screen-options { display: none; }
-  .project-gallery { height: auto; aspect-ratio: 16 / 10; margin-inline: auto; }
-  .project-gallery[data-phone-frame="screenshot"], .project-gallery[data-phone-frame="diagram"] {
-    height: min(115vw, 490px);
-    width: min(100%, min(115vw, 490px) * var(--phone-frame-ratio));
-  }
-  .project-gallery[data-phone-frame="screenshot"] { --phone-frame-ratio: 780 / 1688; }
-  .project-gallery[data-phone-frame="diagram"] { --phone-frame-ratio: 400 / 540; }
-  .project-gallery > div:first-child { position: absolute; inset: 0; }
-  .project-gallery img.object-contain { padding: 0; }
-  .project-gallery[data-phone-frame="fallback"] img.object-cover { object-position: center; }
-  .career-case__gallery :is([aria-label="Previous screenshot"], [aria-label="Next screenshot"]) {
-    inset-block-start: auto;
-    inset-block-end: 6px;
-    translate: none;
+  .career-case { padding: 14px; border-radius: 20px; }
+  .career-case__controls { flex-wrap: wrap; justify-content: end; }
+  .career-case__caption { flex-basis: 100%; min-block-size: 2.5em; align-items: center; }
+  .project-gallery[data-portrait] {
+    aspect-ratio: 390 / 844;
+    inline-size: min(70vi, 300px);
   }
   .career-case__section p, .career-case__stats dd { font-size: .9375rem; }
-  .career-case__gallery [aria-live] { min-inline-size: 0; padding-inline: 7px; gap: 4px; }
-  .career-case__gallery [aria-live] > span:first-child { flex: none; }
 }

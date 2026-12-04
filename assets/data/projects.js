@@ -23,6 +23,6 @@ export const projects = [
   col1Image1: placeholder,
   ...(id === 'career-compass' && {
     caseStudy: careerCompassCaseStudy,
-    col1Image1: careerCompassCaseStudy.slides[0].preview,
+    col1Image1: careerCompassCaseStudy.slides[0].desktop.preview,
   }),
 }));

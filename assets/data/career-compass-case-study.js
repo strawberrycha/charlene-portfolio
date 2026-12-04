@@ -1,50 +1,46 @@
 const media = './assets/images/projects/career-compass/';
 
+function screenshot(label, stem, desktopAlt, mobileAlt) {
+  const desktop = media + (stem ? stem + '-desktop' : 'desktop');
+  const mobile = media + (stem ? stem + '-mobile' : 'mobile');
+  return {
+    label,
+    type: /** @type {const} */ ('screenshot'),
+    desktop: { src: desktop + '.webp', preview: desktop + '-preview.webp', previewWidth: 960, width: 2880, height: 1800, alt: desktopAlt },
+    mobile: { src: mobile + '.webp', preview: mobile + '-preview.webp', previewWidth: 390, width: 780, height: 1688, alt: mobileAlt },
+  };
+}
+
 export const careerCompassCaseStudy = {
-  eyebrow: '01 · CAPSTONE · 2026',
+  eyebrow: 'CAPSTONE · 2026',
+  title: 'Career Compass',
   subtitle: 'Course recommendation decision support system',
   slides: [
-    {
-      label: 'Overview',
-      src: media + 'desktop.webp',
-      preview: media + 'desktop-preview.webp',
-      width: 2880,
-      height: 1800,
-      alt: 'Career Compass desktop homepage with the Begin Exploring button and illustrated compass.',
-      mobile: {
-        src: media + 'mobile.webp',
-        preview: media + 'mobile-preview.webp',
-        width: 780,
-        height: 1688,
-        alt: 'Career Compass phone homepage with its stacked introduction and Begin Exploring button.',
-      },
-    },
-    {
-      label: 'Workflow',
-      src: media + 'workflow.svg',
-      smallScreenSrc: media + 'workflow-phone.svg',
-      width: 900,
-      height: 560,
-      alt: 'Students answer the assessment, the app validates their responses and ranks 85 courses, then it shows the results and offers an optional PDF report.',
-    },
-    {
-      label: 'System view',
-      src: media + 'system.svg',
-      smallScreenSrc: media + 'system-phone.svg',
-      width: 900,
-      height: 560,
-      alt: 'Vercel hosts the Next.js and React interface. Browser-side scoring uses static course data, localStorage saves progress, and jsPDF exports the report.',
-    },
+    screenshot('Overview', '',
+      'Career Compass homepage with an illustrated compass and the Begin Exploring button.',
+      'Career Compass homepage on a phone, with the introductory text and Begin Exploring button stacked.'),
+    screenshot("The Forest · Skills assessment", "assessment",
+      'The first Forest skills statement asks about learning digital tools and solving problems with logic or code, with a 1–5 confidence scale.',
+      'The first Forest skills statement on a phone, with a numbered confidence scale beneath the question.'),
+    screenshot('Your Career Map · Ranked results', 'results',
+      'Your Career Map shows course filters and ranks BS Information Technology first for the sample answers.',
+      'Your Career Map on a phone shows course filters and the first ranked match for the sample answers.'),
+    screenshot('Course details · BS Information Technology', 'course',
+      'The BS Information Technology detail page shows an overview and navigation for study topics, schools, careers, and guidance.',
+      'The BS Information Technology detail page on a phone shows the program title and course information tabs.'),
+    screenshot('Journey Map · Mobile view', 'map',
+      'The Journey Map presents routes to the Mountains, Forest, and Valley assessment sections.',
+      'The Journey Map on a phone centers the Forest checkpoint, with journey progress and navigation controls above it.'),
   ],
   challenge: 'Choosing a college course can be difficult when students have many options and no clear way to compare them against their interests, skills, and academic strengths.',
-  solution: 'Career Compass validates assessment answers and applies weighted rules to rank 85 courses. Students can browse their top matches, explore the full ranking, and download a PDF report.',
-  evaluation: '30 teachers and guidance designates from 3 schools evaluated the system using ISO/IEC 25010. Students did not participate in the evaluation.',
-  results: [
-    { label: 'Overall weighted mean', value: '4.77' },
-    { label: 'Reliability', value: '4.83' },
-    { label: 'Functional Suitability', value: '4.77' },
-    { label: 'Interaction Capability', value: '4.73' },
+  solution: 'Career Compass applies weighted rules to rank 85 courses. Students can browse their top matches, explore the full ranking, and download a PDF report.',
+  howItWorks: [
+    'Answer questions about your interests, skills, and academic background.',
+    'Career Compass validates your answers and applies weighted scoring rules.',
+    'Review your top five matches and explore the full ranking of 85 courses.',
+    'Open a course for more detail or download your Explorer Report as a PDF.',
   ],
   role: 'Project leader. Created the scoring algorithm and UI and planned the project.',
-  context: 'November 2026 capstone at Bicol University Polangui with co-researcher Juno Alligah B. Romano. Hosted on Vercel.',
+  context: 'November 2026 capstone at Bicol University Polangui with co-researcher Juno Alligah B. Romano.',
+  architecture: 'Next.js on Vercel, with browser-side scoring, localStorage for progress, and no database.',
 };
