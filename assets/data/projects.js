@@ -13,7 +13,7 @@ export const projects = [
   ['blossompos', 'BlossomPOS', web, 'Web-based point-of-sale system for sales transactions and store operations.', ['JavaScript', 'CSS', 'HTML']],
   ['fastpos', 'FastPOS', web, 'Web-based point-of-sale system for sales transactions and store operations.', ['JavaScript', 'CSS', 'HTML']],
   ['pawfectmatch', 'PawfectMatch', web, 'Full-stack web pet matchmaking system.', []],
-  ['portfolio', 'This portfolio', web, 'Personal portfolio built in plain HTML, CSS, and JavaScript with a WCAG 2.2 AA target.', ['HTML', 'CSS', 'JavaScript'], undefined, 'https://strawberrycha.vercel.app/'],
+  ['portfolio', 'StrawberryCha Portfolio', web, 'Personal portfolio built in plain HTML, CSS, and JavaScript with a WCAG 2.2 AA target.', ['HTML', 'CSS', 'JavaScript'], undefined, 'https://strawberrycha.vercel.app/'],
 ].map(([id, name, category, description, techStack, role, liveUrl], index) => ({
   id, name, category, description, techStack, role, liveUrl,
   number: String(index + 1).padStart(2, '0'),

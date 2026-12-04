@@ -197,7 +197,6 @@ filters.addEventListener('keydown', event => {
 selectTab(0);
 const toolbar = section.querySelector('.tech-toolbar');
 const viewOptions = [...toolbar.querySelectorAll('[data-tech-view]')];
-const smallScreen = matchMedia('(max-width: 639px)');
 const viewStorageKey = 'portfolio-tech-view';
 let savedView;
 try { savedView = sessionStorage.getItem(viewStorageKey); } catch { /* Storage may be unavailable. */ }
@@ -222,9 +221,7 @@ function setView(view, remember = false) {
   }
   animateCards(cards, before);
 }
-const defaultView = () => smallScreen.matches ? 'list' : 'cards';
-setView(savedView || defaultView());
-smallScreen.addEventListener('change', () => { if (!savedView) setView(defaultView()); });
+setView(savedView || 'cards');
 for (const [index, option] of viewOptions.entries()) {
   option.addEventListener('click', () => setView(option.dataset.techView, true));
   option.addEventListener('keydown', event => {
