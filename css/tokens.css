@@ -20,6 +20,13 @@ html[data-theme="light"] {
   --nav-active: var(--surface-2);
   --on-accent: #2A1119;
   --drawer-primary-ink: #0B0508;
+  --tech-case: #8A3B57;
+  --tech-case-edge: #421B2C;
+  --tech-cap-pink: #F29BB9;
+  --tech-cap-cream: #FAE6EE;
+  --tech-cap-ink: #2A1119;
+  --tech-cap-leaf: #4C5924;
+  --tech-cap-blank: #CC7897;
   --disc: #542B40;
   --accent-soft: #F29BB9;
   --about-marker-strength: 35%;

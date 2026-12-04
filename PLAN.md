@@ -191,5 +191,6 @@
   - [x] Deploy to [Vercel](https://strawberrycha.vercel.app/) and verify the production routes, metadata, and browser interactions.
   - [x] Verify the dusty pink deployment, contrast pairs, and unchanged dark rendering.
   - [x] Remove the custom keyboard dock and background pause, and give the menu drawer contact actions a clear hierarchy.
+  - [x] Replace the Tech Stack ribbon with a CSS keyboard, four category tabs, and project matches from the portfolio data.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.

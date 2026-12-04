@@ -1,6 +1,4 @@
 @import "tailwindcss" source(none);
-@import "./ribbon.css";
-@source "./";
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -17,11 +15,8 @@ button:disabled { cursor: default; }
   * { filter: none !important; transition-duration: 0s !important; }
 }
 
-#tech-reference { font-family: var(--font-body); }
 .font-display { font-family: var(--font-display); }
 .font-mono { font-family: var(--font-mono); }
-#tech-reference button:not(:disabled) { min-height: 44px; }
-#tech-reference [role="dialog"] button:not(:disabled) { min-width: 44px; }
 
 @source "../projects";
 #projects-reference :is(button, a[href]), [role="dialog"] button { min-height:44px; }

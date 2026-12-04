@@ -1,11 +1,11 @@
-import { technologies, projects } from '../assets/data/tech-stack.js';
+import { technologies } from '../assets/data/tech-stack.js';
 
 const section = document.querySelector('#tech-stack');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const buttons = [...section.querySelectorAll('[data-tech-card]')];
 const filters = section.querySelector('.tech-filters');
 const chips = [...filters.querySelectorAll('button')];
-const status = section.querySelector('[data-tech-status]');
+const panels = chips.map(chip => document.getElementById(chip.getAttribute('aria-controls')));
 const byId = new Map(technologies.map(item => [item.id, item]));
 let visible = technologies;
 let current;
@@ -51,32 +51,38 @@ function showDetails(item) {
   dialog.querySelector('.tech-inspector__label').textContent = item.label;
   dialog.querySelector('.tech-inspector__description').textContent = item.description;
   dialog.querySelector('.tech-inspector__icon').replaceChildren(
-    section.querySelector('[data-tech-card="' + item.id + '"] svg').cloneNode(true)
+    buttons.find(button => button.dataset.techCard === item.id).querySelector('.tech-card__icon > *').cloneNode(true)
   );
   projectHeading.textContent = 'Verified projects using ' + item.name + ' (' + item.projects.length + ')';
   projectHeading.hidden = projectList.hidden = item.projects.length === 0;
   empty.hidden = item.projects.length > 0;
-  projectList.replaceChildren(...item.projects.map((name, index) => {
-    const project = projects[name];
+  projectList.replaceChildren(...item.projects.map(project => {
     const row = document.createElement('li');
-    const content = document.createElement(project.url ? 'a' : 'div');
+    const hasPreview = document.querySelector('#projects-port:not([hidden])');
+    const content = document.createElement(hasPreview ? 'button' : project.liveUrl ? 'a' : 'div');
     content.className = 'tech-project';
-    if (project.url) content.href = project.url;
+    if (hasPreview) {
+      content.type = 'button';
+      content.addEventListener('click', async () => {
+        await dismiss();
+        window.dispatchEvent(new CustomEvent('portfolio:project', { detail: project.name }));
+      });
+    } else if (project.liveUrl) content.href = project.liveUrl;
     const image = new Image(56, 56);
     image.alt = '';
-    image.src = placeholder;
+    image.src = project.col1Image1 || placeholder;
     const label = document.createElement('span');
     label.className = 'tech-project__label';
-    label.textContent = String(index + 1).padStart(2, '0') + (project.role ? ' · ' + project.role : '');
+    label.textContent = project.number + (project.role ? ' · ' + project.role : '');
     const title = document.createElement('strong');
-    title.textContent = name;
+    title.textContent = project.name;
     const description = document.createElement('span');
-    description.textContent = project.summary;
+    description.textContent = project.description;
     const text = document.createElement('span');
     text.className = 'tech-project__copy';
     text.append(label, title, description);
     content.append(image, text);
-    if (project.url) {
+    if (hasPreview || project.liveUrl) {
       const arrow = document.createElement('span');
       arrow.setAttribute('aria-hidden', 'true');
       arrow.textContent = '↗';
@@ -145,76 +151,171 @@ dialog.addEventListener('keydown', event => {
   turn(direction);
 });
 buttons.forEach(button => button.addEventListener('click', () => open(button)));
-chips.forEach(chip => chip.addEventListener('click', () => {
-  chips.forEach(other => other.setAttribute('aria-pressed', String(other === chip)));
-  const category = chip.dataset.techFilter;
-  visible = technologies.filter(item => category === 'all' || item.category === Number(category));
-  const shown = new Set(visible.map(item => item.id));
-  buttons.forEach((button, index) => {
-    const card = button.parentElement;
-    card.hidden = !shown.has(button.dataset.techCard);
-    card.getAnimations().forEach(animation => animation.cancel());
-    if (!card.hidden && !reduced.matches) card.animate([{ opacity: .25 }, { opacity: 1 }], {
-      duration: 300, delay: index % 3 * 50, easing
-    });
-  });
-  status.textContent = visible.length + ' technologies shown';
-  chip.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
-}));
+function selectTab(index, focus = false) {
+  for (const [i, tab] of chips.entries()) {
+    const selected = i === index;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    panels[i].hidden = !selected;
+  }
+  visible = technologies.filter(item => item.category === index);
+  if (focus) chips[index].focus();
+}
+for (const [index, chip] of chips.entries()) {
+  panels[index].setAttribute('role', 'tabpanel');
+  panels[index].setAttribute('aria-labelledby', chip.id);
+  chip.addEventListener('click', () => selectTab(index));
+}
+filters.addEventListener('keydown', event => {
+  const index = chips.indexOf(event.target);
+  const next = {
+    ArrowLeft: (index + chips.length - 1) % chips.length,
+    ArrowRight: (index + 1) % chips.length,
+    Home: 0,
+    End: chips.length - 1,
+  }[event.key];
+  if (next === undefined || index < 0) return;
+  event.preventDefault();
+  selectTab(next, true);
+});
+selectTab(0);
 filters.hidden = false;
 
-const strip = section.querySelector('.tech-marquee');
-const track = strip.querySelector('.tech-marquee__track');
-const set = track.firstElementChild;
-const pause = strip.querySelector('.tech-marquee__pause');
-const hover = matchMedia('(hover: hover) and (pointer: fine)');
-let motion;
-let paused = false;
-let hovered = false;
-let stripVisible = false;
-function playMarquee() {
-  if (!motion) return;
-  if (paused || hovered || !stripVisible || document.hidden || reduced.matches) motion.pause();
-  else motion.play();
-}
-function sizeMarquee() {
-  const width = set.getBoundingClientRect().width;
-  motion?.cancel();
-  if (reduced.matches || !width) return;
-  motion = track.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-' + width + 'px)' }], {
-    duration: width / 80 * 1000, iterations: Infinity
-  });
-  playMarquee();
-}
-pause.hidden = false;
-pause.addEventListener('click', () => {
-  paused = !paused;
-  pause.setAttribute('aria-pressed', String(paused));
-  pause.textContent = paused ? 'Play icons' : 'Pause icons';
-  playMarquee();
-});
-strip.addEventListener('pointerenter', () => { if (hover.matches) { hovered = true; playMarquee(); } });
-strip.addEventListener('pointerleave', () => { hovered = false; playMarquee(); });
-new IntersectionObserver(([entry]) => { stripVisible = entry.isIntersecting; playMarquee(); }).observe(strip);
-new ResizeObserver(sizeMarquee).observe(set);
-reduced.addEventListener('change', sizeMarquee);
-document.addEventListener('visibilitychange', playMarquee);
+const feature = section.querySelector('.tech-feature');
+const stage = feature.querySelector('.tech-stage');
+const position = stage.querySelector('.tech-stage__position');
+const board = stage.querySelector('.tech-board');
+const details = stage.querySelector('.tech-key-detail');
+const detailName = details.querySelector('strong');
+const detailDescription = details.querySelector('p');
+const siteLink = details.querySelector('a');
+const touch = matchMedia('(max-width: 767px), (hover: none), (pointer: coarse)');
+const glide = matchMedia('(min-width: 1024px) and (min-height: 720px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+let hovered;
+let focused;
+let selected;
+let active;
+let locked = false;
 
-const cursor = document.createElement('div');
-cursor.className = 'tech-cursor';
-cursor.setAttribute('aria-hidden', 'true');
-document.body.append(cursor);
-let cursorFrame;
-window.addEventListener('pointermove', event => {
-  if (!hover.matches || reduced.matches || event.pointerType !== 'mouse' || dialog.open || event.target.closest('#tech-port')) {
-    cursor.classList.remove('tech-cursor--visible');
+function showKey() {
+  const key = hovered || focused || selected;
+  if (active !== key) {
+    active?.removeAttribute('data-active');
+    active = key;
+    active?.setAttribute('data-active', '');
+  }
+  details.toggleAttribute('data-visible', Boolean(key));
+  if (!key) {
+    siteLink.hidden = true;
     return;
   }
-  cancelAnimationFrame(cursorFrame);
-  cursorFrame = requestAnimationFrame(() => {
-    cursor.style.transform = 'translate(' + event.clientX + 'px, ' + event.clientY + 'px)';
-    cursor.classList.add('tech-cursor--visible');
-    cursor.classList.toggle('tech-cursor--active', !!event.target.closest('.tech-card, button, a'));
-  });
-}, { passive: true });
-document.documentElement.addEventListener('pointerleave', () => cursor.classList.remove('tech-cursor--visible'));
+  const item = byId.get(key.dataset.techKey);
+  if (detailName.textContent !== item.name) detailName.textContent = item.name;
+  const description = locked || !glide.matches || key === selected ? item.description : '';
+  details.toggleAttribute('data-peek', !description);
+  if (detailDescription.textContent !== description) detailDescription.textContent = description;
+  siteLink.hidden = !touch.matches || !item.url || selected !== key;
+  if (item.url) siteLink.href = item.url;
+}
+
+function syncKeyControls() {
+  const current = document.activeElement.closest('[data-tech-key]')?.dataset.techKey;
+  for (const key of board.querySelectorAll('[data-tech-key]')) {
+    const item = byId.get(key.dataset.techKey);
+    if (!item.url || key.matches(touch.matches ? 'button' : 'a')) continue;
+    const replacement = document.createElement(touch.matches ? 'button' : 'a');
+    replacement.className = key.className;
+    replacement.dataset.techKey = item.id;
+    replacement.setAttribute('aria-label', item.name);
+    if (touch.matches) {
+      replacement.type = 'button';
+      replacement.setAttribute('aria-controls', details.id);
+    } else {
+      replacement.href = item.url;
+      replacement.target = '_blank';
+      replacement.rel = 'noopener noreferrer';
+    }
+    replacement.append(...key.childNodes);
+    key.replaceWith(replacement);
+  }
+  hovered = focused = selected = undefined;
+  if (current) board.querySelector('[data-tech-key="' + current + '"]').focus({ preventScroll: true });
+  showKey();
+}
+touch.addEventListener('change', syncKeyControls);
+syncKeyControls();
+
+board.addEventListener('pointerover', event => {
+  if (touch.matches || event.pointerType === 'touch') return;
+  const key = event.target.closest('[data-tech-key]');
+  if (key && key !== hovered) {
+    hovered = key;
+    showKey();
+  }
+});
+position.addEventListener('pointerleave', () => {
+  hovered = undefined;
+  showKey();
+});
+board.addEventListener('focusin', event => {
+  hovered = undefined;
+  focused = event.target;
+  showKey();
+});
+board.addEventListener('focusout', () => {
+  focused = undefined;
+  showKey();
+});
+board.addEventListener('click', event => {
+  const key = event.target.closest('button[data-tech-key]');
+  if (!key) return;
+  selected = key;
+  showKey();
+  if (touch.matches) {
+    if (!siteLink.hidden && event.detail === 0) siteLink.focus({ preventScroll: true });
+    details.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  }
+});
+position.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !active) return;
+  event.preventDefault();
+  hovered = focused = selected = undefined;
+  showKey();
+});
+
+const clamp = value => Math.max(0, Math.min(1, value));
+let frame;
+let stageVisible = false;
+function drawGlide() {
+  frame = undefined;
+  if (!glide.matches) return;
+  const travel = Math.max(0, 96 - feature.getBoundingClientRect().top);
+  const progress = clamp((travel - 35) / 245);
+  const eased = progress * progress * (3 - 2 * progress);
+  const offset = (stage.clientWidth + parseFloat(getComputedStyle(feature).columnGap)) / 4;
+  position.style.setProperty('--tech-shift', offset * (1 - eased) + 'px');
+  position.style.setProperty('--tech-scale', String(1 - clamp((travel - 305) / 100) * .09));
+  feature.style.setProperty('--tech-intro-alpha', String(1 - clamp((travel - 45) / 115)));
+  if (locked !== (progress === 1)) {
+    locked = progress === 1;
+    showKey();
+  }
+}
+function scheduleGlide() {
+  if (glide.matches && stageVisible) frame ??= requestAnimationFrame(drawGlide);
+}
+function syncGlide() {
+  feature.toggleAttribute('data-glide', glide.matches);
+  locked = false;
+  if (!glide.matches) feature.style.removeProperty('--tech-intro-alpha');
+  showKey();
+  if (glide.matches) drawGlide();
+}
+glide.addEventListener('change', syncGlide);
+addEventListener('resize', scheduleGlide);
+addEventListener('scroll', scheduleGlide, { passive: true });
+new IntersectionObserver(([entry]) => {
+  stageVisible = entry.isIntersecting;
+  scheduleGlide();
+}, { rootMargin: '120px 0px' }).observe(feature);
+syncGlide();

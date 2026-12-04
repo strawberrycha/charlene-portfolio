@@ -1,55 +1,52 @@
-export const categories = [
-  "Core Stack",
-  "Frameworks & Libraries",
-  "Tools & Deployment",
-  "Exploring & Creative"
+import { projects } from './projects.js';
+
+export const categories = ['Core stack', 'Frameworks & libraries', 'Tools', 'Deployment'];
+
+// Board order. Bootstrap and Bootstrap Icons share the Bootstrap key.
+const stack = [
+  ['js','JavaScript (ES6+)',0,'Front-End','JS','Adds logic and interactivity to web pages.','https://tc39.es/ecma262/',['JavaScript']],
+  ['ts','TypeScript',0,'Front-End','TS','Adds static types to JavaScript.','https://www.typescriptlang.org/'],
+  ['html','HTML5',0,'Front-End','HTML','Provides semantic structure for web pages.','https://html.spec.whatwg.org/',['HTML']],
+  ['css','CSS3',0,'Front-End','CSS','Controls layout, typography, and responsive styling.','https://www.w3.org/Style/CSS/',['CSS']],
+  ['react','React (18 & 19)',1,'Front-End','R','Builds interfaces from reusable components.','https://react.dev/'],
+  ['next','Next.js 15',1,'Front-End','N','React framework for routing and rendering web applications.','https://nextjs.org/docs/15',['Next.js']],
+  ['tailwind','Tailwind CSS',1,'Front-End','TW','Styles interfaces with composable utility classes.','https://tailwindcss.com/'],
+  ['bootstrap','Bootstrap 5 and Bootstrap Icons',1,'Front-End','B','Provides responsive components and an accompanying icon library.','https://getbootstrap.com/docs/5.3/',['Bootstrap 5','Bootstrap Icons']],
+  ['node','Node.js',0,'Back-End & Databases','NODE','Runs JavaScript outside the browser.','https://nodejs.org/'],
+  ['express','Express',1,'Back-End & Databases','EX','Handles HTTP routing and middleware for Node.js.','https://expressjs.com/'],
+  ['php','PHP',0,'Back-End & Databases','PHP','Processes requests and renders content on the server.','https://www.php.net/'],
+  ['postgres','PostgreSQL',0,'Back-End & Databases','PG','Open-source relational database with an extensible SQL engine.','https://www.postgresql.org/'],
+  ['mysql','MySQL',0,'Back-End & Databases','MY','Relational database for storing and querying structured data.','https://www.mysql.com/'],
+  ['oracle','Oracle DB',0,'Back-End & Databases','ORA','Relational database platform for managing structured data.','https://www.oracle.com/database/'],
+  ['python','Python 3.12',0,'Languages','PY','General-purpose language for scripting and data analysis.','https://docs.python.org/3.12/'],
+  ['java','Java (Swing GUI)',0,'Languages','JAVA','Uses Swing to build desktop interfaces in Java.','https://docs.oracle.com/javase/tutorial/uiswing/'],
+  ['csharp','C#',0,'Languages','C#','Object-oriented language for the .NET platform.','https://learn.microsoft.com/dotnet/csharp/'],
+  ['figma','Figma',2,'Design & Creative','FIG','Collaborative interface design and prototyping.','https://www.figma.com/'],
+  ['canva','Canva',2,'Design & Creative','CV','Creates visual materials and presentations.','https://www.canva.com/'],
+  ['capcut','CapCut',2,'Design & Creative','CC','Edits video with cuts, captions, audio, and effects.','https://www.capcut.com/'],
+  ['git','Git',2,'Tools & Deployment','GIT','Tracks source changes and manages branches.','https://git-scm.com/'],
+  ['github','GitHub',2,'Tools & Deployment','GH','Hosts Git repositories and supports collaboration.','https://github.com/'],
+  ['vercel','Vercel',3,'Tools & Deployment','V','Builds and deploys web projects.','https://vercel.com/'],
+  ['excel','Microsoft Excel',2,'Data & Analytics','XL','Analyzes data with formulas, tables, and charts.','https://www.microsoft.com/microsoft-365/excel'],
+  ['word','Microsoft Word',2,'Security & Documentation','W','Writes and formats reports and other documents.','https://www.microsoft.com/microsoft-365/word'],
+  ['chart','Chart.js',1,'Data & Analytics','CH','Builds interactive charts in the browser.','https://www.chartjs.org/'],
+  ['gsap','GSAP',1,'Front-End','GSAP','Creates timelines and animations for web interfaces.','https://gsap.com/'],
+  ['jspdf','jsPDF',1,'Data & Analytics','PDF','Generates PDF documents from JavaScript.','https://parallax.github.io/jsPDF/docs/'],
+  ['lenis','Lenis.js',1,'Front-End','LN','Adds smooth scrolling to web layouts.','https://lenis.dev/'],
+  ['data','Data Analytics',0,'Data & Analytics','DA','Analyzes data to identify patterns and support decisions.'],
+  ['security','Cybersecurity',0,'Security & Documentation','SEC','Protects systems and data through controls like authentication.'],
 ];
 
-export const projects = {
-  "Career Compass": {
-    "summary": "Capstone decision-support system (BU Polangui, with my co-researcher); I was project leader, created the algorithm and UI.",
-    "role": "Project Leader",
-    "url": "https://careercompassbu.vercel.app/"
-  },
-  "Tidyberrie": {
-    "summary": "Personal Android productivity app for tasks, schedules, budgets and routines."
-  },
-  "CLI E-Wallet": {
-    "summary": "Console e-wallet with account management, transfers, history, OTP and MPIN security."
-  },
-  "SynTrack": {
-    "summary": "Frontend prototype for BU Polangui College Student Council payments, merchandise orders and financial activities."
-  },
-  "LexoraED": {
-    "summary": "Adaptive microlearning LMS for English education in rural public schools in Balogo, Oas, Albay."
-  },
-  "Inventory Management System": {
-    "summary": "OOP console app for products, suppliers, stock levels, reports and logs."
-  },
-  "BlossomPOS": {
-    "summary": "Web-based point-of-sale system."
-  },
-  "FastPOS": {
-    "summary": "Web-based point-of-sale system."
-  },
-  "This portfolio": {
-    "summary": "Plain HTML, CSS and JS."
-  }
+// Associations already stated in the project descriptions or previous Tech Stack records.
+const documented = {
+  data: ['career-compass'],
+  security: ['cli-e-wallet'],
+  vercel: ['career-compass'],
 };
 
-export const technologies = [
-  {"id":"html","category":0,"name":"HTML","label":"Core Stack · Structure & Markup","description":"Page structure and semantic markup for my web projects and this portfolio.","projects":["SynTrack","LexoraED","BlossomPOS","FastPOS","This portfolio"]},
-  {"id":"css","category":0,"name":"CSS","label":"Core Stack · Layout & Theming","description":"Responsive layouts, light/dark theming and visual styling.","projects":["SynTrack","LexoraED","BlossomPOS","FastPOS","This portfolio"]},
-  {"id":"js","category":0,"name":"JavaScript","label":"Core Stack · Interactivity","description":"Interface logic and interactivity across my web apps and this portfolio.","projects":["BlossomPOS","FastPOS","SynTrack","LexoraED","This portfolio"]},
-  {"id":"ts","category":0,"name":"TypeScript","label":"Core Stack · Type-Safe Mobile","description":"Built my personal Android productivity app for tasks, schedules, budgets and routines.","projects":["Tidyberrie"]},
-  {"id":"csharp","category":0,"name":"C#","label":"Core Stack · Console & OOP","description":"Object-oriented console systems for accounts, transactions, inventory and learning content.","projects":["CLI E-Wallet","Inventory Management System","LexoraED"]},
-  {"id":"next","category":1,"name":"Next.js","label":"Frameworks · Web App Framework","description":"Framework behind our capstone decision-support system that ranks 85 college courses.","projects":["Career Compass"]},
-  {"id":"tailwind","category":1,"name":"Tailwind CSS","label":"Frameworks · Utility-First UI","description":"Styled the Career Compass interface.","projects":["Career Compass"]},
-  {"id":"bootstrap","category":1,"name":"Bootstrap 5 & Icons","label":"Frameworks · Responsive UI","description":"Responsive layout and icons for the BU Polangui student council payments and orders prototype.","projects":["SynTrack"]},
-  {"id":"gsap","category":1,"name":"GSAP & Lenis.js","label":"Frameworks · Motion & Smooth Scroll","description":"Animations and smooth scrolling in Career Compass.","projects":["Career Compass"]},
-  {"id":"chart","category":1,"name":"Chart.js & jsPDF","label":"Frameworks · Charts & PDF","description":"Chart.js for financial activity charts in SynTrack; jsPDF for generating PDF output in Career Compass.","projects":["SynTrack","Career Compass"]},
-  {"id":"git","category":2,"name":"Git · GitHub · Vercel","label":"Tools · Version Control & Hosting","description":"Version control on GitHub (github.com/strawberrycha) and deployment on Vercel.","projects":["Career Compass","This portfolio"]},
-  {"id":"data","category":3,"name":"Data Analytics","label":"Exploring · Career Focus","description":"My chosen career path as a 4th-year BSIT student; Career Compass uses rule-based weighted scoring to rank courses from student data.","projects":["Career Compass"]},
-  {"id":"security","category":3,"name":"Cybersecurity","label":"Exploring · Foundations","description":"Foundational knowledge; applied OTP and MPIN security in a console e-wallet.","projects":["CLI E-Wallet"]},
-  {"id":"video","category":3,"name":"Video Editing","label":"Creative · Side Work","description":"I edit videos for income, such as movies and events, and sometimes cover events with photos.","projects":[]}
-];
+export const technologies = stack.map(([id, name, category, label, mark, description, url, tags = [name]]) => ({
+  id, name, category, label, mark, description, url,
+  projects: projects.filter(project =>
+    documented[id]?.includes(project.id) || project.techStack.some(tag => tags.includes(tag))
+  ),
+}));

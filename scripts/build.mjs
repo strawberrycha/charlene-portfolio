@@ -27,9 +27,9 @@ await build({
     outDir: 'dist/js',
     emptyOutDir: false,
     rolldownOptions: { external: ['portfolio:section-motion'], output: { paths: { 'portfolio:section-motion': './section-motion.js' } } },
-    lib: { entry: 'src/tech/portfolio.tsx', formats: ['es'], fileName: () => 'tech-reference.js' }
+    lib: { entry: 'src/sections.ts', formats: ['es'], fileName: () => 'portfolio-sections.js' }
   }
 });
 
 const html = await readFile('dist/index.html', 'utf8');
-await writeFile('dist/index.html', html.replace('</head>', '  <script type="module" src="./js/tech-reference.js"></script>\n  </head>'));
+await writeFile('dist/index.html', html.replace('</head>', '  <script type="module" src="./js/portfolio-sections.js"></script>\n  </head>'));
