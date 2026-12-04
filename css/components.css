@@ -768,7 +768,11 @@ body:has(.keyboard-status:not([hidden])) .keyboard-launcher { display: none; }
     box-shadow: none; animation: none;
   }
   .resume::backdrop, .resume__actions, .resume button, .resume .email-feedback { display: none !important; }
-  .resume__paper { padding: 0; }
+  .resume__paper { padding: 0; font-size: 10.5pt; line-height: 1.35; }
+  .resume h2 { font-size: 30pt; }
+  .resume h3 { font-size: 16pt; margin-block-end: 4pt; }
+  .resume__contact { margin-block: 8pt 0; padding-block: 7pt; gap: 4pt 10pt; }
+  .resume__sections section { padding-block: 7pt; }
   .resume__paper * { color: var(--paper-ink) !important; }
   .resume__paper :is(li, header, h3) { break-inside: avoid; }
   .resume__paper h3 { break-after: avoid; }

@@ -8,7 +8,7 @@ const icons = {
   printer: '<path d="M6 9V3h12v6m0 9h2a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h2"/><path d="M6 14h12v7H6z"/>',
   close: '<path d="m18 6-12 12M6 6l12 12"/>',
   school: '<path d="m2 10 10-5 10 5-10 5-10-5Zm4 2v5c4 3 8 3 12 0v-5m4-2v6"/>',
-  location: '<path d="M20 10c0 5-8 10-8 10s-8-5-8-10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2"/>',
+
   mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-9 6a2 2 0 0 1-2 0L2 7"/>',
   phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72l.48 2.81a2 2 0 0 1-.45 2.11L7.86 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45l2.81.48a2 2 0 0 1 1.95 2.25z"/>',
   external: '<path d="M15 3h6v6M10 14 21 3m-3 10v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
@@ -40,7 +40,6 @@ dialog.innerHTML = `
     </header>
     <ul class="resume__contact">
       <li>${icon('school')} <span data-resume-school></span></li>
-      <li>${icon('location')} <span data-resume-location></span></li>
       <li>${icon('mail')} <a data-resume-email></a>
         <button type="button" data-copy-email aria-label="Copy email address"></button>
         <span class="email-feedback" aria-hidden="true" hidden></span>
@@ -60,7 +59,7 @@ dialog.innerHTML = `
 const select = selector => dialog.querySelector(selector);
 for (const [selector, value] of Object.entries({
   '#resume-name': resume.name, '[data-resume-role]': resume.role,
-  '[data-resume-school]': resume.school, '[data-resume-location]': '[Placeholder] Current city',
+  '[data-resume-school]': resume.school,
   '[data-resume-email]': site.email, '[data-resume-github]': resume.github
 })) select(selector).textContent = value;
 select('[data-resume-email]').href = 'mailto:' + site.email;

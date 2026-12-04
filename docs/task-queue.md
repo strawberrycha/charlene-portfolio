@@ -75,4 +75,7 @@ Final phone reflow fix: the navigation brand label can shrink and wrap at 200% t
 
 ## Remaining functionality follow-up
 
-- Contact dialog complete. The desktop navigation, phone drawer, and hero action share the same email and phone links. Chrome checked the keyboard loop and opener focus at 1366 px dark and 320 px light. Next: replace Resume placeholders and generate the downloadable PDF from verified data.
+- Contact dialog complete. The desktop navigation, phone drawer, and hero action share the same email and phone links. Chrome checked the keyboard loop and opener focus at 1366 px dark and 320 px light.
+
+- Resume complete. Replaced the draft with sourced education, project, credential, skills, and leadership content. Removed the unverified city. Chrome verified the actual PDF download and preview at 1366 px dark and 320 px light. The tagged one-page A4 PDF was rendered with Poppler and inspected.
+- Open content dependencies: a verified LinkedIn URL, Hush artwork provenance, and the user’s preferred final capitalization for the two Soar High titles. Gallery media and credential scans remain the requested placeholders until source files are supplied.

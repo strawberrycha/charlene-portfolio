@@ -67,7 +67,7 @@
   - [x] Add a rotating accessible role line with shared motion pause.
   - [x] Add the placeholder contact pill and shared email copy feedback.
   - [x] Apply one shared scroll pass to all Home content and keep the canvas and fixed controls separate.
-  - [ ] TODO: Replace the placeholder resume content and add assets/docs/Charlene-Mae-Adille-Resume.pdf.
+  - [x] Replace the Resume placeholders with verified content and add the downloadable PDF.
   - [x] Open the accessible print-ready Resume dialog from nav, hero, mobile and keyboard shortcuts.
   - [x] Increase glyph size and draw a distinct, soft pointer trail with reduced intensity behind text.
   - [x] Add the share-card source, 1200 × 630 PNG, favicon sizes and social metadata.
@@ -139,7 +139,7 @@
   - [x] Add shared-data email and phone rows with inline icons and clipboard feedback.
   - [x] Verify 18 dark and light drawer layouts, short-panel scrolling, clipboard feedback and Escape focus return.
   - [x] Connect Say hi and Reach out to the keyboard-accessible contact dialog.
-  - [ ] TODO: Replace the current city placeholder in the Resume.
+  - [x] Remove the unverified current-city field from the Resume.
   - [ ] TODO: Add the LinkedIn URL.
   - [ ] TODO: Confirm provenance and credit the Hush fan tribute in the footer if the artwork is official Riot art.
   - [x] Verify the Home light mode at four viewport sizes, capture the loader and interactive states, and compare the unchanged dark styling.
