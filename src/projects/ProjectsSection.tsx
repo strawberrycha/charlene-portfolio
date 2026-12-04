@@ -121,6 +121,7 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
   };
 
   const staggerDelay = (idx % 2) * 0.085 + Math.min(idx * 0.025, 0.12);
+  const overview = project.caseStudy?.slides[0];
 
   return (
     <ViewportArticle
@@ -179,7 +180,9 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
       <div className="relative w-full aspect-[16/10] overflow-hidden bg-bg">
         <img
           src={project.col1Image1}
-          alt="Screenshot placeholder"
+          alt={overview?.alt ?? 'Screenshot placeholder'}
+          srcSet={overview?.preview ? `${overview.preview} 960w, ${overview.src} ${overview.width}w` : undefined}
+          sizes={overview ? '(min-width: 1280px) 650px, (min-width: 768px) 55vw, calc(100vw - 48px)' : undefined}
           referrerPolicy="no-referrer"
           loading="lazy"
           className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105"
@@ -663,7 +666,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       <div className="aspect-[16/10] w-full overflow-hidden bg-bg">
                         <img
                           src={hoveredProject.col1Image1}
-                          alt="Screenshot placeholder"
+                          alt={hoveredProject.caseStudy?.slides[0]?.alt ?? 'Screenshot placeholder'}
+                          loading={hoveredProject.caseStudy ? 'lazy' : undefined}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover object-top"
                         />

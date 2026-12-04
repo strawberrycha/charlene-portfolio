@@ -16,7 +16,11 @@ import type { ProjectItem } from './data';
 interface ProjectModalProps {
   project: ProjectItem | null;
   onClose: () => void;
+  onInquire: () => void;
 }
+
+type SlideImage = { src: string; alt: string; preview?: string; width?: number; height?: number };
+type ModalSlide = SlideImage & { label: string; mobile?: SlideImage; smallScreenSrc?: string };
 
 const SLIDE_LABELS = [
   'Primary Interface & Overview',
@@ -24,22 +28,63 @@ const SLIDE_LABELS = [
   'System Architecture & Detail Screen',
 ];
 
+function CaseStudyEvidence({ story, stack }: { story: NonNullable<ProjectItem['caseStudy']>; stack: string[] }) {
+  return (
+    <>
+      {(story.challenge || story.solution) && (
+        <div className="career-case__section career-case__summary">
+          {story.challenge && <div><h4>The Challenge</h4><p>{story.challenge}</p></div>}
+          {story.solution && <div><h4>The Solution</h4><p>{story.solution}</p></div>}
+        </div>
+      )}
+      {story.results?.length > 0 && (
+        <section className="career-case__section" aria-label="Key results">
+          <h4>Key results</h4>
+          <dl className="career-case__results">
+            {story.results.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+          </dl>
+          {story.evaluation && <p className="career-case__evaluation">{story.evaluation}</p>}
+        </section>
+      )}
+      {(story.role || story.context || stack.length > 0) && (
+        <section className="career-case__section" aria-label="Project stats">
+          <h4>Project stats</h4>
+          <dl className="career-case__stats">
+            {story.role && <div><dt>Role</dt><dd>{story.role}</dd></div>}
+            {story.context && <div><dt>Context</dt><dd>{story.context}</dd></div>}
+            {stack.length > 0 && <div><dt>Tech Stack</dt><dd><ul>{stack.map(tech => <li key={tech}>{tech}</li>)}</ul></dd></div>}
+          </dl>
+        </section>
+      )}
+    </>
+  );
+}
+
 export const ProjectModal: React.FC<ProjectModalProps> = ({
   project,
   onClose,
+  onInquire,
 }) => {
+  const story = project?.caseStudy;
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [fitContain, setFitContain] = useState<boolean>(false);
+  const [overviewMobile, setOverviewMobile] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
+  const [shareError, setShareError] = useState(false);
   const shareTimerRef = useRef<number | null>(null);
   const pointerStartXRef = useRef<number | null>(null);
 
-  const slides = React.useMemo(() => {
+  const slides = React.useMemo<ModalSlide[]>(() => {
     if (!project) return [];
+    if (project.caseStudy) return project.caseStudy.slides ?? [];
     const raw = [project.col1Image1, project.col1Image2, project.col2Image].filter(
       Boolean
     );
-    return Array.from(new Set(raw));
+    return Array.from(new Set(raw)).map((src, index) => ({
+      src,
+      label: SLIDE_LABELS[index] || `Screen ${index + 1}`,
+      alt: `${project.name} — ${SLIDE_LABELS[index] || `Screen ${index + 1}`}`,
+    }));
   }, [project]);
 
   const goPrevSlide = useCallback(() => {
@@ -55,8 +100,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   useEffect(() => {
     if (project) {
       setActiveIndex(0);
-      setFitContain(false);
+      setFitContain(Boolean(project.caseStudy));
+      setOverviewMobile(false);
       setShareCopied(false);
+      setShareError(false);
     }
     return () => {
       if (shareTimerRef.current) {
@@ -91,7 +138,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(text);
-        return;
+        return true;
       }
     } catch {
       // Fallback below if iframe clipboard permission is restricted
@@ -104,17 +151,41 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     document.body.appendChild(textarea);
     textarea.select();
     try {
-      document.execCommand('copy');
+      return document.execCommand('copy');
     } finally {
       document.body.removeChild(textarea);
     }
   };
 
 
-  const directProjectUrl = new URL("#project-" + project.id, window.location.href).href;
+  const directProjectUrl = story
+    ? new URL(`?project=${encodeURIComponent(project.id)}`, window.location.href).href
+    : new URL("#project-" + project.id, window.location.href).href;
 
-  const handleShareProject = () => {
-    copyTextToClipboard(directProjectUrl);
+  const handleShareProject = async () => {
+    if (story && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: project.name, url: directProjectUrl });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+      }
+    }
+    setShareError(false);
+    if (story) {
+      const focus = document.activeElement?.shadowRoot?.activeElement ?? document.activeElement;
+      let copied = false;
+      try { copied = await copyTextToClipboard(directProjectUrl); }
+      catch { /* The status below reports a copy failure. */ }
+      if (focus instanceof HTMLElement) focus.focus({ preventScroll: true });
+      if (!copied) {
+        setShareCopied(false);
+        setShareError(true);
+        return;
+      }
+    } else {
+      void copyTextToClipboard(directProjectUrl);
+    }
 
     if (shareTimerRef.current) {
       window.clearTimeout(shareTimerRef.current);
@@ -133,7 +204,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6"
+          className={'fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6' + (story ? ' career-case-backdrop' : '')}
         >
           {/* Floating 'Copied!' Toast Notification */}
           <AnimatePresence>
@@ -180,17 +251,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             exit={{ opacity: 0, scale: 0.97, y: 12 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl rounded-3xl border border-stroke bg-surface text-text-primary p-6 sm:p-10 max-h-[90vh] overflow-y-auto shadow-2xl"
+            className={'relative w-full max-w-4xl rounded-3xl border border-stroke bg-surface text-text-primary p-6 sm:p-10 max-h-[90vh] overflow-y-auto shadow-2xl' + (story ? ' career-case' : '')}
           >
             {/* Header */}
             <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
               <div>
                 <p className="font-mono text-xs uppercase tracking-wider text-accent">
-                  {project.number} · {project.category}
+                  {story?.eyebrow ?? <>{project.number} · {project.category}</>}
                 </p>
                 <h3 className="mt-1 text-3xl sm:text-5xl font-display italic tracking-tight text-text-primary">
                   {project.name}
                 </h3>
+                {story?.subtitle && <p className="career-case__subtitle">{story.subtitle}</p>}
 
               </div>
 
@@ -202,7 +274,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   type="button"
                   onClick={handleShareProject}
                   aria-label={`Share direct link to ${project.name}`}
-                  title="Copy direct link to this project"
+                  title={story ? 'Share a direct link to this project' : 'Copy direct link to this project'}
                   className={`h-10 px-3.5 rounded-full border inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer shrink-0 ${
                     shareCopied
                       ? 'border-accent bg-accent/15 text-accent'
@@ -212,7 +284,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   {shareCopied ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-accent" />
-                      <span>Copied!</span>
+                      <span>{story ? 'Link copied' : 'Copied!'}</span>
                     </>
                   ) : (
                     <>
@@ -224,7 +296,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
                 <button
                   type="button"
-                  autoFocus
+                  autoFocus={!story}
                   onClick={onClose}
                   aria-label="Close project preview"
                   className="w-10 h-10 rounded-full border border-stroke bg-bg flex items-center justify-center text-muted hover:text-text-primary hover:border-accent transition-colors cursor-pointer shrink-0"
@@ -234,10 +306,22 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
             </div>
 
+            {shareError && <p role="status" className="career-case__share-error">⚠ Couldn’t copy the link. Try sharing again.</p>}
             {(
               <>
                 {/* Horizontal Interactive Screenshot Carousel */}
-                <div className="mb-8">
+                {(!story || slides.length > 0) && <div className="mb-8">
+                  {story && slides.some(slide => slide.mobile) && (
+                    <div
+                      className="career-case__screen-options"
+                      role="group"
+                      aria-label="Overview screen"
+                      data-inactive={!slides[activeIndex]?.mobile || undefined}
+                    >
+                      <button type="button" aria-pressed={!overviewMobile} onClick={() => setOverviewMobile(false)}>Desktop</button>
+                      <button type="button" aria-pressed={overviewMobile} onClick={() => setOverviewMobile(true)}>Mobile</button>
+                    </div>
+                  )}
                   <div
                     role="region"
                     aria-roledescription="carousel"
@@ -254,7 +338,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                         else goPrevSlide();
                       }
                     }}
-                    className="group relative w-full h-[250px] sm:h-[390px] rounded-2xl overflow-hidden border border-stroke bg-bg select-none touch-pan-y"
+                    onPointerCancel={() => { pointerStartXRef.current = null; }}
+                    className={'group relative w-full h-[250px] sm:h-[390px] rounded-2xl overflow-hidden border border-stroke bg-bg select-none touch-pan-y' + (story ? ' career-case__gallery' : '')}
                   >
                     {/* Horizontal Sliding Track */}
                     <motion.div
@@ -267,17 +352,19 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       }}
                       className="flex w-full h-full will-change-transform"
                     >
-                      {slides.map((imgUrl, idx) => (
-                        <div
-                          key={`${imgUrl}-${idx}`}
-                          aria-hidden={activeIndex !== idx}
-                          className="w-full h-full shrink-0 relative flex items-center justify-center bg-bg overflow-hidden"
-                        >
+                      {slides.map((slide, idx) => {
+                        const phone = overviewMobile && Boolean(slide.mobile);
+                        const image = phone && slide.mobile ? slide.mobile : slide;
+                        const picture = (
                           <img
-                            src={imgUrl}
-                            alt={`${project.name} — ${
-                              SLIDE_LABELS[idx] || `Screen ${idx + 1}`
-                            }`}
+                            src={image.src}
+                            alt={image.alt}
+                            width={image.width}
+                            height={image.height}
+                            srcSet={image.preview ? image.preview + (phone ? ' 390w, ' : ' 960w, ') + image.src + ' ' + image.width + 'w' : undefined}
+                            sizes={image.preview ? (phone && fitContain ? '200px' : '(max-width: 639px) calc(100vw - 48px), 820px') : undefined}
+                            loading={story && idx !== 0 ? 'lazy' : undefined}
+                            decoding={story ? 'async' : undefined}
                             referrerPolicy="no-referrer"
                             draggable={false}
                             className={`w-full h-full transition-all duration-300 block ${
@@ -286,8 +373,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                                 : 'object-cover object-top'
                             }`}
                           />
-                        </div>
-                      ))}
+                        );
+                        return (
+                          <div key={slide.src} aria-hidden={activeIndex !== idx} className="w-full h-full shrink-0 relative flex items-center justify-center bg-bg overflow-hidden">
+                            {slide.smallScreenSrc ? (
+                              <picture>
+                                <source media="(max-width: 639px)" srcSet={slide.smallScreenSrc} />
+                                {picture}
+                              </picture>
+                            ) : picture}
+                          </div>
+                        );
+                      })}
                     </motion.div>
 
                     {/* Subtle Top & Bottom Gradient Vignette for HUD Legibility */}
@@ -302,13 +399,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
                     {/* Top HUD Bar: Frame Counter + Caption + Fit Mode Toggle */}
                     <div className="absolute top-3 inset-x-3 flex items-center justify-between gap-2 pointer-events-none">
-                      <div className="inline-flex items-center gap-2 rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] font-mono text-white/90">
+                      <div aria-live={story ? 'polite' : undefined} className="inline-flex items-center gap-2 rounded-full bg-black/65 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] font-mono text-white/90">
                         <span className="text-accent">
                           0{activeIndex + 1} / 0{slides.length}
                         </span>
                         <span className="text-white/30">·</span>
                         <span className="truncate max-w-[180px] sm:max-w-[280px]">
-                          {SLIDE_LABELS[activeIndex] ||
+                          {slides[activeIndex]?.label ||
                             `Screen ${activeIndex + 1}`}
                         </span>
                       </div>
@@ -329,12 +426,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                         {fitContain ? (
                           <>
                             <Minimize2 className="w-3 h-3 text-accent" />
-                            <span className="hidden sm:inline">Fill</span>
+                            <span className={story ? undefined : 'hidden sm:inline'}>Fill</span>
                           </>
                         ) : (
                           <>
                             <Maximize2 className="w-3 h-3 text-accent" />
-                            <span className="hidden sm:inline">Fit Screen</span>
+                            <span className={story ? undefined : 'hidden sm:inline'}>Fit Screen</span>
                           </>
                         )}
                       </button>
@@ -363,7 +460,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     )}
 
                     {/* Bottom Segmented Progress Pills */}
-                    {slides.length > 1 && (
+                    {!story && slides.length > 1 && (
                       <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/10">
                         {slides.map((_, idx) => {
                           const isCurrent = activeIndex === idx;
@@ -393,14 +490,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       aria-label="Project screenshot thumbnails"
                       className="grid grid-cols-3 gap-3 mt-3"
                     >
-                      {slides.map((imgUrl, idx) => {
+                      {slides.map((slide, idx) => {
                         const isCurrent = activeIndex === idx;
                         return (
                           <button
                             key={idx}
                             type="button"
                             aria-label={`Select screenshot ${idx + 1} of ${slides.length}: ${
-                              SLIDE_LABELS[idx] || `Screen ${idx + 1}`
+                              slide.label
                             }`}
                             aria-pressed={isCurrent}
                             onClick={() => setActiveIndex(idx)}
@@ -411,15 +508,16 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                             }`}
                           >
                             <img
-                              src={imgUrl}
-                              alt={`${project.name} thumbnail ${idx + 1}`}
+                              src={slide.preview ?? slide.src}
+                              alt={story ? '' : `${project.name} thumbnail ${idx + 1}`}
+                              loading={story ? 'lazy' : undefined}
                               referrerPolicy="no-referrer"
                               className="w-full h-full object-cover object-top block transition-transform duration-300 group-hover/thumb:scale-105"
                             />
                             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent px-2.5 py-1.5 flex items-center justify-between">
                               <span className="font-mono text-[10px] text-white/90 truncate">
                                 0{idx + 1} ·{' '}
-                                {idx === 0
+                                {story ? slide.label : idx === 0
                                   ? 'Overview'
                                   : idx === 1
                                   ? 'Workflow'
@@ -434,8 +532,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       })}
                     </div>
                   )}
-                </div>
+                </div>}
 
+                {story ? <CaseStudyEvidence story={story} stack={project.techStack} /> : <>
                 {/* Context First: Problem Solved & Overview */}
                 <div className="py-6 border-t border-stroke grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
@@ -495,12 +594,20 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     </div>
                   </div>
                 </div>
+                </>}
               </>
             )}
 
 
             {/* Footer Actions */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-6 mt-4 border-t border-stroke">
+            {story ? (
+              <footer className="career-case__footer">
+                {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  <ExternalLink size={15} aria-hidden="true" /> View live
+                </a>}
+                <button type="button" onClick={onInquire}>Inquire about similar project</button>
+              </footer>
+            ) : <div className="flex flex-wrap items-center justify-between gap-3 pt-6 mt-4 border-t border-stroke">
               <div className="flex flex-wrap items-center gap-2.5">
                 {project.liveUrl ? (
                   <a
@@ -516,7 +623,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
 
               </div>
-            </div>
+            </div>}
           </motion.div>
         </motion.div>
       )}

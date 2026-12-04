@@ -7,17 +7,19 @@ import { ProjectModal } from './ProjectModal';
 import { CustomCursor } from '../tech/CustomCursor';
 import styles from '../tech/portfolio.css?inline';
 import showcaseStyles from './showcase.css?inline';
+import caseStudyStyles from './career-case.css?inline';
 
 const host = document.querySelector<HTMLElement>('#projects-port');
 if (host) {
   const shadow = host.attachShadow({ mode: 'open' });
   const css = document.createElement('style');
-  css.textContent = styles + '\n' + showcaseStyles;
+  css.textContent = styles + '\n' + showcaseStyles + '\n' + caseStudyStyles;
   const mount = document.createElement('div');
   shadow.append(css, mount);
   function Projects() {
     const [selected, select] = useState<ProjectItem | null>(null);
     const opener = useRef<Element | null>(null);
+    const inquiryPending = useRef(false);
     const openProject = (item: ProjectItem) => {
       opener.current = document.activeElement?.shadowRoot?.activeElement ?? document.activeElement;
       select(item);
@@ -27,6 +29,12 @@ if (host) {
       const fallback = host!.nextElementSibling as HTMLElement | null;
       if (fallback) fallback.hidden = true;
       const fromHash = () => {
+        const sharedId = new URLSearchParams(location.search).get('project');
+        const shared = PROJECTS.find(item => item.id === sharedId && item.caseStudy);
+        if (shared) {
+          openProject(shared);
+          return;
+        }
         const project = PROJECTS.find(item => location.hash === '#project-' + item.id);
         if (project) openProject(project);
       };
@@ -43,7 +51,13 @@ if (host) {
       };
     }, []);
     useEffect(() => {
-      if (!selected) return;
+      if (!selected) {
+        if (inquiryPending.current) {
+          inquiryPending.current = false;
+          window.dispatchEvent(new CustomEvent('portfolio:contact', { detail: opener.current }));
+        }
+        return;
+      }
       const overflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       shadow.querySelector<HTMLElement>('[aria-label="Close project preview"]')?.focus({ preventScroll: true });
@@ -55,7 +69,10 @@ if (host) {
     return <MotionConfig reducedMotion="user">
       <CustomCursor host={host!} />
       <ProjectsSection onSelectProject={openProject} />
-      <ProjectModal project={selected} onClose={() => select(null)} />
+      <ProjectModal project={selected} onClose={() => select(null)} onInquire={() => {
+        inquiryPending.current = true;
+        select(null);
+      }} />
     </MotionConfig>;
   }
   createRoot(mount).render(<Projects />);

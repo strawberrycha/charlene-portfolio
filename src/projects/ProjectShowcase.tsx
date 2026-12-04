@@ -33,6 +33,7 @@ function ShowcaseRow({ project, onSelectProject }: {
   useEffect(() => {
     if (row.current) return observeScrollMotion(row.current);
   }, []);
+  const overview = project.caseStudy?.slides[0];
 
   return (
     <li className="project-showcase__entry" ref={row}>
@@ -48,10 +49,10 @@ function ShowcaseRow({ project, onSelectProject }: {
         />
         <div className="project-devices" aria-hidden="true">
           <div className="project-devices__laptop">
-            <ProjectScreen name={project.name} screenshot={project.col1Image1} />
+            <ProjectScreen name={project.name} screenshot={overview?.preview ?? project.col1Image1} />
           </div>
           <div className="project-devices__phone">
-            <ProjectScreen name={project.name} screenshot={project.col1Image1} />
+            <ProjectScreen name={project.name} screenshot={overview?.mobile?.preview ?? project.col1Image1} />
           </div>
         </div>
         <div className="project-showcase__copy">

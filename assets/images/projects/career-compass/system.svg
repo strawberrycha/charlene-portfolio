@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title description">
+  <title id="title">Career Compass system view</title>
+  <desc id="description">Vercel serves the Next.js and React interface. Browser-side JavaScript validates answers and ranks courses from static JSON. Progress is saved in localStorage, and jsPDF exports reports in the browser. The application has no login or database.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4Z" fill="#a22d5a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="560" rx="28" fill="#fae6ee"/>
+  <text x="48" y="47" fill="#9e0e41" font-family="monospace" font-size="21" letter-spacing="3">CAREER COMPASS / SYSTEM VIEW</text>
+  <text x="48" y="92" fill="#2a1119" font-family="Georgia, serif" font-size="40">Assessment and ranking in the browser</text>
+  <g fill="none" stroke="#a22d5a" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M450 207v28"/><path d="M450 328v24H171v26"/><path d="M450 328v50"/><path d="M450 352h279v26"/>
+  </g>
+  <g stroke="#ce8ba4" stroke-width="1.5" fill="#fff4f7">
+    <rect x="48" y="122" width="804" height="85" rx="14"/>
+    <rect x="48" y="236" width="804" height="92" rx="14" fill="#f3c2d3"/>
+    <rect x="48" y="379" width="246" height="103" rx="14"/>
+    <rect x="327" y="379" width="246" height="103" rx="14"/>
+    <rect x="606" y="379" width="246" height="103" rx="14"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#2a1119" text-anchor="middle">
+    <g font-size="27" font-weight="650">
+      <text x="450" y="157">Vercel · Next.js 16 and React 19</text>
+      <text x="450" y="274">Browser-side assessment and results</text>
+      <text x="171" y="418">Static JSON</text><text x="450" y="418">localStorage</text><text x="729" y="418">jsPDF</text>
+    </g>
+    <g font-size="21" fill="#633747">
+      <text x="450" y="187">Assessment and results interface</text>
+      <text x="450" y="304">Validate answers, calculate scores and rank courses</text>
+      <text x="171" y="449">85 course records</text><text x="450" y="449">Saved progress</text><text x="729" y="449">PDF export</text>
+    </g>
+    <text x="450" y="527" fill="#9e0e41" font-family="monospace" font-size="22">NO LOGIN · NO DATABASE</text>
+  </g>
+</svg>

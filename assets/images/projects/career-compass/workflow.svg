@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title description">
+  <title id="title">Career Compass assessment workflow</title>
+  <desc id="description">Students answer interests, skills, and academic questions. The app checks their answers, computes a weighted score for each of 85 courses, ranks the courses, and shows the top five and full ranking. The student can separately download a PDF report.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" viewBox="0 0 8 8">
+      <path d="M0 0l8 4-8 4Z" fill="#a22d5a"/>
+    </marker>
+  </defs>
+  <rect width="900" height="560" rx="28" fill="#fae6ee"/>
+  <text x="48" y="47" fill="#9e0e41" font-family="monospace" font-size="21" letter-spacing="3">CAREER COMPASS / WORKFLOW</text>
+  <text x="48" y="92" fill="#2a1119" font-family="Georgia, serif" font-size="40">From answers to course matches</text>
+  <g fill="none" stroke="#a22d5a" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M450 197v22"/><path d="M450 280v22"/><path d="M450 363v22"/><path d="M450 446v22"/>
+  </g>
+  <g stroke="#ce8ba4" stroke-width="1.5" fill="#fff4f7">
+    <rect x="48" y="136" width="804" height="61" rx="13"/>
+    <rect x="48" y="219" width="804" height="61" rx="13"/>
+    <rect x="48" y="302" width="804" height="61" rx="13" fill="#f3c2d3"/>
+    <rect x="48" y="385" width="804" height="61" rx="13"/>
+    <rect x="48" y="468" width="804" height="61" rx="13"/>
+  </g>
+  <g font-family="system-ui, sans-serif" fill="#2a1119">
+    <g font-family="monospace" font-weight="700" font-size="24" fill="#9e0e41">
+      <text x="68" y="175">01</text><text x="68" y="258">02</text><text x="68" y="341">03</text><text x="68" y="424">04</text><text x="68" y="507">05</text>
+    </g>
+    <g font-size="25" font-weight="650">
+      <text x="119" y="175">Answer assessment</text><text x="119" y="258">Check answers</text>
+      <text x="119" y="341">Score and rank</text><text x="119" y="424">Explore results</text><text x="119" y="507">Export if needed</text>
+    </g>
+    <g font-size="23" fill="#633747">
+      <text x="447" y="175">Interests, skills and academics</text><text x="447" y="258">Validate the saved assessment</text>
+      <text x="447" y="341">Apply weighted rules to 85 courses</text><text x="447" y="424">Top five and full ranked list</text><text x="447" y="507">Download an Explorer Report PDF</text>
+    </g>
+  </g>
+</svg>

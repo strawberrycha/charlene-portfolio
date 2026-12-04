@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 540" role="img" aria-labelledby="t">
+  <title id="t">Career Compass system view</title>
+  <rect width="400" height="540" rx="20" fill="#fae6ee"/>
+  <text x="20" y="31" fill="#9e0e41" font-family="monospace" font-size="18">CAREER COMPASS / SYSTEM VIEW</text>
+  <text x="20" y="65" fill="#2a1119" font-family="Georgia, serif" font-size="28">Built for the browser</text>
+  <path d="M200 168v40m0 72v28H107v24m93-24h93v24m-186 69v19h93v14" fill="none" stroke="#a22d5a" stroke-width="3"/>
+  <g stroke="#ce8ba4" fill="#fff4f7">
+    <rect x="20" y="83" width="360" height="90" rx="12"/>
+    <rect x="20" y="198" width="360" height="90" rx="12" fill="#f3c2d3"/>
+    <rect x="20" y="325" width="174" height="79" rx="12"/>
+    <rect x="206" y="325" width="174" height="79" rx="12"/>
+    <rect x="20" y="431" width="360" height="59" rx="12"/>
+  </g>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <g fill="#2a1119" font-size="23" font-weight="650">
+      <text x="200" y="118">Next.js 16 and React 19</text>
+      <text x="200" y="231">Assessment and results</text>
+      <text x="107" y="357">Static JSON</text><text x="293" y="357">localStorage</text>
+      <text x="200" y="468">jsPDF exports the report</text>
+    </g>
+    <g fill="#633747" font-size="20">
+      <text x="200" y="147">Hosted on Vercel</text>
+      <text x="200" y="260">Browser-side weighted scoring</text>
+      <text x="107" y="381">85 course records</text><text x="293" y="381">Saved progress</text>
+    </g>
+    <text x="200" y="521" fill="#9e0e41" font-family="monospace" font-size="19">NO LOGIN · NO DATABASE</text>
+  </g>
+</svg>
