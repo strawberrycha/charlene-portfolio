@@ -1,0 +1,76 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { observeScrollMotion } from 'portfolio:section-motion';
+import type { ProjectItem } from './data';
+
+function ProjectScreen({ name, screenshot }: { name: string; screenshot: string }) {
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const hasScreenshot = screenshot && !/\/brand\/logo(?:[-.][^/]*)?$/i.test(screenshot);
+  return (
+    <div className="project-screen">
+      {(!loaded || failed) && <span className="project-screen__placeholder">{name}</span>}
+      {hasScreenshot && !failed && (
+        <img
+          src={screenshot}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className={loaded ? 'project-screen__image is-loaded' : 'project-screen__image'}
+          onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
+        />
+      )}
+    </div>
+  );
+}
+
+function ShowcaseRow({ project }: { project: ProjectItem }) {
+  const row = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    if (row.current) return observeScrollMotion(row.current);
+  }, []);
+
+  return (
+    <li className="project-showcase__entry" ref={row}>
+      <article className="project-showcase__row" id={`project-${project.id}`}>
+        <div className="project-devices" aria-hidden="true">
+          <div className="project-devices__laptop">
+            <ProjectScreen name={project.name} screenshot={project.col1Image1} />
+          </div>
+          <div className="project-devices__phone">
+            <ProjectScreen name={project.name} screenshot={project.col1Image1} />
+          </div>
+        </div>
+        <div className="project-showcase__copy">
+          <h3>{project.name}</h3>
+          <p>{project.description}</p>
+          {project.techStack.length > 0 && (
+            <ul className="project-showcase__tags" aria-label="Technologies">
+              {project.techStack.map(technology => <li key={technology}>{technology}</li>)}
+            </ul>
+          )}
+          {project.liveUrl && (
+            <a
+              className="project-showcase__link"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View Project: ${project.name} (opens in a new tab)`}
+            >
+              View Project <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </article>
+    </li>
+  );
+}
+
+export function ProjectShowcase({ projects }: { projects: ProjectItem[] }) {
+  return (
+    <ul className="project-showcase" aria-label="Featured projects showcase">
+      {projects.map(project => <ShowcaseRow key={project.id} project={project} />)}
+    </ul>
+  );
+}

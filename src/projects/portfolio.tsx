@@ -6,12 +6,13 @@ import { ProjectsSection } from './ProjectsSection';
 import { ProjectModal } from './ProjectModal';
 import { CustomCursor } from '../tech/CustomCursor';
 import styles from '../tech/portfolio.css?inline';
+import showcaseStyles from './showcase.css?inline';
 
 const host = document.querySelector<HTMLElement>('#projects-port');
 if (host) {
   const shadow = host.attachShadow({ mode: 'open' });
   const css = document.createElement('style');
-  css.textContent = styles;
+  css.textContent = styles + '\n' + showcaseStyles;
   const mount = document.createElement('div');
   shadow.append(css, mount);
   function Projects() {

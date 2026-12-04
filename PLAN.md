@@ -195,5 +195,6 @@
   - [x] Deepen the Tech Stack keycaps and refine the scroll rotation, floating labels, and category previews.
   - [x] Fit the Tech Stack keyboard to eight columns, reserve key links and labels for the lock, and add counted tabs with grid and list views.
   - [x] Restore the uniform Cards view beside Bento and List, and show only technologies with recorded project connections in the panel.
+  - [x] Add the default Projects Showcase with CSS device previews, live links, and a session-persistent view switcher.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.
