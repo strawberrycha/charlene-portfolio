@@ -178,6 +178,14 @@
 .project-devices__phone .project-screen__placeholder { font-size: clamp(.65rem, 1.14vw, 1rem); }
 .project-screen__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; }
 .project-screen__image.is-loaded { opacity: 1; }
+@media (max-width: 639px) {
+  .project-devices[data-mobile-preview] {
+    inline-size: min(100%, 240px);
+    aspect-ratio: 780 / 1688;
+  }
+  .project-devices[data-mobile-preview] .project-devices__laptop { display: none; }
+  .project-devices[data-mobile-preview] .project-devices__phone { inset: 0; inline-size: 100%; }
+}
 @media (min-width: 768px) {
   .project-showcase__row { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
 }

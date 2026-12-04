@@ -47,7 +47,7 @@ function ShowcaseRow({ project, onSelectProject }: {
             onSelectProject(project);
           }}
         />
-        <div className="project-devices" aria-hidden="true">
+        <div className="project-devices" data-mobile-preview={overview?.mobile ? true : undefined} aria-hidden="true">
           <div className="project-devices__laptop">
             <ProjectScreen name={project.name} screenshot={overview?.preview ?? project.col1Image1} />
           </div>
@@ -69,10 +69,10 @@ function ShowcaseRow({ project, onSelectProject }: {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`View live: ${project.name} (opens in a new tab)`}
+              aria-label={`Open live site: ${project.name} (opens in a new tab)`}
               onClick={event => event.stopPropagation()}
             >
-              View live <ArrowUpRight size={15} aria-hidden="true" />
+              Open live site <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           )}
         </div>

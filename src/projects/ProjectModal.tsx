@@ -10,6 +10,7 @@ import {
   ChevronRight,
   Maximize2,
   Minimize2,
+  Mail,
 } from 'lucide-react';
 import type { ProjectItem } from './data';
 
@@ -37,15 +38,6 @@ function CaseStudyEvidence({ story, stack }: { story: NonNullable<ProjectItem['c
           {story.solution && <div><h4>The Solution</h4><p>{story.solution}</p></div>}
         </div>
       )}
-      {story.results?.length > 0 && (
-        <section className="career-case__section" aria-label="Key results">
-          <h4>Key results</h4>
-          <dl className="career-case__results">
-            {story.results.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-          </dl>
-          {story.evaluation && <p className="career-case__evaluation">{story.evaluation}</p>}
-        </section>
-      )}
       {(story.role || story.context || stack.length > 0) && (
         <section className="career-case__section" aria-label="Project stats">
           <h4>Project stats</h4>
@@ -66,6 +58,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   onInquire,
 }) => {
   const story = project?.caseStudy;
+  const [isPhone, setIsPhone] = useState(() => window.matchMedia("(max-width: 639px)").matches);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 639px)");
+    const update = () => setIsPhone(media.matches);
+    media.addEventListener("change", update);
+    update();
+    return () => media.removeEventListener("change", update);
+  }, []);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [fitContain, setFitContain] = useState<boolean>(false);
   const [overviewMobile, setOverviewMobile] = useState(false);
@@ -157,6 +157,9 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     }
   };
 
+
+  const activeSlide = slides[activeIndex];
+  const phoneFrame = activeSlide?.mobile ? "screenshot" : activeSlide?.smallScreenSrc ? "diagram" : "fallback";
 
   const directProjectUrl = story
     ? new URL(`?project=${encodeURIComponent(project.id)}`, window.location.href).href
@@ -339,7 +342,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       }
                     }}
                     onPointerCancel={() => { pointerStartXRef.current = null; }}
-                    className={'group relative w-full h-[250px] sm:h-[390px] rounded-2xl overflow-hidden border border-stroke bg-bg select-none touch-pan-y' + (story ? ' career-case__gallery' : '')}
+                    data-phone-frame={phoneFrame}
+                    className={'project-gallery group relative w-full h-[250px] sm:h-[390px] rounded-2xl overflow-hidden border border-stroke bg-bg select-none touch-pan-y' + (story ? ' career-case__gallery' : '')}
                   >
                     {/* Horizontal Sliding Track */}
                     <motion.div
@@ -353,7 +357,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       className="flex w-full h-full will-change-transform"
                     >
                       {slides.map((slide, idx) => {
-                        const phone = overviewMobile && Boolean(slide.mobile);
+                        const phone = (isPhone || overviewMobile) && Boolean(slide.mobile);
                         const image = phone && slide.mobile ? slide.mobile : slide;
                         const picture = (
                           <img
@@ -362,7 +366,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                             width={image.width}
                             height={image.height}
                             srcSet={image.preview ? image.preview + (phone ? ' 390w, ' : ' 960w, ') + image.src + ' ' + image.width + 'w' : undefined}
-                            sizes={image.preview ? (phone && fitContain ? '200px' : '(max-width: 639px) calc(100vw - 48px), 820px') : undefined}
+                            sizes={image.preview ? (phone && fitContain ? '230px' : '(max-width: 639px) calc(100vw - 48px), 820px') : undefined}
                             loading={story && idx !== 0 ? 'lazy' : undefined}
                             decoding={story ? 'async' : undefined}
                             referrerPolicy="no-referrer"
@@ -603,9 +607,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             {story ? (
               <footer className="career-case__footer">
                 {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink size={15} aria-hidden="true" /> View live
+                  <ExternalLink size={15} aria-hidden="true" /> Open live site
                 </a>}
-                <button type="button" onClick={onInquire}>Inquire about similar project</button>
+                <button type="button" className="project-inquire" onClick={onInquire}>
+                  <Mail size={15} aria-hidden="true" /> Inquire
+                </button>
               </footer>
             ) : <div className="flex flex-wrap items-center justify-between gap-3 pt-6 mt-4 border-t border-stroke">
               <div className="flex flex-wrap items-center gap-2.5">
@@ -617,12 +623,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     className="rounded-full bg-text-primary text-bg hover:opacity-90 px-5 py-2.5 text-xs font-medium inline-flex items-center gap-1.5 transition-opacity"
                   >
                     <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Open Live Site</span>
+                    <span>Open live site</span>
                   </a>
                 ) : <span className="text-muted text-xs">Live link coming soon</span>}
-
-
               </div>
+              <button type="button" className="project-inquire" onClick={onInquire}>
+                <Mail size={15} aria-hidden="true" /> Inquire
+              </button>
             </div>}
           </motion.div>
         </motion.div>

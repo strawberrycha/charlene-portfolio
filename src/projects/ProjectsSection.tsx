@@ -200,7 +200,7 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
           <div className="flex items-center gap-2">
             {project.liveUrl && (
               <span className="text-[#cde3fa] font-medium">
-                Live Production ↗
+                Open live site ↗
               </span>
             )}
           </div>
@@ -264,11 +264,11 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title={`Open ${project.name} Live Site`}
-                    aria-label={`Open ${project.name} live deployment in a new tab`}
+                    title="Open live site"
+                    aria-label={`Open live site: ${project.name} in a new tab`}
                     className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-bg border border-stroke hover:border-accent focus-visible:border-accent text-xs text-text-primary transition-colors whitespace-nowrap"
                   >
-                    <span>Live</span>
+                    <span>Open live site</span>
                     <ExternalLink className="w-3 h-3 text-accent" />
                   </a>
                 )}
@@ -619,10 +619,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                               href={project.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              aria-label={`Open ${project.name} live deployment`}
+                              aria-label={`Open live site: ${project.name}`}
                               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface border border-stroke hover:border-accent text-xs text-text-primary transition-colors"
                             >
-                              <span>Live</span>
+                              <span>Open live site</span>
                               <ExternalLink className="w-3 h-3 text-accent" />
                             </a>
                           )}
