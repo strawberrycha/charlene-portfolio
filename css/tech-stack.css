@@ -124,6 +124,7 @@
 }
 
 .tech-stack__body { margin-block-start: var(--space-32); }
+.tech-stack__panel { overflow-anchor: none; }
 .tech-stack__panel + .tech-stack__panel:not([role]) { margin-block-start: var(--space-32); }
 .tech-stack__panel[role] .tech-stack__fallback-title { display: none; }
 .tech-stack__panel[hidden], .tech-key-detail [hidden] { display: none; }
@@ -268,13 +269,13 @@
 .tech-card:focus-visible { border-color: var(--accent-text); }
 @media (min-width: 640px) { .tech-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--space-24); } }
 @media (640px <= width < 1024px) {
-  [data-card-layout="grid"] .tech-grid > li:nth-child(odd):last-child { grid-column: span 2; }
+  [data-card-layout="bento"] .tech-grid > li:nth-child(odd):last-child { grid-column: span 2; }
 }
 @media (min-width: 1024px) {
   .tech-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  [data-card-layout="grid"] .tech-grid > :is(:nth-child(7n + 1), :nth-child(7n)) { grid-column: span 2; }
-  [data-card-layout="grid"] .tech-grid > :is(:nth-child(7n + 1), :nth-child(7n + 3), :nth-child(7n + 6)):last-child { grid-column: span 3; }
-  [data-card-layout="grid"] .tech-grid > :nth-child(7n + 4):last-child { grid-column: span 2; }
+  [data-card-layout="bento"] .tech-grid > :is(:nth-child(7n + 1), :nth-child(7n)) { grid-column: span 2; }
+  [data-card-layout="bento"] .tech-grid > :is(:nth-child(7n + 1), :nth-child(7n + 3), :nth-child(7n + 6)):last-child { grid-column: span 3; }
+  [data-card-layout="bento"] .tech-grid > :nth-child(7n + 4):last-child { grid-column: span 2; }
 }
 [data-card-layout="list"] .tech-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
 [data-card-layout="list"] .tech-card {
@@ -329,10 +330,9 @@ html.tech-inspector-open, html.tech-inspector-open body { overflow: hidden; }
 .tech-inspector__header button { font-size: 1.25rem; line-height: 1; }
 .tech-inspector__label, .tech-inspector__projects-title, .tech-project__label { color: var(--accent-text); font: .75rem/1.5 var(--font-mono); }
 .tech-inspector h3 { margin: var(--space-8) 0; font: 400 clamp(2rem, 5vw, 3.5rem)/1 var(--font-display); }
-.tech-inspector__description, .tech-inspector__empty { color: var(--muted); }
+.tech-inspector__description { color: var(--muted); }
 .tech-inspector__projects-title { border-top: 1px solid var(--stroke); padding-top: var(--space-16); text-transform: uppercase; }
 .tech-inspector__projects { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-8); }
-.tech-inspector__projects[hidden] { display: none; }
 .tech-project { display: grid; grid-template-columns: 48px minmax(0,1fr) auto; gap: 12px; align-items: center; width: 100%; background: var(--bg); color: var(--text); padding: 10px; border: 1px solid var(--stroke); border-radius: 12px; min-height: 44px; text-align: start; font: inherit; }
 button.tech-project { cursor: pointer; }
 .tech-project img { width: 48px; height: 48px; object-fit: contain; }

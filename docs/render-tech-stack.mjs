@@ -23,15 +23,20 @@ const key = item => {
     ? `<a ${attrs}>${face}</a>`
     : `<button ${attrs} type="button">${face}</button>`;
 };
+const keyboardTechnologies = technologies.filter(item => item.id !== 'data');
+const keyboardCategoryCount = new Set(keyboardTechnologies.map(item => item.category)).size;
 const keycaps = [
-  ...technologies.filter(item => item.id !== 'data').map(key),
+  ...keyboardTechnologies.map(key),
   ...Array(2).fill('<span class="tech-key tech-key--blank" aria-hidden="true"><span class="tech-key__face"></span></span>'),
 ].join('\n                ');
-const chips = categories.map((label, index) =>
-  `<button id="tech-tab-${index}" type="button" role="tab" aria-selected="false" aria-controls="tech-panel-${index}">${escape(label)} <span class="tech-tab-count">${technologies.filter(item => item.category === index).length}</span></button>`
+const provenCategories = categories.map((label, index) => ({
+  label, index, items: technologies.filter(item => item.category === index && item.projects.length > 0),
+})).filter(category => category.items.length > 0);
+const chips = provenCategories.map(({ label, index, items }) =>
+  `<button id="tech-tab-${index}" type="button" role="tab" aria-selected="false" data-tech-category="${index}" aria-controls="tech-panel-${index}">${escape(label)} <span class="tech-tab-count">${items.length}</span></button>`
 ).join('');
-const panels = categories.map((label, category) => {
-  const cards = technologies.filter(item => item.category === category).map((item, index) =>
+const panels = provenCategories.map(({ label, index: category, items }) => {
+  const cards = items.map((item, index) =>
     `<li data-scroll-motion="tech-card" style="--tech-delay: ${index % 3 * 50}ms">
                 <button type="button" class="tech-card" data-tech-card="${item.id}">
                   <span class="tech-card__top"><span class="tech-card__icon">${mark(item)}</span><span>Inspect ↗</span></span>
@@ -57,7 +62,7 @@ const markup = `      <!-- tech-stack:start -->
             <p class="about-eyebrow">02 / TECH STACK &amp; ECOSYSTEM</p>
             <h2 id="tech-heading">Tools &amp; <em>technologies</em> I build with</h2>
             <p>Explore the tools I use and the projects I've built with them.</p>
-            <div class="tech-intro-meta"><span>${technologies.length} technologies · ${categories.length} categories</span><span>Scroll to explore <span aria-hidden="true">↓</span></span></div>
+            <div class="tech-intro-meta"><span>${keyboardTechnologies.length} technologies · ${keyboardCategoryCount} categories</span><span>Scroll to explore <span aria-hidden="true">↓</span></span></div>
           </header>
           <div class="tech-stage" data-scroll-motion="tech-header">
             <div class="tech-stage__position">
@@ -82,7 +87,8 @@ const markup = `      <!-- tech-stack:start -->
           <div class="tech-toolbar" data-scroll-motion="tech-filters" hidden>
             <div class="tech-filters" role="tablist" aria-label="Technology categories">${chips}</div>
             <div class="tech-view" role="radiogroup" aria-label="Technology card layout">
-              <button type="button" role="radio" aria-checked="false" data-tech-view="grid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h7v5H2zM12 2h2v5h-2zM2 10h4v4H2zM9 10h5v4H9z"/></svg><span>Bento grid</span></button>
+              <button type="button" role="radio" aria-checked="false" data-tech-view="cards"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h5v5H2zM9 2h5v5H9zM2 9h5v5H2zM9 9h5v5H9z"/></svg><span>Cards</span></button>
+              <button type="button" role="radio" aria-checked="false" data-tech-view="bento"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h7v5H2zM12 2h2v5h-2zM2 10h4v4H2zM9 10h5v4H9z"/></svg><span>Bento</span></button>
               <button type="button" role="radio" aria-checked="false" data-tech-view="list"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h2m3 0h7M2 8h2m3 0h7M2 13h2m3 0h7"/></svg><span>List</span></button>
             </div>
           </div>

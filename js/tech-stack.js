@@ -7,7 +7,7 @@ const filters = section.querySelector('.tech-filters');
 const chips = [...filters.querySelectorAll('button')];
 const panels = chips.map(chip => document.getElementById(chip.getAttribute('aria-controls')));
 const byId = new Map(technologies.map(item => [item.id, item]));
-let visible = technologies;
+let visible = [];
 let current;
 let opener;
 let closing = false;
@@ -33,7 +33,6 @@ dialog.innerHTML = `
     </div>
     <h4 class="tech-inspector__projects-title"></h4>
     <ul class="tech-inspector__projects"></ul>
-    <p class="tech-inspector__empty" hidden>No projects are listed for this skill yet.</p>
   </div>`;
 document.body.append(dialog);
 const panel = dialog.querySelector('.tech-inspector__panel');
@@ -41,7 +40,6 @@ const close = dialog.querySelector('[data-tech-close]');
 const heading = dialog.querySelector('#tech-inspector-title');
 const projectList = dialog.querySelector('.tech-inspector__projects');
 const projectHeading = dialog.querySelector('.tech-inspector__projects-title');
-const empty = dialog.querySelector('.tech-inspector__empty');
 const easing = 'cubic-bezier(.22, 1, .36, 1)';
 const placeholder = new URL('../assets/brand/logo-192.png', import.meta.url).href;
 
@@ -54,8 +52,6 @@ function showDetails(item) {
     buttons.find(button => button.dataset.techCard === item.id).querySelector('.tech-card__icon > *').cloneNode(true)
   );
   projectHeading.textContent = 'Verified projects using ' + item.name + ' (' + item.projects.length + ')';
-  projectHeading.hidden = projectList.hidden = item.projects.length === 0;
-  empty.hidden = item.projects.length > 0;
   projectList.replaceChildren(...item.projects.map(project => {
     const row = document.createElement('li');
     const hasPreview = document.querySelector('#projects-port:not([hidden])');
@@ -151,6 +147,23 @@ dialog.addEventListener('keydown', event => {
   turn(direction);
 });
 buttons.forEach(button => button.addEventListener('click', () => open(button)));
+let activeTab;
+let viewAnimations = [];
+function animateCards(cards, before = []) {
+  viewAnimations.forEach(animation => animation.cancel());
+  if (reduced.matches) {
+    viewAnimations = [];
+    return;
+  }
+  const after = cards.map(card => card.getBoundingClientRect());
+  viewAnimations = cards.flatMap((card, index) => {
+    const to = after[index];
+    if (to.bottom < 0 || to.top > innerHeight) return [];
+    const offset = before[index] ? Math.max(-24, Math.min(24, before[index].top - to.top)) : 12;
+    return card.animate([{ opacity: .4, transform: `translateY(${offset}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 240, easing });
+  });
+}
 function selectTab(index, focus = false) {
   for (const [i, tab] of chips.entries()) {
     const selected = i === index;
@@ -158,8 +171,11 @@ function selectTab(index, focus = false) {
     tab.tabIndex = selected ? 0 : -1;
     panels[i].hidden = !selected;
   }
-  visible = technologies.filter(item => item.category === index);
-  if (focus) chips[index].focus();
+  const cards = panels[index] ? [...panels[index].querySelectorAll('[data-tech-card]')] : [];
+  visible = cards.map(button => byId.get(button.dataset.techCard));
+  if (activeTab !== undefined && activeTab !== index) animateCards(cards);
+  activeTab = index;
+  if (focus) chips[index]?.focus({ preventScroll: true });
 }
 for (const [index, chip] of chips.entries()) {
   panels[index].setAttribute('role', 'tabpanel');
@@ -185,8 +201,8 @@ const smallScreen = matchMedia('(max-width: 639px)');
 const viewStorageKey = 'portfolio-tech-view';
 let savedView;
 try { savedView = sessionStorage.getItem(viewStorageKey); } catch { /* Storage may be unavailable. */ }
+if (savedView === 'grid') savedView = 'bento';
 if (!viewOptions.some(option => option.dataset.techView === savedView)) savedView = undefined;
-let viewAnimations = [];
 
 function setView(view, remember = false) {
   if (remember) {
@@ -204,29 +220,24 @@ function setView(view, remember = false) {
     option.setAttribute('aria-checked', String(current));
     option.tabIndex = current ? 0 : -1;
   }
-  const after = cards.map(card => card.getBoundingClientRect());
-  viewAnimations = cards.flatMap((card, index) => {
-    const to = after[index];
-    if (to.bottom < 0 || to.top > innerHeight) return [];
-    const offset = Math.max(-24, Math.min(24, before[index].top - to.top));
-    return card.animate([{ opacity: .4, transform: `translateY(${offset}px)` }, { opacity: 1, transform: 'none' }],
-      { duration: 240, easing });
-  });
+  animateCards(cards, before);
 }
-const defaultView = () => smallScreen.matches ? 'list' : 'grid';
+const defaultView = () => smallScreen.matches ? 'list' : 'cards';
 setView(savedView || defaultView());
 smallScreen.addEventListener('change', () => { if (!savedView) setView(defaultView()); });
 for (const [index, option] of viewOptions.entries()) {
   option.addEventListener('click', () => setView(option.dataset.techView, true));
   option.addEventListener('keydown', event => {
-    const next = { ArrowLeft: 1 - index, ArrowRight: 1 - index, ArrowUp: 1 - index, ArrowDown: 1 - index, Home: 0, End: 1 }[event.key];
+    const previous = (index + viewOptions.length - 1) % viewOptions.length;
+    const following = (index + 1) % viewOptions.length;
+    const next = { ArrowLeft: previous, ArrowRight: following, ArrowUp: previous, ArrowDown: following, Home: 0, End: viewOptions.length - 1 }[event.key];
     if (next === undefined) return;
     event.preventDefault();
-    viewOptions[next].focus();
+    viewOptions[next].focus({ preventScroll: true });
     setView(viewOptions[next].dataset.techView, true);
   });
 }
-toolbar.hidden = false;
+toolbar.hidden = chips.length === 0;
 
 const feature = section.querySelector('.tech-feature');
 const stage = feature.querySelector('.tech-stage');
@@ -333,11 +344,11 @@ function highlightCategory(category) {
     key.toggleAttribute('data-category-match', byId.get(key.dataset.techKey).category === category);
   }
 }
-for (const [index, chip] of chips.entries()) {
-  const preview = () => highlightCategory(index);
+for (const chip of chips) {
+  const preview = () => highlightCategory(Number(chip.dataset.techCategory));
   const clear = () => {
-    const current = chips.findIndex(tab => tab.matches(':focus-visible, :hover'));
-    highlightCategory(current);
+    const current = chips.find(tab => tab.matches(':focus-visible, :hover'));
+    highlightCategory(Number(current?.dataset.techCategory));
   };
   chip.addEventListener('focus', preview);
   chip.addEventListener('blur', () => queueMicrotask(clear));
