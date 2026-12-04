@@ -46,7 +46,7 @@ if (host) {
       if (!selected) return;
       const overflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
-      shadow.querySelector<HTMLElement>('[aria-label="Close project preview"]')?.focus();
+      shadow.querySelector<HTMLElement>('[aria-label="Close project preview"]')?.focus({ preventScroll: true });
       return () => {
         document.body.style.overflow = overflow;
         if (opener.current instanceof HTMLElement) opener.current.focus({ preventScroll: true });

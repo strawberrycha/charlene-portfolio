@@ -25,7 +25,10 @@ function ProjectScreen({ name, screenshot }: { name: string; screenshot: string 
   );
 }
 
-function ShowcaseRow({ project }: { project: ProjectItem }) {
+function ShowcaseRow({ project, onSelectProject }: {
+  project: ProjectItem;
+  onSelectProject: (project: ProjectItem) => void;
+}) {
   const row = useRef<HTMLLIElement>(null);
   useEffect(() => {
     if (row.current) return observeScrollMotion(row.current);
@@ -34,6 +37,15 @@ function ShowcaseRow({ project }: { project: ProjectItem }) {
   return (
     <li className="project-showcase__entry" ref={row}>
       <article className="project-showcase__row" id={`project-${project.id}`}>
+        <button
+          type="button"
+          className="project-showcase__open"
+          aria-label={`Open details for ${project.name}`}
+          onClick={event => {
+            event.currentTarget.focus({ preventScroll: true });
+            onSelectProject(project);
+          }}
+        />
         <div className="project-devices" aria-hidden="true">
           <div className="project-devices__laptop">
             <ProjectScreen name={project.name} screenshot={project.col1Image1} />
@@ -56,9 +68,10 @@ function ShowcaseRow({ project }: { project: ProjectItem }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`View Project: ${project.name} (opens in a new tab)`}
+              aria-label={`View live: ${project.name} (opens in a new tab)`}
+              onClick={event => event.stopPropagation()}
             >
-              View Project <ArrowUpRight size={15} aria-hidden="true" />
+              View live <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           )}
         </div>
@@ -67,10 +80,13 @@ function ShowcaseRow({ project }: { project: ProjectItem }) {
   );
 }
 
-export function ProjectShowcase({ projects }: { projects: ProjectItem[] }) {
+export function ProjectShowcase({ projects, onSelectProject }: {
+  projects: ProjectItem[];
+  onSelectProject: (project: ProjectItem) => void;
+}) {
   return (
     <ul className="project-showcase" aria-label="Featured projects showcase">
-      {projects.map(project => <ShowcaseRow key={project.id} project={project} />)}
+      {projects.map(project => <ShowcaseRow key={project.id} project={project} onSelectProject={onSelectProject} />)}
     </ul>
   );
 }

@@ -513,7 +513,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         <div className="projects-view-content" ref={viewViewport}>
           <div ref={viewContent} key={viewMode}>
             {viewMode === 'showcase' ? (
-              <ProjectShowcase projects={filteredProjects} />
+              <ProjectShowcase projects={filteredProjects} onSelectProject={onSelectProject} />
             ) : viewMode === 'bento' ? (
               <div
                 role="group"
