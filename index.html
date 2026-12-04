@@ -625,6 +625,17 @@
     <p class="music__status" id="music-status" role="alert" hidden><span aria-hidden="true">⚠</span> Music could not start. Try pressing play again.</p>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="seed-trail" aria-hidden="true"></div>
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+      <div class="contact-dialog__heading">
+        <h2 id="contact-title">Say hi</h2>
+        <button type="button" class="btn btn--outline" data-contact-close autofocus>Close</button>
+      </div>
+      <ul class="contact-dialog__methods">
+        <li><span>Email</span><a data-contact-email></a></li>
+        <li><span>Phone</span><a data-contact-phone></a></li>
+      </ul>
+    </dialog>
+    <script type="module" src="./js/contact.js"></script>
     <dialog class="resume" id="resume-dialog" aria-modal="true" aria-labelledby="resume-name"></dialog>
     <dialog class="command-palette" id="command-palette" role="dialog" aria-modal="true" aria-labelledby="command-title">
       <div class="command-palette__header">

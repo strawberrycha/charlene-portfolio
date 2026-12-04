@@ -72,3 +72,7 @@ The portfolio build passed at 1920 × 1080 dark, 1366 × 768 light, 390 × 844 d
 The repeated 1920 × 1080 live comparison reached both reference sections. All four headings measured 60 px. Gallery heading widths were 430 px reference and 426 px local, and Credentials widths were 607 px reference and 595 px local. The source assets, text, and auxiliary content were adapted to the portfolio brief. No temporary preview pages were added.
 
 Final phone reflow fix: the navigation brand label can shrink and wrap at 200% text size, leaving the theme and menu hit areas separate. Verified a real Chrome tap on the menu at 320 × 568 in both themes. The loader’s initial position reset now occurs after its scroll lock is removed.
+
+## Remaining functionality follow-up
+
+- Contact dialog complete. The desktop navigation, phone drawer, and hero action share the same email and phone links. Chrome checked the keyboard loop and opener focus at 1366 px dark and 320 px light. Next: replace Resume placeholders and generate the downloadable PDF from verified data.
