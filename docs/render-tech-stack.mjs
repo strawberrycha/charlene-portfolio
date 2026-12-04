@@ -17,18 +17,18 @@ function mark(item) {
 }
 
 const key = item => {
-  const attrs = `class="tech-key" data-tech-key="${item.id}" aria-label="${escape(item.name)}"`;
+  const attrs = `class="tech-key" data-tech-key="${item.id}" aria-label="${escape(item.name)}" tabindex="-1"`;
   const face = `<span class="tech-key__face">${mark(item)}</span>`;
   return item.url
-    ? `<a ${attrs} href="${escape(item.url)}" target="_blank" rel="noopener noreferrer">${face}</a>`
+    ? `<a ${attrs}>${face}</a>`
     : `<button ${attrs} type="button">${face}</button>`;
 };
 const keycaps = [
-  ...technologies.map(key),
-  ...Array(5).fill('<span class="tech-key tech-key--blank" aria-hidden="true"><span class="tech-key__face"></span></span>'),
+  ...technologies.filter(item => item.id !== 'data').map(key),
+  ...Array(2).fill('<span class="tech-key tech-key--blank" aria-hidden="true"><span class="tech-key__face"></span></span>'),
 ].join('\n                ');
 const chips = categories.map((label, index) =>
-  `<button id="tech-tab-${index}" type="button" role="tab" aria-selected="false" aria-controls="tech-panel-${index}">${escape(label)}</button>`
+  `<button id="tech-tab-${index}" type="button" role="tab" aria-selected="false" aria-controls="tech-panel-${index}">${escape(label)} <span class="tech-tab-count">${technologies.filter(item => item.category === index).length}</span></button>`
 ).join('');
 const panels = categories.map((label, category) => {
   const cards = technologies.filter(item => item.category === category).map((item, index) =>
@@ -57,8 +57,9 @@ const markup = `      <!-- tech-stack:start -->
             <p class="about-eyebrow">02 / TECH STACK &amp; ECOSYSTEM</p>
             <h2 id="tech-heading">Tools &amp; <em>technologies</em> I build with</h2>
             <p>Explore the tools I use and the projects I've built with them.</p>
+            <div class="tech-intro-meta"><span>${technologies.length} technologies · ${categories.length} categories</span><span>Scroll to explore <span aria-hidden="true">↓</span></span></div>
           </header>
-          <div class="tech-stage">
+          <div class="tech-stage" data-scroll-motion="tech-header">
             <div class="tech-stage__position">
               <div class="tech-key-detail" id="tech-key-detail">
                 <div role="status" aria-atomic="true"><strong></strong><p></p></div>
@@ -66,17 +67,25 @@ const markup = `      <!-- tech-stack:start -->
                 <a target="_blank" rel="noopener noreferrer" hidden>Open site <span aria-hidden="true">↗</span></a>
               </div>
               <div class="tech-board-space">
+                <div class="tech-intro-field" aria-hidden="true"></div>
                 <div class="tech-board" role="group" aria-label="Technology keys">
                 ${keycaps}
                 </div>
               </div>
               <p class="tech-tip">Hover to check my technologies</p>
+              <div class="tech-intro-code" aria-hidden="true"><span>&lt;Cha /&gt;</span><span>const stack = [];</span><span>git status</span><span>npm run build</span></div>
             </div>
             <div class="tech-code" aria-hidden="true"><span>&lt;Cha /&gt;</span><span>const hello = "world";</span><span>git commit -m "strawberry"</span><span>npm run cute</span><span>SELECT * FROM skills;</span><span>{ }</span><span>&lt;/&gt;</span><span>print("hi")</span></div>
           </div>
         </div>
         <div class="site-container tech-stack__body">
-          <div class="tech-filters" role="tablist" aria-label="Technology categories" data-scroll-motion="tech-filters" hidden>${chips}</div>
+          <div class="tech-toolbar" data-scroll-motion="tech-filters" hidden>
+            <div class="tech-filters" role="tablist" aria-label="Technology categories">${chips}</div>
+            <div class="tech-view" role="radiogroup" aria-label="Technology card layout">
+              <button type="button" role="radio" aria-checked="false" data-tech-view="grid"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h7v5H2zM12 2h2v5h-2zM2 10h4v4H2zM9 10h5v4H9z"/></svg><span>Bento grid</span></button>
+              <button type="button" role="radio" aria-checked="false" data-tech-view="list"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h2m3 0h7M2 8h2m3 0h7M2 13h2m3 0h7"/></svg><span>List</span></button>
+            </div>
+          </div>
           ${panels}
         </div>
       </section>

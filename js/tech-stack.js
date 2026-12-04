@@ -179,7 +179,54 @@ filters.addEventListener('keydown', event => {
   selectTab(next, true);
 });
 selectTab(0);
-filters.hidden = false;
+const toolbar = section.querySelector('.tech-toolbar');
+const viewOptions = [...toolbar.querySelectorAll('[data-tech-view]')];
+const smallScreen = matchMedia('(max-width: 639px)');
+const viewStorageKey = 'portfolio-tech-view';
+let savedView;
+try { savedView = sessionStorage.getItem(viewStorageKey); } catch { /* Storage may be unavailable. */ }
+if (!viewOptions.some(option => option.dataset.techView === savedView)) savedView = undefined;
+let viewAnimations = [];
+
+function setView(view, remember = false) {
+  if (remember) {
+    savedView = view;
+    try { sessionStorage.setItem(viewStorageKey, view); } catch { /* The current choice still works. */ }
+  }
+  if (section.dataset.cardLayout === view) return;
+  viewAnimations.forEach(animation => animation.cancel());
+  const animate = Boolean(section.dataset.cardLayout) && !reduced.matches;
+  const cards = animate ? buttons.filter(button => !button.closest('[hidden]')) : [];
+  const before = cards.map(card => card.getBoundingClientRect());
+  section.dataset.cardLayout = view;
+  for (const option of viewOptions) {
+    const current = option.dataset.techView === view;
+    option.setAttribute('aria-checked', String(current));
+    option.tabIndex = current ? 0 : -1;
+  }
+  const after = cards.map(card => card.getBoundingClientRect());
+  viewAnimations = cards.flatMap((card, index) => {
+    const to = after[index];
+    if (to.bottom < 0 || to.top > innerHeight) return [];
+    const offset = Math.max(-24, Math.min(24, before[index].top - to.top));
+    return card.animate([{ opacity: .4, transform: `translateY(${offset}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 240, easing });
+  });
+}
+const defaultView = () => smallScreen.matches ? 'list' : 'grid';
+setView(savedView || defaultView());
+smallScreen.addEventListener('change', () => { if (!savedView) setView(defaultView()); });
+for (const [index, option] of viewOptions.entries()) {
+  option.addEventListener('click', () => setView(option.dataset.techView, true));
+  option.addEventListener('keydown', event => {
+    const next = { ArrowLeft: 1 - index, ArrowRight: 1 - index, ArrowUp: 1 - index, ArrowDown: 1 - index, Home: 0, End: 1 }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    viewOptions[next].focus();
+    setView(viewOptions[next].dataset.techView, true);
+  });
+}
+toolbar.hidden = false;
 
 const feature = section.querySelector('.tech-feature');
 const stage = feature.querySelector('.tech-stage');
@@ -208,14 +255,14 @@ function showKey() {
     const caps = [...board.children];
     const index = caps.indexOf(active);
     const adjacent = index < 0 ? [] : [
-      index - 6, index + 6,
-      index % 6 > 0 ? index - 1 : -1,
-      index % 6 < 5 ? index + 1 : -1
+      index - 8, index + 8,
+      index % 8 > 0 ? index - 1 : -1,
+      index % 8 < 7 ? index + 1 : -1
     ];
     caps.forEach((cap, i) => cap.toggleAttribute('data-neighbor', adjacent.includes(i)));
   }
-  details.toggleAttribute('data-visible', Boolean(key));
-  if (!key) {
+  details.toggleAttribute('data-visible', locked && Boolean(key));
+  if (!locked || !key) {
     siteLink.hidden = true;
     return;
   }
@@ -224,7 +271,7 @@ function showKey() {
   const description = item.description;
   siteHint.hidden = touch.matches || !item.url;
   if (detailDescription.textContent !== description) detailDescription.textContent = description;
-  siteLink.hidden = !touch.matches || !item.url || selected !== key;
+  siteLink.hidden = !touch.matches || !item.url;
   if (item.url) siteLink.href = item.url;
 }
 
@@ -241,16 +288,41 @@ function syncKeyControls() {
     if (touch.matches) {
       replacement.type = 'button';
       replacement.setAttribute('aria-controls', details.id);
-    } else {
-      replacement.href = item.url;
-      replacement.target = '_blank';
-      replacement.rel = 'noopener noreferrer';
     }
     replacement.append(...key.childNodes);
     key.replaceWith(replacement);
   }
   hovered = focused = selected = undefined;
-  if (current) board.querySelector('[data-tech-key="' + current + '"]').focus({ preventScroll: true });
+  syncKeyAvailability();
+  if (current && locked) board.querySelector('[data-tech-key="' + current + '"]').focus({ preventScroll: true });
+  showKey();
+}
+function syncKeyAvailability() {
+  for (const key of board.querySelectorAll('[data-tech-key]')) {
+    const item = byId.get(key.dataset.techKey);
+    key.tabIndex = locked ? 0 : -1;
+    if (locked) key.removeAttribute('aria-disabled');
+    else key.setAttribute('aria-disabled', 'true');
+    if (key.matches('a')) {
+      if (locked) {
+        key.href = item.url;
+        key.target = '_blank';
+        key.rel = 'noopener noreferrer';
+      } else {
+        for (const name of ['href', 'target', 'rel']) key.removeAttribute(name);
+      }
+    }
+  }
+}
+function setLocked(next) {
+  if (next === locked) return;
+  locked = next;
+  stage.toggleAttribute('data-locked', locked);
+  syncKeyAvailability();
+  if (!locked) {
+    selected = undefined;
+    if (position.contains(document.activeElement)) document.activeElement.blur();
+  }
   showKey();
 }
 touch.addEventListener('change', syncKeyControls);
@@ -294,7 +366,14 @@ board.addEventListener('focusout', () => {
   focused = undefined;
   showKey();
 });
+board.addEventListener('pointerdown', event => {
+  if (!locked) event.preventDefault();
+});
 board.addEventListener('click', event => {
+  if (!locked) {
+    event.preventDefault();
+    return;
+  }
   const key = event.target.closest('button[data-tech-key]');
   if (!key) return;
   selected = key;
@@ -318,7 +397,9 @@ let stageVisible = false;
 function drawGlide() {
   frame = undefined;
   if (!glide.matches) return;
-  const travel = Math.max(0, 96 - feature.getBoundingClientRect().top);
+  const bounds = feature.getBoundingClientRect();
+  const stageBottom = stage.getBoundingClientRect().bottom;
+  const travel = Math.max(0, 96 - bounds.top);
   const progress = clamp((travel - 35) / 245);
   const eased = progress * progress * (3 - 2 * progress);
   const offset = (stage.clientWidth + parseFloat(getComputedStyle(feature).columnGap)) / 4;
@@ -328,27 +409,27 @@ function drawGlide() {
   stage.style.setProperty('--tech-code-shift', clamp((travel - 280) / 165) * -14 + 'px');
   position.style.setProperty('--tech-scale', String(1 - clamp((travel - 305) / 100) * .09));
   feature.style.setProperty('--tech-intro-alpha', String(1 - clamp((travel - 45) / 115)));
-  if (locked !== (progress === 1)) {
-    locked = progress === 1;
-    stage.toggleAttribute('data-locked', locked);
-  }
+  stage.toggleAttribute('data-intro', progress < 1);
+  setLocked(progress === 1 && stageBottom > 60);
 }
 function scheduleGlide() {
   if (glide.matches && stageVisible) frame ??= requestAnimationFrame(drawGlide);
 }
 function syncGlide() {
   feature.toggleAttribute('data-glide', glide.matches);
-  locked = false;
-  stage.removeAttribute('data-locked');
-  if (!glide.matches) feature.style.removeProperty('--tech-intro-alpha');
-  showKey();
   if (glide.matches) drawGlide();
+  else {
+    stage.removeAttribute('data-intro');
+    feature.style.removeProperty('--tech-intro-alpha');
+    setLocked(true);
+  }
 }
 glide.addEventListener('change', syncGlide);
 addEventListener('resize', scheduleGlide);
 addEventListener('scroll', scheduleGlide, { passive: true });
 new IntersectionObserver(([entry]) => {
   stageVisible = entry.isIntersecting;
+  if (glide.matches && !stageVisible) setLocked(false);
   scheduleGlide();
 }, { rootMargin: '120px 0px' }).observe(feature);
 syncGlide();
