@@ -19,6 +19,7 @@ html[data-theme="light"] {
   --pill-ring: linear-gradient(115deg, var(--accent-fill), var(--soft-pink) 72%, var(--logo-leaf));
   --nav-active: var(--surface-2);
   --on-accent: #2A1119;
+  --drawer-primary-ink: #0B0508;
   --disc: #542B40;
   --accent-soft: #F29BB9;
   --about-marker-strength: 35%;

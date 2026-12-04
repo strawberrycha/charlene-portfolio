@@ -85,7 +85,7 @@ try {
         for (const target of document.querySelectorAll('[data-theme-toggle], [data-menu-toggle], .hero__actions .btn, .hero__contact-methods button, .hero__socials a, .hero__socials button, .hero__scroll, [data-music]')) {
           if (target.checkVisibility() && (target.getBoundingClientRect().width < 23.9 || target.getBoundingClientRect().height < (width <= 767 && target.matches('.hero__actions .btn, .hero__contact-methods button') ? 37.9 : 43.9))) errors.push('short control ' + (target.textContent.trim() || target.getAttribute('aria-label')));
         }
-        for (const target of document.querySelectorAll('.hero__motion-controls button, .keyboard-launcher, .keyboard-status, [data-quick-jump], [data-drawer-command]')) {
+        for (const target of document.querySelectorAll('.hero__motion-controls button, [data-quick-jump], [data-drawer-command]')) {
           if (target.checkVisibility()) errors.push('visible phone-only exclusion ' + target.textContent.trim());
         }
         if (width <= 767) {
@@ -119,7 +119,7 @@ try {
       await page.setViewportSize({ width, height: 1024 });
       await page.waitForTimeout(160);
       assert.equal(await page.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth), true);
-      assert.equal(await page.locator('[data-motion-toggle]').isVisible(), true);
+      assert.equal(await page.locator('[data-motion-toggle]').count(), 0);
       console.log(theme, width, 'tablet overflow and controls PASS');
     }
     await checkAbout(page, [[320, 640], [360, 800], [390, 844], [430, 932], [600, 900], [768, 900]], theme, output);
@@ -148,9 +148,13 @@ try {
         const email = panel.querySelector('[data-drawer-contact="email"]');
         const link = email.querySelector('a');
         if (link.scrollWidth > link.clientWidth + 1) errors.push('email clipped');
-        if (!email.previousElementSibling.matches('[data-resume-open]')) errors.push('email does not follow Resume');
-        for (const row of panel.querySelectorAll('.site-nav__drawer-actions > *, .drawer-contact button')) {
-          if (row.checkVisibility() && row.getBoundingClientRect().height < 43.9) errors.push('short touch target');
+        const [primary, secondary, emailRow, phoneRow] = panel.querySelector('.site-nav__drawer-actions').children;
+        if (!primary.matches('[data-action="say-hi"]') || !secondary.matches('[data-resume-open]') ||
+            emailRow !== email || phoneRow.dataset.drawerContact !== 'phone') errors.push('drawer action order');
+        if (primary.offsetHeight !== secondary.offsetHeight) errors.push('capsule heights differ');
+        for (const row of panel.querySelectorAll('.site-nav__drawer-actions > *, .drawer-contact :is(a, button)')) {
+          const { width, height } = row.getBoundingClientRect();
+          if (row.checkVisibility() && Math.min(width, height) < 43.9) errors.push('short touch target');
         }
         if (panel.scrollWidth > panel.clientWidth || document.documentElement.scrollWidth > innerWidth) errors.push('horizontal overflow');
         return { errors, panelHeight: panel.clientHeight, scrollHeight: panel.scrollHeight };

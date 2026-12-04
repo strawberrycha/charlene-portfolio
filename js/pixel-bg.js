@@ -20,7 +20,6 @@ export function startGlyphBackground(hero) {
   const ink = atlas.getContext('2d');
   if (!context || !ink) return;
 
-  const pause = hero.querySelector('[data-motion-toggle]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const coarse = matchMedia('(pointer: coarse)');
   const connection = navigator.connection;
@@ -36,7 +35,6 @@ export function startGlyphBackground(hero) {
   let metrics;
   let visible = false;
   let waitingForLoader = document.documentElement.dataset.loader === 'pending';
-  let paused = false;
   let request = 0;
   let previous = null;
   let age = 0;
@@ -47,7 +45,7 @@ export function startGlyphBackground(hero) {
   let font;
 
   function running() {
-    return !waitingForLoader && visible && !document.hidden && !staticMode() && !paused;
+    return !waitingForLoader && visible && !document.hidden && !staticMode();
   }
 
   function schedule() {
@@ -58,10 +56,6 @@ export function startGlyphBackground(hero) {
       previous = null;
       pointer = wakeSample = undefined;
     }
-    pause.hidden = false;
-    pause.setAttribute('aria-pressed', String(paused));
-    pause.setAttribute('aria-label', paused ? 'Play background animation' : 'Pause background animation');
-    pause.textContent = paused ? 'PLAY BACKGROUND' : 'PAUSE BACKGROUND';
   }
 
   function draw(index) {
@@ -340,14 +334,9 @@ export function startGlyphBackground(hero) {
       });
     }
   });
-  pause.addEventListener('click', () => {
-    paused = !paused;
-    schedule();
-  });
 
   document.addEventListener('loader:start', () => {
     waitingForLoader = true;
-    paused = false;
     age = 0;
     rowOffset = 0;
     reset();

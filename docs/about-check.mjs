@@ -4,7 +4,7 @@ import { resolve } from 'node:path';
 const names = ['Home', 'About', 'Tech Stack', 'Projects', 'Gallery', 'Credentials'];
 const ids = ['home', 'about', 'tech-stack', 'projects', 'gallery', 'credentials'];
 const anchors = [.10, .52, .86, .24, .40, .70];
-const shotStyle = ' .site-nav, .keyboard-launcher, .keyboard-status, .keyboard-skip, .site-skip, .back-to-top, .hero__playback, .scroll-progress { visibility: hidden; }';
+const shotStyle = ' .site-nav, .site-skip, .back-to-top, .hero__playback, .scroll-progress { visibility: hidden; }';
 
 async function shot(target, output, name, style = shotStyle) {
   if (output) await target.screenshot({ path: resolve(output, 'about-' + name + '.png'), scale: 'css', style });
@@ -224,8 +224,9 @@ export async function checkAbout(page, sizes, theme, output) {
 
 export async function checkAboutInteractions(page, output, theme) {
   await page.setViewportSize({ width: 1920, height: 970 });
-  for (const [index, id] of ids.entries()) {
-    await page.keyboard.press('Alt+' + index);
+  for (const id of ids) {
+    await page.keyboard.press('Control+k');
+    await page.getByRole('option', { name: 'Go to ' + id.replace('-', ' '), exact: false }).click();
     await page.waitForURL('**/#' + id);
   }
   await page.reload();

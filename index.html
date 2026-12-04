@@ -82,7 +82,6 @@
     <script type="module" src="./js/entrance.js"></script>
     <script type="module" src="./js/hero-scroll.js"></script>
     <script type="module" src="./js/back-to-top.js"></script>
-    <script type="module" src="./js/keyboard.js"></script>
     <link rel="stylesheet" href="./css/about.css">
     <link rel="stylesheet" href="./css/tech-stack.css">
     <script type="module" src="./js/about.js"></script>
@@ -135,17 +134,6 @@
       </div>
     </div>
     <div class="visually-hidden" id="loading-status" aria-live="polite"></div>
-    <div class="keyboard-skip" aria-label="Quick jump" hidden>
-      <span>Quick Jump (Tab + Enter)</span>
-        <button type="button" data-key-jump="0">Home</button>
-        <button type="button" data-key-jump="1">About</button>
-        <button type="button" data-key-jump="2">Tech Stack</button>
-        <button type="button" data-key-jump="3">Projects</button>
-        <button type="button" data-key-jump="4">Gallery</button>
-        <button type="button" data-key-jump="5">Credentials</button>
-        <button type="button" data-key-jump="6">View Resume</button>
-      <button type="button" data-key-open>All Shortcuts (?)</button>
-    </div>
     <a class="site-skip" href="#home">Skip to content</a>
     <nav class="site-nav" aria-label="Portfolio">
       <a class="site-nav__logo" href="#home" aria-label="Home"><img src="./assets/brand/logo.svg" alt="" width="34" height="34"></a>
@@ -160,10 +148,9 @@
         <li><a data-nav-section href="#credentials"><span class="site-nav__index" aria-hidden="true">05</span><span class="site-nav__label">Credentials</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></a></li>
         <li><button type="button" data-resume-open><span class="site-nav__index" aria-hidden="true"></span><span class="site-nav__label">Resume</span><span class="site-nav__marker" aria-hidden="true"><span>↗</span><span>●</span></span></button></li>
         <li class="site-nav__drawer-actions">
-          <button type="button" class="btn btn--tile" data-resume-open>View Resume <span aria-hidden="true">↗</span></button>
-          <a class="btn btn--tile" data-phone-link href="tel:+639672070201">Call +63 967 207 0201</a>
+          <button class="btn drawer-action drawer-action--primary" type="button" data-action="say-hi" aria-disabled="true">Say hi <span aria-hidden="true">↗</span></button>
+          <button class="btn drawer-action drawer-action--secondary" type="button" data-resume-open>View Resume <span aria-hidden="true">↗</span></button>
           <button type="button" class="btn btn--tile" data-drawer-command>Jump to</button>
-          <button class="site-nav__hello btn btn--tile btn--surface" type="button" data-action="say-hi" aria-disabled="true">Say hi — Start a conversation <span class="hello-arrow" aria-hidden="true">↗</span></button>
         </li>
       </ul>
       <div class="site-nav__actions">
@@ -245,14 +232,13 @@
             <li><button class="hero__social-button" type="button" data-linkedin>LinkedIn <span aria-hidden="true">↗</span></button></li>
             <li class="social-separator" aria-hidden="true">·</li>
             <li><a href="https://www.facebook.com/charlene.adille.3" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new tab)">Facebook <span aria-hidden="true">↗</span></a></li>
-            <li class="social-separator" data-keyboard-separator aria-hidden="true">·</li>
-            <li data-keyboard-item><button class="hero__quick-jump" type="button" data-quick-jump hidden>Quick Jump</button></li>
+            <li class="social-separator" data-quick-jump-separator aria-hidden="true">·</li>
+            <li data-quick-jump-item><button class="hero__quick-jump" type="button" data-quick-jump hidden>Quick Jump</button></li>
           </ul>
           </div>
         <a class="hero__scroll" href="#projects">SCROLL<svg width="12" height="14" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v10m-4-4 4 4 4-4"/></svg></a>
         </div>
         <div class="hero__motion-controls">
-          <button class="hero__motion" type="button" data-motion-toggle aria-pressed="false" aria-label="Pause background animation" hidden>PAUSE BACKGROUND</button>
           <button class="hero__motion" type="button" data-agent-hover-toggle aria-pressed="false" hidden>PAUSE AGENT HOVER</button>
         </div>
 
@@ -604,11 +590,6 @@
       </div>
       <section id="credentials" aria-label="Credentials" tabindex="-1"><div id="credentials-port" hidden></div><h2 class="section-divider" data-scroll-motion><span>05 ·</span> Credentials</h2></section>
     </main>
-        <button class="keyboard-launcher" type="button" data-key-open hidden>
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 12h1m3 0h1m3 0h1m3 0h1m-12 3h12"/></svg>
-          <span>Keyboard Nav</span><kbd>Tab / ?</kbd>
-        </button>
-
         <div class="hero__playback" aria-label="Playback controls" role="group">
           <div class="record-dock" hidden>
             <div class="record-art" aria-hidden="true">
@@ -656,29 +637,5 @@
     </output>
     <a class="back-to-top" href="#home" hidden><span aria-hidden="true">↑</span><span class="visually-hidden">Back to top</span></a>
     <output class="theme-toast link-toast" id="link-toast" aria-live="polite"></output>
-    <div class="keyboard-status" aria-label="Keyboard status" hidden>
-      <strong data-key-section></strong><span data-key-focus aria-live="polite" aria-atomic="true"></span><kbd>Tab · [ / ]</kbd>
-      <button type="button" data-key-open>Shortcuts</button>
-    </div>
-    <dialog class="keyboard-help" id="keyboard-help" aria-labelledby="keyboard-title">
-      <header><h2 id="keyboard-title">Keyboard shortcuts</h2><button type="button" data-key-close aria-label="Close keyboard shortcuts">Close</button></header>
-      <div class="keyboard-help__sections">
-        <button type="button" data-key-jump="0"><span>Home</span><kbd>Alt 0</kbd></button>
-        <button type="button" data-key-jump="1"><span>About</span><kbd>Alt 1</kbd></button>
-        <button type="button" data-key-jump="2"><span>Tech Stack</span><kbd>Alt 2</kbd></button>
-        <button type="button" data-key-jump="3"><span>Projects</span><kbd>Alt 3</kbd></button>
-        <button type="button" data-key-jump="4"><span>Gallery</span><kbd>Alt 4</kbd></button>
-        <button type="button" data-key-jump="5"><span>Credentials</span><kbd>Alt 5</kbd></button>
-        <button type="button" data-key-jump="6"><span>View Resume</span><kbd>Alt 6</kbd></button>
-      </div>
-      <dl>
-        <div><dt>Tab / Shift Tab</dt><dd>Move focus forward or back</dd></div>
-        <div><dt>Enter / Space</dt><dd>Activate a focused control</dd></div>
-        <div><dt>Arrow keys</dt><dd>Move within command results</dd></div>
-        <div><dt>[ / ]</dt><dd>Previous or next section</dd></div>
-        <div><dt>Ctrl K / ⌘K</dt><dd>Open the command palette</dd></div>
-        <div><dt>? / Esc</dt><dd>Open help or dismiss an open dialog</dd></div>
-      </dl>
-    </dialog>
   </body>
 </html>

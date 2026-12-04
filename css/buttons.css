@@ -88,7 +88,7 @@ html[data-theme] .hero__contact .hero__actions .btn--solid:focus-visible,
 @media (max-width: 639px) {
   html[data-theme] .hero__contact .hero__actions .btn { padding-inline: 22px; }
 }
-.site-drawer__panel .site-nav__drawer-actions .btn,
+.site-drawer__panel [data-drawer-command].btn,
 .command-palette [data-command-close].btn {
   min-block-size: 44px;
   padding: var(--space-8) var(--space-16);
@@ -96,7 +96,75 @@ html[data-theme] .hero__contact .hero__actions .btn--solid:focus-visible,
   border-radius: var(--btn-radius);
   background: linear-gradient(var(--btn-face), var(--btn-face)) padding-box, linear-gradient(var(--btn-edge), var(--btn-edge)) border-box;
 }
-.site-drawer__panel .site-nav__drawer-actions .site-nav__hello.btn {
-  background: linear-gradient(var(--btn-face), var(--btn-face)) padding-box, var(--accent-gradient) border-box;
+.site-drawer__panel .drawer-action.btn {
+  inline-size: auto;
+  min-block-size: 44px;
+  padding: var(--space-8) var(--space-16);
+  border: 1px solid var(--accent-text);
+  font: 500 .9375rem/1.2 var(--font-body);
+  transform: none;
+}
+.site-drawer__panel .drawer-action::before { content: none; }
+.site-drawer__panel .drawer-action--primary.btn {
+  border-color: var(--accent-fill);
+  background: var(--accent-fill);
+  color: var(--drawer-primary-ink);
+  font-weight: 700;
+}
+.site-drawer__panel .drawer-action--secondary.btn {
+  background: transparent;
+  color: var(--accent-text);
+}
+.site-drawer__panel .drawer-contact {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(44px, 1fr) 1px 44px;
+  align-items: center;
+  gap: 6px;
+  max-inline-size: 100%;
+  padding-inline-start: var(--space-8);
+  border: 1px solid var(--stroke);
+  border-radius: var(--space-8);
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.site-drawer__panel .drawer-contact :is(a, button) {
+  display: block;
+  align-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.site-drawer__panel .drawer-contact button { display: grid; place-items: center; }
+.site-drawer__panel .drawer-contact button[hidden] { display: none; }
+.site-drawer__panel .drawer-contact .email-feedback {
+  inset-inline-end: 0;
+  max-inline-size: 100%;
+}
+.site-drawer__panel .drawer-contact :is(a, button):focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 1px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .site-drawer__panel .drawer-action:hover { transform: none; }
+  .site-drawer__panel .drawer-action--primary:hover { filter: brightness(1.08); }
+  .site-drawer__panel .drawer-action--secondary.btn:hover { background: var(--nav-active); }
+  .site-drawer__panel .drawer-contact :is(a, button):hover { color: var(--text); }
+  .site-drawer__panel .drawer-contact a:hover { text-decoration: underline; }
+}
+.site-drawer__panel .drawer-action--primary.btn:active {
+  background: var(--accent-fill);
+  filter: brightness(.96);
+}
+.site-drawer__panel .drawer-action--secondary.btn:active,
+.site-drawer__panel .drawer-contact :is(a, button):active {
+  background: var(--nav-active);
+  filter: brightness(.95);
 }
 .site-nav .site-nav__logo { border: 0; background: none; }

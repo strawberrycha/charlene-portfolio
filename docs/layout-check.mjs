@@ -53,7 +53,7 @@ try {
       const result = await page.evaluate(({ width, height }) => {
         const selectors = ['.hero__eyebrow', '#hero-title', '.portrait__stage', '.hero__name', '.hero__role',
           '.hero__actions .btn', '.hero__contact-methods .hero-email', '.hero__socials', '.hero__scroll',
-          '.hero__interests', '.hero__motion-controls button', '.keyboard-launcher', '.hero__playback'];
+          '.hero__interests', '.hero__motion-controls button', '.hero__playback'];
         const boxes = selectors.flatMap(selector => [...document.querySelectorAll(selector)]
           .filter(element => element.checkVisibility())
           .map(element => ({ selector, rect: element.getBoundingClientRect() })));

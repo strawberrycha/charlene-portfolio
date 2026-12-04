@@ -30,7 +30,6 @@ const commands = [...sectionCommands,
   { category: 'Contact', label: 'Copy phone number', action: () => copyEmail(document.querySelector('.hero-phone button')) },
   { category: 'Appearance', label: 'Toggle theme', action: () => theme.click() },
   { category: 'Playback', label: 'Play or pause music', action: () => music.click() },
-  { category: 'Playback', label: 'Pause or play background animation', action: () => document.querySelector('[data-motion-toggle]').click() },
   { category: 'Playback', label: 'Pause or play agent hover', fineOnly: true, action: () => document.querySelector('[data-agent-hover-toggle]').click() },
   { category: 'Profile', label: 'Open LinkedIn', action: () => document.querySelector('[data-linkedin]').click() },
   ...socialCommands
@@ -114,7 +113,7 @@ function move(direction) {
 const quickJump = document.querySelector('[data-quick-jump]');
 function syncInput() {
   quickJump.hidden = phoneHome.matches || !finePointer.matches;
-  document.querySelectorAll('[data-keyboard-item], [data-keyboard-separator]').forEach(element => {
+  document.querySelectorAll('[data-quick-jump-item], [data-quick-jump-separator]').forEach(element => {
     element.hidden = phoneHome.matches || !finePointer.matches;
   });
   if ((phoneHome.matches || !finePointer.matches) && dialog.open) dialog.close();

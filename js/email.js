@@ -10,7 +10,7 @@ for (const link of document.querySelectorAll('[data-phone-link]')) {
 }
 
 const drawerActions = document.querySelector('.site-nav__drawer-actions');
-const drawerPhone = drawerActions.querySelector('[data-phone-link]');
+const drawerJump = drawerActions.querySelector('[data-drawer-command]');
 
 for (const kind of ['email', 'phone']) {
   const source = document.querySelector(kind === 'phone' ? '.hero-phone' : '.hero-email:not(.hero-phone)');
@@ -26,7 +26,7 @@ for (const kind of ['email', 'phone']) {
     const separator = site.email.indexOf('@');
     link.replaceChildren(site.email.slice(0, separator), document.createElement('wbr'), site.email.slice(separator));
   }
-  drawerPhone.before(row);
+  drawerJump.before(row);
 }
 
 async function writeContact(value) {

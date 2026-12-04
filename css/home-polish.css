@@ -135,7 +135,7 @@ html[data-theme="light"] .hero__actions .btn--outline { --btn-face: var(--surfac
   background: var(--btn-face) !important;
 }
 @media (min-width: 1024px) {
-  .keyboard-launcher, .keyboard-status, .hero__playback {
+  .hero__playback {
     box-sizing: border-box;
     block-size: 52px;
     inset-block-end: 16px;

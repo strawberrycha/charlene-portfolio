@@ -116,7 +116,7 @@
 | --- | --- | --- |
 | 320, 360, 390, 430, 768, 1024, 1440, and 844 × 390 | Both | No document overflow or nav-to-eyebrow overlap in Chromium |
 | Touch drawer and command palette | Both | 44 px page targets, Jump to opens the palette, results activate by tap, and focus returns on dismissal |
-| Touch-only visibility | Both | Quick Jump, Keyboard HUD and agent-hover pause are hidden |
+| Touch-only visibility | Both | Quick Jump and agent-hover pause are hidden |
 | Social links at 320, 360, 390 and 430 | Both | All three link targets clear the dock when scrolled into view |
 | Light button boundaries | Light | Muted edge 6.01:1 on page, 6.87:1 on surface. Focus edge at least 5.95:1 |
 
@@ -190,5 +190,6 @@
   - [x] Add GitHub Pages metadata and verify the portfolio under the former local preview subpath.
   - [x] Deploy to [Vercel](https://strawberrycha.vercel.app/) and verify the production routes, metadata, and browser interactions.
   - [x] Verify the dusty pink deployment, contrast pairs, and unchanged dark rendering.
+  - [x] Remove the custom keyboard dock and background pause, and give the menu drawer contact actions a clear hierarchy.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.

@@ -78,12 +78,12 @@ Use an interactive canvas pixel/glyph background as decoration behind the headli
 ## Home revision 3
 
 
-The lower corners hold a keyboard shortcuts pill and an original strawberry record sleeve. Playback status is visible in text, and the sleeve animation becomes static under reduced motion.
+The lower-right corner holds an original strawberry record sleeve. Playback status is visible in text, and the sleeve animation becomes static under reduced motion.
 Keep iconography free of stars, sparkles, twinkles, and similar decorative glyphs or shapes, including in the background character set and record artwork.
 
 ## Home revision 4
 
-Keep the music and keyboard controls pinned to opposite bottom corners. Let the skills and interests sit directly on the glyph field. Use a text-only background pause action and a small plum record with a plain label.
+Keep the music controls pinned to the lower-right corner. Let the skills and interests sit directly on the glyph field. The glyph field stays static under reduced motion. Use a small plum record with a plain label.
 
 ## Home revision 5
 
@@ -133,7 +133,7 @@ Keep the desktop hero in a column with the portrait as its only elastic item. Pu
 
 At 767 px and below, use a centered flex stack with a square portrait row that can grow into available space. The flanking captions move below the portrait under 340 px. Use a two-column action grid with the contact action spanning both columns. Stack both contact pills, put the social links on one row, and keep the plain scroll cue in flow. The compact landscape layout scrolls naturally.
 
-On phones, the Hush spotlight follows a held touch and releases on lift or scroll. Hide the two animation controls, Keyboard Nav, its HUD and Quick Jump. Keep the bottom-right music dock icon-only, reserve a 44 px playback target and allow the final content to scroll above it. Use 20 px glyphs and cap phone canvas density at 1.5 device pixels per CSS pixel.
+On phones, the Hush spotlight follows a held touch and releases on lift or scroll. Hide the agent-hover pause and Quick Jump. Keep the bottom-right music dock icon-only, reserve a 44 px playback target and allow the final content to scroll above it. Use 20 px glyphs and cap phone canvas density at 1.5 device pixels per CSS pixel.
 
 ## About Me & Career Highlights
 

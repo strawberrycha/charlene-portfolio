@@ -2,7 +2,6 @@ import { site } from './data/site.js';
 
 const line = document.querySelector('.hero__role');
 const words = line.querySelector('.hero__role-words');
-const motion = document.querySelector('[data-motion-toggle]');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let active = -1;
 function show(index) {
@@ -49,7 +48,7 @@ function sync() {
   clearInterval(timer);
   if (reduced.matches) show(0);
   if (document.documentElement.dataset.loader || !onScreen || document.hidden || reduced.matches ||
-      line.matches(':hover, :focus-within') || motion?.getAttribute('aria-pressed') === 'true') return;
+      line.matches(':hover, :focus-within')) return;
   timer = setInterval(() => show((active + 1) % site.roles.length), 2000);
 }
 if ('IntersectionObserver' in window) {
@@ -63,7 +62,6 @@ if ('IntersectionObserver' in window) {
 for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
   line.addEventListener(event, () => queueMicrotask(sync));
 }
-if (motion) new MutationObserver(sync).observe(motion, { attributeFilter: ['aria-pressed'] });
 document.addEventListener('visibilitychange', sync);
 reduced.addEventListener('change', sync);
 sync();

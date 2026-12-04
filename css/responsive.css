@@ -134,9 +134,8 @@ html.drawer-open { overflow: hidden; }
   text-align: start;
   text-decoration: none;
 }
-.site-drawer .site-nav__links > li > :is(a[href],button) { inline-size: 100%; }
+.site-drawer .site-nav__links > li:not(:where(.site-nav__drawer-actions)) > :is(a[href],button) { inline-size: 100%; }
 .site-drawer .site-nav__index { display: inline; color: var(--muted); font-family: var(--font-mono); }
-.site-drawer .site-nav__drawer-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .site-drawer [aria-current], .site-drawer :is(a,button):active { background: var(--nav-active); }
 .site-drawer [hidden] { display: none; }
 @media (max-width: 959px) {
@@ -146,7 +145,7 @@ html.drawer-open { overflow: hidden; }
   #theme-toast { max-inline-size: calc(100vw - var(--space-32)); white-space: normal; block-size: auto; min-block-size: 30px; }
 }
 @media (hover: none), (pointer: coarse) {
-  [data-keyboard-item], [data-keyboard-separator], .keyboard-launcher, .keyboard-status, .keyboard-skip { display: none !important; }
+  [data-quick-jump-item], [data-quick-jump-separator] { display: none !important; }
   .site-nav :is(button,a) { min-block-size: 44px; min-inline-size: 44px; }
   .hero__playback .music { inline-size: 44px; min-block-size: 44px; }
   .loader__skip { min-block-size: 44px; min-inline-size: 44px; }
@@ -213,11 +212,6 @@ html[data-loader] .site-skip { visibility: hidden; }
 @media (pointer: coarse) {
   .site-nav .site-nav__logo { min-inline-size: 44px; min-block-size: 44px; }
 }
-@media (hover: hover) and (pointer: fine) and (max-width: 1023px) {
-  .keyboard-launcher:not([hidden]), .keyboard-status:not([hidden]) { display: inline-flex; }
-  body:has(.keyboard-status:not([hidden])) .keyboard-launcher { display: none; }
-}
-
 @media (pointer: coarse) {
   .hero__actions .hero-button { min-block-size: 44px; }
 }
@@ -305,13 +299,12 @@ html[data-loader] .site-skip { visibility: hidden; }
 .site-drawer__panel .site-nav__marker span:first-child, .site-drawer__panel a[aria-current] .site-nav__marker span:last-child { display: inline; }
 .site-drawer__panel .site-nav__drawer-actions {
   display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  justify-items: start;
   gap: var(--space-8);
   padding-block-start: var(--space-8);
   border-block-start: 1px solid var(--stroke);
 }
 .site-drawer__panel .site-nav__drawer-actions :is(.btn,button) { justify-content: center; white-space: normal; text-align: center; }
-.site-drawer__panel .site-nav__drawer-actions .site-nav__hello { grid-column: 1 / -1; }
 @media (max-width: 959px) {
   .site-nav.site-nav--ready {
     inline-size: min(calc(100% - var(--space-24)), 28.75rem);
