@@ -367,7 +367,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   }, [viewMode, activeCategory, reducedMotion]);
 
   const filteredProjects = projectsFor(activeCategory);
-  const firstExercise = filteredProjects.find(project => project.courseworkExercise);
+  const firstExercise = filteredProjects.find(project => project.supplementaryProject);
 
   const handleCategoryKeyDown = (
     e: React.KeyboardEvent<HTMLButtonElement>,
@@ -536,7 +536,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
                   return (
                     <React.Fragment key={project.id}>
-                      {project === firstExercise && <h3 className="projects-coursework-heading md:col-span-12">Coursework exercises</h3>}
+                      {project === firstExercise && <h3 className="projects-supplementary-heading md:col-span-12">More BSIT projects</h3>}
                       <BentoProjectCard
                         project={project}
                         idx={idx}
@@ -573,7 +573,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     const isHovered = hoveredProject.id === project.id;
                     return (
                       <React.Fragment key={project.id}>
-                        {project === firstExercise && <h3 className="projects-coursework-heading">Coursework exercises</h3>}
+                        {project === firstExercise && <h3 className="projects-supplementary-heading">More BSIT projects</h3>}
                         <motion.div
                           ref={(el) => {
                             indexRowRefs.current[idx] = el;

@@ -204,7 +204,7 @@
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-fill) 25%, transparent), 0 9px 25px var(--shadow-color);
   }
 }
-.projects-coursework-heading {
+.projects-supplementary-heading {
   padding-block: 12px 4px;
   color: var(--muted);
   font: 600 .75rem/1.4 var(--font-mono);

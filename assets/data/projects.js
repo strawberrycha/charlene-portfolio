@@ -7,7 +7,7 @@ const careerCompass = {
   category: 'Web Apps',
   description: 'Capstone decision-support system for BU Polangui, built with my co-researcher. I led the project and created the algorithm, UI, and plan. Rule-based weighted scoring ranks 85 courses. Hosted on Vercel, with no login or database.',
   techStack: ['Next.js 16', 'React 19', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'GSAP', 'jsPDF'],
-  role: 'Project Leader',
+  role: careerCompassCaseStudy.role,
   liveUrl: 'https://careercompassbu.vercel.app/',
   col1Image1: careerCompassCaseStudy.slides[0].desktop.preview,
   caseStudy: careerCompassCaseStudy,

@@ -40,7 +40,7 @@ export const careerCompassCaseStudy = {
     'Review your top five matches and explore the full ranking of 85 courses.',
     'Open a course for more detail or download your Explorer Report as a PDF.',
   ],
-  role: 'Project leader. Created the scoring algorithm and UI and planned the project.',
+  role: "Project Leader · Scoring Algorithm Developer · Front-End Developer & UI Designer · Project Planner",
   context: 'November 2026 capstone at Bicol University Polangui with co-researcher Juno Alligah B. Romano.',
   architecture: 'Next.js on Vercel, with browser-side scoring, localStorage for progress, and no database.',
 };

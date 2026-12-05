@@ -97,12 +97,12 @@ export function ProjectShowcase({ projects, onSelectProject }: {
   projects: ProjectItem[];
   onSelectProject: (project: ProjectItem) => void;
 }) {
-  const firstExercise = projects.find(project => project.courseworkExercise);
+  const firstExercise = projects.find(project => project.supplementaryProject);
   return (
     <ul className="project-showcase" aria-label="Featured projects showcase">
       {projects.map(project => (
         <React.Fragment key={project.id}>
-          {project === firstExercise && <li><h3 className="projects-coursework-heading">Coursework exercises</h3></li>}
+          {project === firstExercise && <li><h3 className="projects-supplementary-heading">More BSIT projects</h3></li>}
           <ShowcaseRow project={project} onSelectProject={onSelectProject} />
         </React.Fragment>
       ))}

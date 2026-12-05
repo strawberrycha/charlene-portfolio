@@ -35,7 +35,7 @@ function CaseStudyEvidence({ story, stack }: { story: ProjectCaseStudy; stack: s
       {(story.role || story.context || story.architecture || stack.length > 0) && (
         <div className="career-case__section">
           <dl className="career-case__stats">
-            {story.role && <div><dt>Role</dt><dd>{story.role}</dd></div>}
+            {story.role && <div><dt>Role</dt><dd><strong>{story.role}</strong></dd></div>}
             {story.context && <div><dt>Context</dt><dd>{story.context}</dd></div>}
             {story.architecture && <div><dt>Architecture</dt><dd>{story.architecture}</dd></div>}
             {stack.length > 0 && <div><dt>Tech Stack</dt><dd><ul>{stack.map(tech => <li key={tech}>{tech}</li>)}</ul></dd></div>}
@@ -268,7 +268,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
             data-project-frame={project.id}
-            data-coursework={project.courseworkExercise || undefined}
+            data-supplementary-project={project.supplementaryProject || undefined}
             className="career-case relative w-full rounded-3xl border border-stroke bg-surface text-text-primary p-6 sm:p-10 overflow-y-auto shadow-2xl"
           >
             {/* Header */}

@@ -18,10 +18,10 @@ export const auditedProjects = [
       "JSON Web Tokens",
       "Multer"
     ],
-    "role": "Project Manager and GitHub Manager, as credited in the team README",
+    "role": "Project Manager · GitHub Repository Manager · QA Tester",
     "col1Image1": "./assets/projects/pawfectmatch/01-home-desktop-preview.webp",
     "caseStudy": {
-      "eyebrow": "BSIT coursework",
+      "eyebrow": "BSIT Project",
       "frame": "browser",
       "title": "PawfectMatch",
       "challenge": "Pet owners need a way to browse suitable companions and track requests across separate pet profiles.",
@@ -32,8 +32,8 @@ export const auditedProjects = [
         "Send a match request and review sent or received requests.",
         "Accept or decline an incoming request."
       ],
-      "role": "Project Manager and GitHub Manager, as credited in the team README",
-      "context": "BSIT coursework · First year, second semester · Web Systems and Development · Group project.",
+      "role": "Project Manager · GitHub Repository Manager · QA Tester",
+      "context": "BSIT Project · Web Systems and Development · 1st year, 2nd semester · Group project · Built during my BSIT studies (1st–4th year)",
       "architecture": "Responsive browser frontend calls Express endpoints backed by MongoDB models, with browser storage supporting session and UI state.",
       "slides": [
         {
@@ -136,7 +136,7 @@ export const auditedProjects = [
       "Three.js",
       "Lucide"
     ],
-    "role": "Portfolio owner",
+    "role": "Creator · Full-Stack Developer · UI/UX Designer",
     "liveUrl": "https://strawberrycha.vercel.app/",
     "col1Image1": "./assets/projects/strawberrycha-portfolio/01-home-desktop-preview.webp",
     "caseStudy": {
@@ -151,7 +151,7 @@ export const auditedProjects = [
         "Open a project and inspect its gallery and case study.",
         "Explore the Tech Stack or open the résumé."
       ],
-      "role": "Portfolio owner",
+      "role": "Creator · Full-Stack Developer · UI/UX Designer",
       "context": "Personal portfolio for presenting IT projects, skills, and experience.",
       "architecture": "Static HTML, CSS, and JavaScript with Vite-built interactive modules served on Vercel.",
       "slides": [
@@ -276,7 +276,7 @@ export const auditedProjects = [
       "rrule",
       "Capacitor Local Notifications"
     ],
-    "role": "Personal project owner",
+    "role": "Sole Developer · Full-Stack Android Developer",
     "col1Image1": "./assets/projects/tidyberrie/01-home-mobile-preview.webp",
     "caseStudy": {
       "eyebrow": "Personal Android app",
@@ -290,7 +290,7 @@ export const auditedProjects = [
         "Set dates or recurrence and review reminders.",
         "Use Backup and Restore to manage a local backup."
       ],
-      "role": "Personal project owner",
+      "role": "Sole Developer · Full-Stack Android Developer",
       "context": "Personal Android project with no live site and no APK.",
       "architecture": "Capacitor hosts a React and TypeScript UI with a Dexie-managed IndexedDB store and native Android notification integration.",
       "slides": [
@@ -369,10 +369,10 @@ export const auditedProjects = [
       "browser localStorage",
       "browser printing"
     ],
-    "role": "Coursework contributor",
+    "role": "Sole Developer · Front-End Developer",
     "col1Image1": "./assets/projects/fastpos/01-checkout-desktop-preview.webp",
     "caseStudy": {
-      "eyebrow": "BSIT coursework",
+      "eyebrow": "BSIT Project",
       "frame": "browser",
       "title": "FastPOS",
       "challenge": "A cashier needs to manage the catalog and checkout while retaining useful information about sales and product demand.",
@@ -383,8 +383,8 @@ export const auditedProjects = [
         "Review order history, category sales, and top products.",
         "Review product-level next-day forecasts calculated by linear regression."
       ],
-      "role": "Coursework contributor",
-      "context": "BSIT coursework · Event-Driven Programming.",
+      "role": "Sole Developer · Front-End Developer",
+      "context": "BSIT Project · Event-Driven Programming · Built during my BSIT studies (1st–4th year)",
       "architecture": "Static browser app with separate files for checkout, storage, analytics, and receipt printing.",
       "slides": [
         {
@@ -464,10 +464,10 @@ export const auditedProjects = [
       "Chart.js",
       "browser localStorage for preferences"
     ],
-    "role": "Group contributor and repository contact for significant revisions, as documented in the README",
+    "role": "Project Leader · Front-End Designer · Documentation Lead (Technical Writer)",
     "col1Image1": "./assets/projects/syntrack/01-student-dashboard-desktop-preview.webp",
     "caseStudy": {
-      "eyebrow": "BSIT coursework",
+      "eyebrow": "BSIT Project",
       "frame": "browser",
       "title": "SynTrack",
       "challenge": "Students and council officers need separate views of fee status, merchandise, concerns, and reporting.",
@@ -478,8 +478,8 @@ export const auditedProjects = [
         "Open fee, merchandise, concern, or account-management screens.",
         "Inspect the reporting views and sample charts."
       ],
-      "role": "Group contributor and repository contact for significant revisions, as documented in the README",
-      "context": "BSIT coursework · System Integration and Architecture.",
+      "role": "Project Leader · Front-End Designer · Documentation Lead (Technical Writer)",
+      "context": "BSIT Project · System Integration and Architecture · Built during my BSIT studies (1st–4th year)",
       "architecture": "Static role-specific pages share scripts, prototype data, styles, and chart rendering.",
       "slides": [
         {
@@ -557,10 +557,10 @@ export const auditedProjects = [
       "browser localStorage",
       "browser printing"
     ],
-    "role": "Coursework contributor",
+    "role": "Sole Developer · Front-End Developer",
     "col1Image1": "./assets/projects/blossompos/01-cashier-desktop-preview.webp",
     "caseStudy": {
-      "eyebrow": "BSIT coursework",
+      "eyebrow": "BSIT Project",
       "frame": "browser",
       "title": "BlossomPOS",
       "challenge": "A cashier needs to process orders and see when items may need replenishment.",
@@ -571,8 +571,8 @@ export const auditedProjects = [
         "Manage the catalog and review recorded transactions.",
         "Review estimated weekly demand and reorder suggestions based on recent sales history."
       ],
-      "role": "Coursework contributor",
-      "context": "BSIT coursework · Event-Driven Programming.",
+      "role": "Sole Developer · Front-End Developer",
+      "context": "BSIT Project · Event-Driven Programming · Built during my BSIT studies (1st–4th year)",
       "architecture": "Static browser app with separate product, cart, storage, prediction, and receipt modules.",
       "slides": [
         {
@@ -636,10 +636,10 @@ export const auditedProjects = [
       ".NET Framework 4.8",
       "the .NET console and collections libraries"
     ],
-    "role": "Coursework contributor",
+    "role": "Sole Developer · Software Developer (C#)",
     "col1Image1": "./assets/projects/inventory-management-system/01-product-list-desktop-preview.webp",
     "caseStudy": {
-      "eyebrow": "BSIT coursework",
+      "eyebrow": "BSIT Project",
       "frame": "terminal",
       "title": "Inventory Management System",
       "challenge": "Related product, stock, and supplier records need consistent updates and a way to review low stock and value.",
@@ -650,8 +650,8 @@ export const auditedProjects = [
         "Restock or deduct quantities and record movements.",
         "Review the transaction history, low-stock list, and total inventory value."
       ],
-      "role": "Coursework contributor",
-      "context": "BSIT coursework · Internet Technologies subject requirement.",
+      "role": "Sole Developer · Software Developer (C#)",
+      "context": "BSIT Project · Internet Technologies · Built during my BSIT studies (1st–4th year)",
       "architecture": "A .NET console menu calls inventory and transaction services backed by in-memory collections.",
       "slides": [
         {
@@ -703,10 +703,10 @@ export const auditedProjects = [
       ".NET Framework 4.7.2",
       "the .NET console and collections libraries"
     ],
-    "role": "Coursework contributor",
+    "role": "Sole Developer · Software Developer (C#)",
     "col1Image1": "./assets/projects/cli-e-wallet/01-wallet-menu-desktop-preview.webp",
     "caseStudy": {
-      "eyebrow": "BSIT coursework",
+      "eyebrow": "BSIT Project",
       "frame": "terminal",
       "title": "CLI E-Wallet",
       "challenge": "A wallet workflow needs to keep a usable account balance and transaction history while validating inputs.",
@@ -717,8 +717,8 @@ export const auditedProjects = [
         "Complete the applicable verification prompt.",
         "Review the updated balance and transaction history."
       ],
-      "role": "Coursework contributor",
-      "context": "BSIT coursework · Internet Technology elective (ITELECT3 InTech).",
+      "role": "Sole Developer · Software Developer (C#)",
+      "context": "BSIT Project · Internet Technology elective (ITELECT3 InTech) · 3rd year, 2nd semester · Built during my BSIT studies (1st–4th year)",
       "architecture": "A .NET console menu drives wallet account types, operations, validators, and per-account history held in memory.",
       "slides": [
         {
@@ -773,11 +773,11 @@ export const auditedProjects = [
       "keyboard",
       "`time.perf_counter`"
     ],
-    "role": "Coursework contributor",
-    "courseworkExercise": true,
+    "role": "Sole Developer · Software Developer (Python)",
+    "supplementaryProject": true,
     "col1Image1": "./assets/projects/event-orchestrator/01-live-dashboard-desktop-preview.webp",
     "caseStudy": {
-      "eyebrow": "Coursework exercise",
+      "eyebrow": "BSIT Project",
       "frame": "terminal",
       "title": "Event Orchestrator",
       "challenge": "Hotkeys, scheduled work, and worker activity need to run together while the display shows current state.",
@@ -788,8 +788,8 @@ export const auditedProjects = [
         "View queue size, workers, and recent events in the terminal.",
         "Trigger the shutdown event."
       ],
-      "role": "Coursework contributor",
-      "context": "BSIT coursework · Event-Driven Programming.",
+      "role": "Sole Developer · Software Developer (Python)",
+      "context": "BSIT Project · Event-Driven Programming · 3rd year, 2nd semester · Built during my BSIT studies (1st–4th year)",
       "architecture": "Separate Python modules coordinate priority dispatch, threaded workers and timers, synchronized shared state, and Rich rendering.",
       "slides": [
         {
@@ -832,11 +832,11 @@ export const auditedProjects = [
       "keyboard",
       "`time.perf_counter`"
     ],
-    "role": "Coursework contributor",
-    "courseworkExercise": true,
+    "role": "Sole Developer · Software Developer (Python)",
+    "supplementaryProject": true,
     "col1Image1": "./assets/projects/high-precision-event-orchestrator/01-live-dashboard-desktop-preview.webp",
     "caseStudy": {
-      "eyebrow": "Coursework exercise",
+      "eyebrow": "BSIT Project",
       "frame": "terminal",
       "title": "High Precision Event Orchestrator",
       "challenge": "The exercise needs to make timer and worker behavior visible as keyboard events are processed.",
@@ -847,8 +847,8 @@ export const auditedProjects = [
         "Inspect the worker status and event log as the queue drains.",
         "Stop the run with the shutdown event."
       ],
-      "role": "Coursework contributor",
-      "context": "BSIT coursework · Event-Driven Programming.",
+      "role": "Sole Developer · Software Developer (Python)",
+      "context": "BSIT Project · Event-Driven Programming · 3rd year, 2nd semester · Built during my BSIT studies (1st–4th year)",
       "architecture": "A multi-module Python console engine coordinates timers, priority dispatch, workers, and a live dashboard.",
       "slides": [
         {
@@ -891,11 +891,11 @@ export const auditedProjects = [
       "CustomEvent",
       "requestAnimationFrame"
     ],
-    "role": "Coursework contributor",
-    "courseworkExercise": true,
+    "role": "Sole Developer · Front-End Developer",
+    "supplementaryProject": true,
     "col1Image1": "./assets/projects/chaos-pendulum/01-simulation-desktop-preview.webp",
     "caseStudy": {
-      "eyebrow": "Coursework exercise",
+      "eyebrow": "BSIT Project",
       "frame": "browser",
       "title": "Chaos Pendulum",
       "challenge": "The simulation needs to handle continuous animation, manual input, and collision feedback independently.",
@@ -905,8 +905,8 @@ export const auditedProjects = [
         "Drag a node or use the wheel to change gravity.",
         "Observe motion and collision effects as the renderer updates."
       ],
-      "role": "Coursework contributor",
-      "context": "BSIT coursework · Event-Driven Programming.",
+      "role": "Sole Developer · Front-End Developer",
+      "context": "BSIT Project · Event-Driven Programming · 3rd year, 2nd semester · Built during my BSIT studies (1st–4th year)",
       "architecture": "Separate physics, input, rendering, and particle components run in the browser.",
       "slides": [
         {
@@ -947,11 +947,11 @@ export const auditedProjects = [
       "vanilla JavaScript",
       "Intl.NumberFormat"
     ],
-    "role": "Coursework contributor",
-    "courseworkExercise": true,
+    "role": "Sole Developer · Front-End Developer",
+    "supplementaryProject": true,
     "col1Image1": "./assets/projects/interactive-tip-calculator/01-calculated-tip-desktop-preview.webp",
     "caseStudy": {
-      "eyebrow": "Coursework exercise",
+      "eyebrow": "BSIT Project",
       "frame": "browser",
       "title": "Interactive Tip Calculator",
       "challenge": "Users need immediate feedback for both valid bills and invalid input.",
@@ -961,8 +961,8 @@ export const auditedProjects = [
         "Choose a percentage or press Enter to apply the default percentage.",
         "Read the formatted bill, tip, and total or correct the input if prompted."
       ],
-      "role": "Coursework contributor",
-      "context": "BSIT coursework · Event-Driven Programming.",
+      "role": "Sole Developer · Front-End Developer",
+      "context": "BSIT Project · Event-Driven Programming · 3rd year, 2nd semester · Built during my BSIT studies (1st–4th year)",
       "architecture": "One browser page binds form events to parsing, calculation, formatting, and result updates.",
       "slides": [
         {

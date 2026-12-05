@@ -45,7 +45,7 @@ export type ProjectItem = {
   techStack: string[];
   role?: string;
   liveUrl?: string;
-  courseworkExercise?: boolean;
+  supplementaryProject?: boolean;
   caseStudy?: ProjectCaseStudy;
   col1Image1: string;
   col1Image2?: string;
