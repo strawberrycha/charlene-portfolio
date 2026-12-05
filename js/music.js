@@ -2,6 +2,7 @@ const button = document.querySelector('[data-music]');
 const dock = document.querySelector('.record-dock');
 const caption = dock.querySelector('[data-record-state]');
 const error = document.querySelector('#music-status');
+const AudioEngine = window.AudioContext ?? window.webkitAudioContext;
 const beat = 60 / 108;
 const swing = 0.55;
 const chords = [[60,64,67,74], [55,59,62,69], [57,60,64,67], [53,57,60,64]];
@@ -17,7 +18,7 @@ let pending = false;
 const hz = n => 440 * 2 ** ((n - 69) / 12);
 
 async function setup() {
-  audio = new AudioContext();
+  audio = new AudioEngine();
   await audio.resume();
   master = audio.createGain();
   master.gain.value = 0;
@@ -127,6 +128,11 @@ dock.hidden = false;
 button.hidden = false;
 button.addEventListener('click', async () => {
   if (pending) return;
+  if (!AudioEngine) {
+    error.lastChild.textContent = " Music playback is unavailable in this browser.";
+    error.hidden = false;
+    return;
+  }
   if (playing && audio?.state !== "running") {
     try { await audio.resume(); return; } catch { error.hidden = false; return; }
   }

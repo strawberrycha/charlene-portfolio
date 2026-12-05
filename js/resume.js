@@ -122,7 +122,7 @@ dialog.addEventListener('close', () => {
 });
 dialog.addEventListener('keydown', event => {
   if (event.key !== 'Tab') return;
-  const controls = [...dialog.querySelectorAll('a[href], button')].filter(control => !control.hidden);
+  const controls = [...dialog.querySelectorAll('a[href], button')].filter(control => control.checkVisibility());
   const edge = event.shiftKey ? controls[0] : controls.at(-1);
   if (document.activeElement !== edge) return;
   event.preventDefault();
