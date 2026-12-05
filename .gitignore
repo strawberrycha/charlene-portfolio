@@ -14,3 +14,10 @@ node_modules/
 !.env.example
 
 dist/
+
+# Local reports, traces, and screenshots from browser QA
+playwright-report/
+test-results/
+.lighthouseci/
+qa-artifacts/
+.cleanup-manifest.tsv
