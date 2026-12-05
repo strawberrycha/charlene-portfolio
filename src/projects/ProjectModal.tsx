@@ -46,7 +46,7 @@ function CaseStudyEvidence({ story, stack }: { story: ProjectCaseStudy; stack: s
   );
 }
 
-function GalleryImage({ image, sizes, neighbor = false }: { image: ProjectSlide["desktop"]; sizes: string; neighbor?: boolean }) {
+function GalleryImage({ image, sizes, neighbor = false }: { image: NonNullable<ProjectSlide["desktop"]>; sizes: string; neighbor?: boolean }) {
   return (
     <img
       src={image.src}
@@ -102,16 +102,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     }));
   }, [project]);
 
-  const mobileIndices = React.useMemo(() => slides.flatMap((slide, index) => slide.mobile ? [index] : []), [slides]);
-  const showMobile = mobileIndices.length > 0 && (isPhone || mobileSelected);
-  const currentIndex = showMobile && !mobileIndices.includes(activeIndex) ? mobileIndices[0] : activeIndex;
-  const currentPosition = showMobile ? mobileIndices.indexOf(currentIndex) : currentIndex;
-  const visibleCount = showMobile ? mobileIndices.length : slides.length;
+  const hasDesktop = slides.some(slide => slide.desktop);
+  const hasMobile = slides.some(slide => slide.mobile);
+  const showMobile = hasMobile && (!hasDesktop || isPhone || mobileSelected);
+  const visibleIndices = React.useMemo(() => slides.flatMap((slide, index) => (showMobile ? slide.mobile : slide.desktop) ? [index] : []), [slides, showMobile]);
+  const currentIndex = visibleIndices.includes(activeIndex) ? activeIndex : visibleIndices[0];
+  const currentPosition = visibleIndices.indexOf(currentIndex);
+  const visibleCount = visibleIndices.length;
   const moveSlide = useCallback((offset: number) => {
     if (visibleCount <= 1) return;
     const position = (currentPosition + offset + visibleCount) % visibleCount;
-    setActiveIndex(showMobile ? mobileIndices[position] : position);
-  }, [currentPosition, mobileIndices, showMobile, visibleCount]);
+    setActiveIndex(visibleIndices[position]);
+  }, [currentPosition, visibleCount, visibleIndices]);
 
   useEffect(() => {
     if (project) {
@@ -265,6 +267,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             exit={{ opacity: 0, scale: 0.97, y: 12 }}
             transition={{ duration: 0.22 }}
             onClick={(e) => e.stopPropagation()}
+            data-project-frame={project.id}
+            data-coursework={project.courseworkExercise || undefined}
             className="career-case relative w-full rounded-3xl border border-stroke bg-surface text-text-primary p-6 sm:p-10 overflow-y-auto shadow-2xl"
           >
             {/* Header */}
@@ -322,15 +326,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     <span>{formatIndex(currentIndex + 1)} / {formatIndex(slides.length)}</span>
                     <strong>{activeSlide.label}</strong>
                   </p>
-                  {!isPhone && (
+                  {!isPhone && hasDesktop && hasMobile && (
                     <div className="career-case__view" role="group" aria-label="Screenshot device">
                       <button type="button" aria-pressed={!showMobile} onClick={() => { setActiveIndex(currentIndex); setMobileSelected(false); }}>Desktop</button>
-                      <span title={mobileIndices.length ? undefined : "No mobile screenshots available"}>
+                      <span>
                         <button
                           type="button"
                           aria-pressed={showMobile}
-                          aria-label={mobileIndices.length ? undefined : "Mobile (no screenshots available)"}
-                          disabled={!mobileIndices.length}
                           onClick={() => { setActiveIndex(currentIndex); setMobileSelected(true); }}
                         >Mobile</button>
                       </span>
@@ -343,7 +345,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                     </div>
                   )}
                 </div>
-                <div className="career-case__viewer" data-has-thumbnails={visibleCount > 1 || undefined} data-phone-stage={isPhone && showMobile || undefined}>
+                <div className="career-case__viewer" data-window-frame={story?.frame && story.frame !== "phone" || undefined} data-has-thumbnails={visibleCount > 1 || undefined} data-phone-stage={isPhone && showMobile || undefined}>
                   <AnimatePresence initial={false} mode="wait">
                     <motion.div
                       key={showMobile ? "mobile" : "desktop"}
@@ -354,9 +356,15 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                       exit={{ opacity: 0, pointerEvents: "none" }}
                       transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
                     >
+                      {!showMobile && story?.frame && story.frame !== "phone" && (
+                        <div className="career-case__window-bar" data-frame={story.frame} aria-hidden="true">
+                          <i /><i /><i /><span>{title}</span>
+                        </div>
+                      )}
                       <div
                         className="project-gallery"
                         data-slide-type={activeSlide.type}
+                        data-frame={story?.frame}
                         onPointerDown={event => {
                           if (!event.isPrimary || event.button !== 0) return;
                           pointerStartXRef.current = event.clientX;
@@ -377,12 +385,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                           <div className="career-case__phones">
                             {[-1, 0, 1].map(offset => {
                               if (offset !== 0 && visibleCount < 3) return null;
-                              const index = mobileIndices[(currentPosition + offset + visibleCount) % visibleCount];
+                              const index = visibleIndices[(currentPosition + offset + visibleCount) % visibleCount];
                               const image = slides[index].mobile!;
                               return <GalleryImage key={offset} image={image} sizes={offset === 0 ? "220px" : "150px"} neighbor={offset !== 0} />;
                             })}
                           </div>
-                        ) : <GalleryImage image={activeSlide.desktop} sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 960px) 74vw, 730px" />}
+                        ) : activeSlide.desktop && <GalleryImage image={activeSlide.desktop} sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 960px) 74vw, 730px" />}
                       </div>
                       {visibleCount > 1 && (
                         <div className="career-case__thumbnails" role="group" aria-label="Project screenshot thumbnails">
@@ -391,7 +399,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                             if (!thumbnail) return null;
                             return (
                               <button
-                                key={slide.desktop.src}
+                                key={thumbnail.src}
                                 type="button"
                                 aria-label={"Select screenshot " + (index + 1) + " of " + slides.length + ": " + slide.label}
                                 aria-pressed={currentIndex === index}

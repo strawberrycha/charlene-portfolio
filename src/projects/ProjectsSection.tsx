@@ -121,7 +121,7 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
   };
 
   const staggerDelay = (idx % 2) * 0.085 + Math.min(idx * 0.025, 0.12);
-  const overview = project.caseStudy?.slides?.[0]?.desktop;
+  const overview = project.caseStudy?.slides?.[0]?.desktop ?? project.caseStudy?.slides?.[0]?.mobile;
 
   return (
     <ViewportArticle
@@ -181,7 +181,7 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
         <img
           src={project.col1Image1}
           alt={overview?.alt ?? 'Screenshot placeholder'}
-          srcSet={overview?.preview ? `${overview.preview} 960w, ${overview.src} ${overview.width}w` : undefined}
+          srcSet={overview?.preview ? `${overview.preview} ${overview.previewWidth ?? 960}w, ${overview.src} ${overview.width}w` : undefined}
           sizes={overview ? '(min-width: 1280px) 650px, (min-width: 768px) 55vw, calc(100vw - 48px)' : undefined}
           referrerPolicy="no-referrer"
           loading="lazy"
@@ -358,6 +358,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     activeCategory === 'All'
       ? PROJECTS
       : PROJECTS.filter((p) => p.category === activeCategory);
+  const firstExercise = filteredProjects.find(project => project.courseworkExercise);
 
   const handleCategoryKeyDown = (
     e: React.KeyboardEvent<HTMLButtonElement>,
@@ -531,27 +532,29 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       : 'col-span-1 md:col-span-5';
 
                   return (
-                    <BentoProjectCard
-                      key={project.id}
-                      project={project}
-                      idx={idx}
-                      spanClass={spanClass}
-                      isKeyboardFocused={focusedProjectId === project.id}
-                      cardRef={(el) => {
-                        cardRefs.current[idx] = el;
-                      }}
-                      onSelectProject={onSelectProject}
-                      onFocusProject={(p) => {
-                        setFocusedProjectId(p.id);
-                        setHoveredProject(p);
-                      }}
-                      onBlurProject={(p) => {
-                        setFocusedProjectId((prev) => (prev === p.id ? '' : prev));
-                      }}
-                      onKeyDown={(e) =>
-                        handleProjectKeyDown(e, project, idx, 'bento')
-                      }
-                    />
+                    <React.Fragment key={project.id}>
+                      {project === firstExercise && <h3 className="projects-coursework-heading md:col-span-12">Coursework exercises</h3>}
+                      <BentoProjectCard
+                        project={project}
+                        idx={idx}
+                        spanClass={spanClass}
+                        isKeyboardFocused={focusedProjectId === project.id}
+                        cardRef={(el) => {
+                          cardRefs.current[idx] = el;
+                        }}
+                        onSelectProject={onSelectProject}
+                        onFocusProject={(p) => {
+                          setFocusedProjectId(p.id);
+                          setHoveredProject(p);
+                        }}
+                        onBlurProject={(p) => {
+                          setFocusedProjectId((prev) => (prev === p.id ? '' : prev));
+                        }}
+                        onKeyDown={(e) =>
+                          handleProjectKeyDown(e, project, idx, 'bento')
+                        }
+                      />
+                    </React.Fragment>
                   );
                 })}
               </div>
@@ -566,79 +569,81 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   {filteredProjects.map((project, idx) => {
                     const isHovered = hoveredProject.id === project.id;
                     return (
-                      <motion.div
-                        key={project.id}
-                        ref={(el) => {
-                          indexRowRefs.current[idx] = el;
-                        }}
-                        tabIndex={0}
-                        id={`project-${project.id}`}
-                        role="button"
-                        aria-label={`${project.number} ${project.name} case study`}
-                        initial={{ opacity: 0, y: 22, scale: 0.96, filter: 'blur(6px)' }}
-                        whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
-                        viewport={{ once: false, amount: 0.15, margin: '-16px 0px -16px 0px' }}
-                        transition={createPopInTransition((idx % 4) * 0.055)}
-                        onMouseEnter={() => setHoveredProject(project)}
-                        onFocusCapture={() => setHoveredProject(project)}
-                        onKeyDown={(e) =>
-                          handleProjectKeyDown(e, project, idx, 'index')
-                        }
-                        onClick={() => onSelectProject(project)}
-                        className="group border-b border-stroke py-6 sm:py-8 px-3 rounded-xl flex items-center justify-between gap-4 cursor-pointer transition-colors focus-visible:bg-surface/60"
-                      >
-                        <div className="flex items-baseline gap-5">
-                          <span className="font-mono text-xs text-muted group-hover:text-accent group-focus-visible:text-accent transition-colors">
-                            {project.number}
-                          </span>
-                          <div>
-                            <h3
-                              className={`text-3xl sm:text-4xl font-display italic transition-all duration-300 ${
+                      <React.Fragment key={project.id}>
+                        {project === firstExercise && <h3 className="projects-coursework-heading">Coursework exercises</h3>}
+                        <motion.div
+                          ref={(el) => {
+                            indexRowRefs.current[idx] = el;
+                          }}
+                          tabIndex={0}
+                          id={`project-${project.id}`}
+                          role="button"
+                          aria-label={`${project.number} ${project.name} case study`}
+                          initial={{ opacity: 0, y: 22, scale: 0.96, filter: 'blur(6px)' }}
+                          whileInView={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+                          viewport={{ once: false, amount: 0.15, margin: '-16px 0px -16px 0px' }}
+                          transition={createPopInTransition((idx % 4) * 0.055)}
+                          onMouseEnter={() => setHoveredProject(project)}
+                          onFocusCapture={() => setHoveredProject(project)}
+                          onKeyDown={(e) =>
+                            handleProjectKeyDown(e, project, idx, 'index')
+                          }
+                          onClick={() => onSelectProject(project)}
+                          className="group border-b border-stroke py-6 sm:py-8 px-3 rounded-xl flex items-center justify-between gap-4 cursor-pointer transition-colors focus-visible:bg-surface/60"
+                        >
+                          <div className="flex items-baseline gap-5">
+                            <span className="font-mono text-xs text-muted group-hover:text-accent group-focus-visible:text-accent transition-colors">
+                              {project.number}
+                            </span>
+                            <div>
+                              <h3
+                                className={`text-3xl sm:text-4xl font-display italic transition-all duration-300 ${
+                                  isHovered
+                                    ? 'text-text-primary translate-x-2'
+                                    : 'text-muted group-hover:text-text-primary'
+                                }`}
+                              >
+                                {project.name}
+                              </h3>
+                              <p className="text-xs font-mono text-muted mt-1.5">
+                                {project.techStack.join(' · ')}
+                              </p>
+                            </div>
+                          </div>
+
+                          <div
+                            className="flex items-center gap-2.5 shrink-0"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <span className="hidden sm:inline-block text-xs font-mono text-muted mr-1">
+
+                            </span>
+                            {project.liveUrl && (
+                              <a
+                                href={project.liveUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={`Open live site: ${project.name}`}
+                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface border border-stroke hover:border-accent text-xs text-text-primary transition-colors"
+                              >
+                                <span>Open live site</span>
+                                <ExternalLink className="w-3 h-3 text-accent" />
+                              </a>
+                            )}
+
+                            <span
+                              onClick={() => onSelectProject(project)}
+                              className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
                                 isHovered
-                                  ? 'text-text-primary translate-x-2'
-                                  : 'text-muted group-hover:text-text-primary'
+                                  ? 'bg-text-primary text-bg border-text-primary scale-105'
+                                  : 'border-stroke text-muted'
                               }`}
                             >
-                              {project.name}
-                            </h3>
-                            <p className="text-xs font-mono text-muted mt-1.5">
-                              {project.techStack.join(' · ')}
-                            </p>
+                              <ArrowUpRight className="w-4 h-4" />
+                            </span>
                           </div>
-                        </div>
-
-                        <div
-                          className="flex items-center gap-2.5 shrink-0"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <span className="hidden sm:inline-block text-xs font-mono text-muted mr-1">
-
-                          </span>
-                          {project.liveUrl && (
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`Open live site: ${project.name}`}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface border border-stroke hover:border-accent text-xs text-text-primary transition-colors"
-                            >
-                              <span>Open live site</span>
-                              <ExternalLink className="w-3 h-3 text-accent" />
-                            </a>
-                          )}
-
-                          <span
-                            onClick={() => onSelectProject(project)}
-                            className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
-                              isHovered
-                                ? 'bg-text-primary text-bg border-text-primary scale-105'
-                                : 'border-stroke text-muted'
-                            }`}
-                          >
-                            <ArrowUpRight className="w-4 h-4" />
-                          </span>
-                        </div>
-                      </motion.div>
+                        </motion.div>
+                      </React.Fragment>
                     );
                   })}
                 </div>
@@ -666,7 +671,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       <div className="aspect-[16/10] w-full overflow-hidden bg-bg">
                         <img
                           src={hoveredProject.col1Image1}
-                          alt={hoveredProject.caseStudy?.slides?.[0]?.desktop.alt ?? 'Screenshot placeholder'}
+                          alt={hoveredProject.caseStudy?.slides?.[0]?.desktop?.alt ?? hoveredProject.caseStudy?.slides?.[0]?.mobile?.alt ?? 'Screenshot placeholder'}
                           loading={hoveredProject.caseStudy ? 'lazy' : undefined}
                           referrerPolicy="no-referrer"
                           className="w-full h-full object-cover object-top"

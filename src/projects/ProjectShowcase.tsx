@@ -34,6 +34,9 @@ function ShowcaseRow({ project, onSelectProject }: {
     if (row.current) return observeScrollMotion(row.current);
   }, []);
   const overview = project.caseStudy?.slides?.[0];
+  const desktop = overview?.desktop;
+  const mobile = overview?.mobile;
+  const frame = project.caseStudy?.frame;
 
   return (
     <li className="project-showcase__entry" ref={row}>
@@ -47,13 +50,22 @@ function ShowcaseRow({ project, onSelectProject }: {
             onSelectProject(project);
           }}
         />
-        <div className="project-devices" data-mobile-preview={overview?.mobile ? true : undefined} aria-hidden="true">
-          <div className="project-devices__laptop">
-            <ProjectScreen name={project.name} screenshot={overview?.desktop.preview ?? project.col1Image1} />
-          </div>
-          <div className="project-devices__phone">
-            <ProjectScreen name={project.name} screenshot={overview?.mobile?.preview ?? project.col1Image1} />
-          </div>
+        <div className="project-devices" data-frame={frame} data-project-frame={project.id} data-mobile-preview={mobile ? true : undefined} aria-hidden="true">
+          {(!mobile || desktop) && (
+            <div className="project-devices__laptop">
+              <ProjectScreen name={project.name} screenshot={desktop?.preview ?? desktop?.src ?? project.col1Image1} />
+            </div>
+          )}
+          {mobile && (
+            <div className="project-devices__phone">
+              <ProjectScreen name={project.name} screenshot={mobile.preview ?? mobile.src} />
+            </div>
+          )}
+          {frame === "phone" && mobile && project.caseStudy?.slides?.[1]?.mobile && (
+            <div className="project-devices__phone project-devices__phone--rear">
+              <ProjectScreen name={project.name} screenshot={project.caseStudy.slides[1].mobile.preview ?? project.caseStudy.slides[1].mobile.src} />
+            </div>
+          )}
         </div>
         <div className="project-showcase__copy">
           <h3>{project.name}</h3>
@@ -85,9 +97,15 @@ export function ProjectShowcase({ projects, onSelectProject }: {
   projects: ProjectItem[];
   onSelectProject: (project: ProjectItem) => void;
 }) {
+  const firstExercise = projects.find(project => project.courseworkExercise);
   return (
     <ul className="project-showcase" aria-label="Featured projects showcase">
-      {projects.map(project => <ShowcaseRow key={project.id} project={project} onSelectProject={onSelectProject} />)}
+      {projects.map(project => (
+        <React.Fragment key={project.id}>
+          {project === firstExercise && <li><h3 className="projects-coursework-heading">Coursework exercises</h3></li>}
+          <ShowcaseRow project={project} onSelectProject={onSelectProject} />
+        </React.Fragment>
+      ))}
     </ul>
   );
 }

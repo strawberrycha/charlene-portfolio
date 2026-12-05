@@ -12,7 +12,7 @@ type SlideImage = {
 export type ProjectSlide = {
   label: string;
   type: "screenshot" | "diagram";
-  desktop: SlideImage;
+  desktop?: SlideImage;
   mobile?: SlideImage;
 };
 
@@ -21,6 +21,7 @@ export type ProjectSlide = {
 // project’s own colors in the image. Name, role, tech stack, and live URL can come from the project.
 export type ProjectCaseStudy = {
   eyebrow?: string; // Type and year.
+  frame?: "browser" | "terminal" | "phone";
   title?: string;
   subtitle?: string;
   slides?: ProjectSlide[];
@@ -34,11 +35,22 @@ export type ProjectCaseStudy = {
   liveUrl?: string;
 };
 
-export type ProjectItem = Omit<(typeof projects)[number], "caseStudy"> & {
+export type ProjectItem = {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  number: string;
+  problemSolved: string;
+  techStack: string[];
+  role?: string;
+  liveUrl?: string;
+  courseworkExercise?: boolean;
   caseStudy?: ProjectCaseStudy;
+  col1Image1: string;
   col1Image2?: string;
   col2Image?: string;
 };
 
-export const PROJECTS: ProjectItem[] = projects;
+export const PROJECTS = projects as ProjectItem[];
 export type ProjectCategory = string;

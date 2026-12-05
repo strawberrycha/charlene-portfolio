@@ -1,5 +1,14 @@
 :root,
 html[data-theme="light"] {
+  --project-frame-bar: #21262c;
+  --project-frame-edge: #505960;
+  --project-frame-ink: #dce3e7;
+  --project-terminal-bar: #111213;
+  --project-terminal-edge: #45484b;
+  --project-pawfect-bar: #012312;
+  --project-fastpos-bar: #131922;
+  --project-syntrack-bar: #2b161c;
+  --project-blossom-bar: #310e20;
   color-scheme: light;
   --bg: #F3D5E1;
   --surface: #FAE6EE;
