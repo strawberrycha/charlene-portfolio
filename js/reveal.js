@@ -251,5 +251,9 @@ new IntersectionObserver(([entry]) => {
 }).observe(hero);
 document.addEventListener('visibilitychange', () => { if (document.hidden) suspend(); else queue(); });
 reduced.addEventListener('change', () => { clearPointer(); prepare(); syncTap(); });
-new ResizeObserver(prepare).observe(stage);
+let resizeFrame;
+new ResizeObserver(() => {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(prepare);
+}).observe(stage);
 Promise.all(layers.map(layer => layer.firstElementChild.decode())).then(prepare, () => {});

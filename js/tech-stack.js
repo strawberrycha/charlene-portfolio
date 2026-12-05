@@ -243,7 +243,7 @@ const board = stage.querySelector('.tech-board');
 const details = stage.querySelector('.tech-key-detail');
 const detailName = details.querySelector('strong');
 const detailDescription = details.querySelector('p');
-const siteLink = details.querySelector('a');
+const siteLink = details.querySelector('template').content.querySelector('a').cloneNode(true);
 const siteHint = details.querySelector('.tech-key-detail__hint');
 const tip = stage.querySelector('.tech-tip');
 const touch = matchMedia('(max-width: 767px), (hover: none), (pointer: coarse)');
@@ -271,7 +271,7 @@ function showKey() {
   }
   details.toggleAttribute('data-visible', locked && Boolean(key));
   if (!locked || !key) {
-    siteLink.hidden = true;
+    siteLink.remove();
     return;
   }
   const item = byId.get(key.dataset.techKey);
@@ -279,8 +279,10 @@ function showKey() {
   const description = item.description;
   siteHint.hidden = touch.matches || !item.url;
   if (detailDescription.textContent !== description) detailDescription.textContent = description;
-  siteLink.hidden = !touch.matches || !item.url;
-  if (item.url) siteLink.href = item.url;
+  if (touch.matches && item.url) {
+    siteLink.href = item.url;
+    if (!siteLink.isConnected) details.append(siteLink);
+  } else siteLink.remove();
 }
 
 function syncKeyControls() {
