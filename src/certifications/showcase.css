@@ -1,14 +1,14 @@
 .certificate-skyline__tip { text-align: center; color: var(--muted); font: .75rem/1.5 var(--font-mono); min-height: 28px; }
 .certificate-skyline__tip span:last-child { display: none; }
 .certificate-skyline[data-started] .certificate-skyline__tip { opacity: 0; }
-.certificate-skyline__stage { position: relative; display: grid; grid-template-columns: repeat(var(--skyline-columns), minmax(0, 1fr)); align-items: stretch; min-height: clamp(165px, 21vw, 260px); isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--stroke-strong); }
+.certificate-skyline__stage { position: relative; display: grid; grid-template-columns: repeat(var(--skyline-columns), minmax(0, 1fr)); align-items: stretch; min-height: clamp(155px, 16vw, 205px); isolation: isolate; overflow: hidden; border-bottom: 1px solid var(--stroke-strong); }
 .certificate-skyline__hit { position: relative; z-index: 0; isolation: isolate; min-width: 0; border: 0; background: none; cursor: pointer; }
 .certificate-skyline__hit img { position: absolute; top: calc(100% - var(--skyline-peek)); left: 50%; width: 111%; max-width: none; height: auto; translate: -50% 0; rotate: var(--skyline-tilt); border: 1px solid var(--stroke-strong); border-radius: 4px; box-shadow: 0 5px 20px var(--shadow-color); pointer-events: none; }
 .certificate-skyline__hit[data-active] { z-index: 2; }
 .certificate-skyline__hit[data-active] img { top: 10px; width: min(94%, 245px); rotate: 0deg; }
 .certificate-skyline__hit[data-dimmed] img { opacity: .65; }
 .certificate-skyline__hit:focus-visible { outline: 2px solid var(--accent-text); outline-offset: -3px; }
-.certificate-skyline__caption { block-size: 128px; padding: 10px 4px 14px; }
+.certificate-skyline__caption { block-size: 108px; padding: 10px 4px 14px; }
 .certificate-skyline__caption p { margin: 0; color: var(--muted); font: .7rem/1.4 var(--font-mono); }
 .certificate-skyline__caption p:first-child { color: var(--accent-text); }
 .certificate-skyline__caption h3 { margin: 3px 0; color: var(--text); font: italic 400 clamp(1.25rem, 3vw, 1.85rem)/1.1 var(--font-display); }

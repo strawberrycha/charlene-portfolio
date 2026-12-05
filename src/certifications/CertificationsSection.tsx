@@ -417,7 +417,7 @@ export const CertificationsSection: React.FC = () => {
           viewportMargin="-30px 0px -30px 0px"
           className="mb-10 space-y-5"
         >
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <FadeInUpItem
               as="h2"
               className="text-4xl sm:text-6xl font-light tracking-tight text-text-primary leading-[0.95] max-w-2xl"
@@ -425,7 +425,7 @@ export const CertificationsSection: React.FC = () => {
               <span className="font-display italic">Certifications</span>
             </FadeInUpItem>
 
-            <div role="group" aria-label="Certifications view" className="certifications-view inline-flex self-start lg:self-auto flex-wrap p-1 rounded-full bg-surface border border-stroke">
+            <div role="group" aria-label="Certifications view" className="certifications-view inline-flex self-start md:self-auto flex-wrap p-1 rounded-full bg-surface border border-stroke">
               {([["showcase", "Showcase"], ["gallery", "Gallery"], ["archive", "Ledger"]] as const).map(([id, label]) => (
                 <button key={id} type="button" aria-pressed={viewMode === id} onClick={() => setViewMode(id)}
                   className={"px-3 py-1.5 rounded-full text-xs cursor-pointer " + (viewMode === id ? "bg-text-primary text-bg font-medium" : "text-muted hover:text-text-primary")}>
