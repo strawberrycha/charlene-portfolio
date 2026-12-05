@@ -19,11 +19,11 @@ function icon(name) {
 }
 dialog.innerHTML = `
   <article class="resume__paper">
-    <div class="section-break" data-scroll-motion="divider" data-label="06 · RESUME" data-boundary="resume" aria-hidden="true">
+    <div class="section-break" data-scroll-motion="divider" data-label="" data-boundary="resume" aria-hidden="true">
         <div class="section-break__row">
           <div class="section-break__aura"></div>
           <div class="section-break__core"><div class="section-break__pulse"></div></div>
-          <span class="section-break__label">06 · RESUME</span>
+          <span class="section-break__label resume__boundary-spacer" hidden></span>
         </div>
       </div>
     <header class="resume__header">

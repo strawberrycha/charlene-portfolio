@@ -58,12 +58,14 @@ function prepare() {
   for (const divider of dividers) {
     divider.previous = undefined;
     divider.effects = reduced.matches ? [] : Object.entries(presets).map(([name, [from, to, duration, delay = 0, easing = eased]]) => {
-      const effect = divider.node.querySelector('.section-break__' + name).animate([from, to], { duration, delay, easing, fill: 'both' });
+      const part = divider.node.querySelector('.section-break__' + name);
+      if (!part) return null;
+      const effect = part.animate([from, to], { duration, delay, easing, fill: 'both' });
       effect.pause();
       effect.currentTime = 0;
       animations.push(effect);
       return [name, effect];
-    });
+    }).filter(Boolean);
   }
   schedule();
 }

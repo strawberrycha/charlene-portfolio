@@ -474,3 +474,6 @@
 .about-id--webgl .about-id__hanger,
 .about-id--webgl .about-id__swing { opacity: 0; pointer-events: none; }
 .about-id--webgl .about-id__flip { pointer-events: none; z-index: 4; }
+
+.resume__boundary-spacer[hidden] { display: none; }
+.section-break:not([data-boundary="resume"]) .section-break__label { margin-inline-start: auto; }
