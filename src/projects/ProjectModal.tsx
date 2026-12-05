@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   X,
   ExternalLink,
@@ -33,17 +33,34 @@ function CaseStudyEvidence({ story, stack }: { story: ProjectCaseStudy; stack: s
         </section>
       )}
       {(story.role || story.context || story.architecture || stack.length > 0) && (
-        <section className="career-case__section" aria-label="Project stats">
-          <h4>Project stats</h4>
+        <div className="career-case__section">
           <dl className="career-case__stats">
             {story.role && <div><dt>Role</dt><dd>{story.role}</dd></div>}
             {story.context && <div><dt>Context</dt><dd>{story.context}</dd></div>}
             {story.architecture && <div><dt>Architecture</dt><dd>{story.architecture}</dd></div>}
             {stack.length > 0 && <div><dt>Tech Stack</dt><dd><ul>{stack.map(tech => <li key={tech}>{tech}</li>)}</ul></dd></div>}
           </dl>
-        </section>
+        </div>
       )}
     </>
+  );
+}
+
+function GalleryImage({ image, sizes, neighbor = false }: { image: ProjectSlide["desktop"]; sizes: string; neighbor?: boolean }) {
+  return (
+    <img
+      src={image.src}
+      srcSet={image.preview && image.width && image.previewWidth
+        ? [image.preview + " " + image.previewWidth + "w", image.src + " " + image.width + "w"].join(", ")
+        : undefined}
+      sizes={sizes}
+      width={image.width}
+      height={image.height}
+      alt={neighbor ? "" : image.alt}
+      data-neighbor={neighbor || undefined}
+      decoding="async"
+      draggable={false}
+    />
   );
 }
 
@@ -66,7 +83,8 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     return () => media.removeEventListener("change", update);
   }, []);
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [fitContain, setFitContain] = useState<boolean>(false);
+  const [mobileSelected, setMobileSelected] = useState(false);
+  const reducedMotion = useReducedMotion();
   const [shareCopied, setShareCopied] = useState(false);
   const [shareError, setShareError] = useState(false);
   const shareTimerRef = useRef<number | null>(null);
@@ -84,20 +102,21 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     }));
   }, [project]);
 
-  const goPrevSlide = useCallback(() => {
-    if (slides.length <= 1) return;
-    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  }, [slides.length]);
-
-  const goNextSlide = useCallback(() => {
-    if (slides.length <= 1) return;
-    setActiveIndex((prev) => (prev + 1) % slides.length);
-  }, [slides.length]);
+  const mobileIndices = React.useMemo(() => slides.flatMap((slide, index) => slide.mobile ? [index] : []), [slides]);
+  const showMobile = mobileIndices.length > 0 && (isPhone || mobileSelected);
+  const currentIndex = showMobile && !mobileIndices.includes(activeIndex) ? mobileIndices[0] : activeIndex;
+  const currentPosition = showMobile ? mobileIndices.indexOf(currentIndex) : currentIndex;
+  const visibleCount = showMobile ? mobileIndices.length : slides.length;
+  const moveSlide = useCallback((offset: number) => {
+    if (visibleCount <= 1) return;
+    const position = (currentPosition + offset + visibleCount) % visibleCount;
+    setActiveIndex(showMobile ? mobileIndices[position] : position);
+  }, [currentPosition, mobileIndices, showMobile, visibleCount]);
 
   useEffect(() => {
     if (project) {
       setActiveIndex(0);
-      setFitContain(true);
+      setMobileSelected(false);
       setShareCopied(false);
       setShareError(false);
     }
@@ -112,13 +131,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
-      } else if (slides.length > 1) {
+      } else if (visibleCount > 1) {
         if (e.key === 'ArrowRight') {
           e.preventDefault();
-          goNextSlide();
+          moveSlide(1);
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
-          goPrevSlide();
+          moveSlide(-1);
         }
       }
     };
@@ -126,7 +145,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       window.addEventListener('keydown', handleKeyDown);
     }
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [project, onClose, slides.length, goNextSlide, goPrevSlide]);
+  }, [project, onClose, visibleCount, moveSlide]);
 
   if (!project) return null;
 
@@ -154,8 +173,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   };
 
 
-  const activeSlide = slides[activeIndex];
-  const image = (isPhone && activeSlide?.mobile) || activeSlide?.desktop;
+  const activeSlide = slides[currentIndex];
   const formatIndex = (index: number) => String(index).padStart(2, "0");
 
   const directProjectUrl = story
@@ -259,14 +277,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 {story?.subtitle && <p className="career-case__subtitle">{story.subtitle}</p>}
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="career-case__header-actions">
                 {/* Share Direct Project URL Button */}
                 <button
                   type="button"
                   onClick={handleShareProject}
                   aria-label={`Share direct link to ${project.name}`}
                   title={story ? 'Share a direct link to this project' : 'Copy direct link to this project'}
-                  className={`h-11 px-3.5 rounded-full border inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+                  className={`career-case__share h-11 px-3.5 rounded-full border inline-flex items-center gap-1.5 text-xs font-medium transition-colors cursor-pointer shrink-0 ${
                     shareCopied
                       ? 'border-accent bg-accent/15 text-accent'
                       : 'border-stroke bg-bg text-muted hover:text-text-primary hover:border-accent'
@@ -297,79 +315,98 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             </div>
 
             {shareError && <p role="status" className="career-case__share-error">⚠ Couldn’t copy the link. Try sharing again.</p>}
-            {activeSlide && image && (
+            {activeSlide && (
               <section className="career-case__gallery" aria-roledescription="carousel" aria-label="Project gallery">
                 <div className="career-case__controls">
                   <p className="career-case__caption" aria-live="polite">
-                    <span>{formatIndex(activeIndex + 1)} / {formatIndex(slides.length)}</span>
+                    <span>{formatIndex(currentIndex + 1)} / {formatIndex(slides.length)}</span>
                     <strong>{activeSlide.label}</strong>
                   </p>
-                  {slides.length > 1 && (
-                    <div className="career-case__navigation">
-                      <button type="button" aria-label="Previous screenshot" onClick={goPrevSlide}><ChevronLeft size={16} aria-hidden="true" /></button>
-                      <button type="button" aria-label="Next screenshot" onClick={goNextSlide}><ChevronRight size={16} aria-hidden="true" /></button>
+                  {!isPhone && (
+                    <div className="career-case__view" role="group" aria-label="Screenshot device">
+                      <button type="button" aria-pressed={!showMobile} onClick={() => { setActiveIndex(currentIndex); setMobileSelected(false); }}>Desktop</button>
+                      <span title={mobileIndices.length ? undefined : "No mobile screenshots available"}>
+                        <button
+                          type="button"
+                          aria-pressed={showMobile}
+                          aria-label={mobileIndices.length ? undefined : "Mobile (no screenshots available)"}
+                          disabled={!mobileIndices.length}
+                          onClick={() => { setActiveIndex(currentIndex); setMobileSelected(true); }}
+                        >Mobile</button>
+                      </span>
                     </div>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => setFitContain(previous => !previous)}
-                    aria-label={fitContain ? "Fill frame" : "Fit full image"}
-                  >{fitContain ? "Fill" : "Fit"}</button>
+                  {visibleCount > 1 && (
+                    <div className="career-case__navigation">
+                      <button type="button" aria-label="Previous screenshot" onClick={() => moveSlide(-1)}><ChevronLeft size={16} aria-hidden="true" /></button>
+                      <button type="button" aria-label="Next screenshot" onClick={() => moveSlide(1)}><ChevronRight size={16} aria-hidden="true" /></button>
+                    </div>
+                  )}
                 </div>
-                <div
-                  className="project-gallery"
-                  data-slide-type={activeSlide.type}
-                  data-portrait={isPhone && activeSlide.mobile ? true : undefined}
-                  onPointerDown={event => {
-                    if (!event.isPrimary || event.button !== 0) return;
-                    pointerStartXRef.current = event.clientX;
-                    event.currentTarget.setPointerCapture(event.pointerId);
-                  }}
-                  onPointerUp={event => {
-                    const start = pointerStartXRef.current;
-                    pointerStartXRef.current = null;
-                    if (start === null || !event.isPrimary) return;
-                    const distance = event.clientX - start;
-                    if (distance < -44) goNextSlide();
-                    if (distance > 44) goPrevSlide();
-                  }}
-                  onPointerCancel={() => { pointerStartXRef.current = null; }}
-                  onLostPointerCapture={() => { pointerStartXRef.current = null; }}
-                >
-                  <img
-                    key={image.src}
-                    src={image.src}
-                    srcSet={image.preview && image.width && image.previewWidth
-                      ? [image.preview + " " + image.previewWidth + "w", image.src + " " + image.width + "w"].join(", ")
-                      : undefined}
-                    sizes={isPhone && activeSlide.mobile ? "(max-width: 430px) 70vw, 300px" : "(max-width: 980px) calc(100vw - 80px), 870px"}
-                    width={image.width}
-                    height={image.height}
-                    alt={image.alt}
-                    decoding="async"
-                    draggable={false}
-                    className={fitContain ? "object-contain" : "object-cover"}
-                  />
+                <div className="career-case__viewer" data-has-thumbnails={visibleCount > 1 || undefined} data-phone-stage={isPhone && showMobile || undefined}>
+                  <AnimatePresence initial={false} mode="wait">
+                    <motion.div
+                      key={showMobile ? "mobile" : "desktop"}
+                      className="career-case__viewer-layout"
+                      data-mode={showMobile ? "mobile" : "desktop"}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0, pointerEvents: "none" }}
+                      transition={{ duration: reducedMotion ? 0 : 0.22, ease: "easeOut" }}
+                    >
+                      <div
+                        className="project-gallery"
+                        data-slide-type={activeSlide.type}
+                        onPointerDown={event => {
+                          if (!event.isPrimary || event.button !== 0) return;
+                          pointerStartXRef.current = event.clientX;
+                          if (event.pointerType === "mouse") event.currentTarget.setPointerCapture(event.pointerId);
+                        }}
+                        onPointerUp={event => {
+                          const start = pointerStartXRef.current;
+                          pointerStartXRef.current = null;
+                          if (start === null || !event.isPrimary) return;
+                          const distance = event.clientX - start;
+                          if (distance < -44) moveSlide(1);
+                          if (distance > 44) moveSlide(-1);
+                        }}
+                        onPointerCancel={() => { pointerStartXRef.current = null; }}
+                        onLostPointerCapture={event => { if (event.target === event.currentTarget) pointerStartXRef.current = null; }}
+                      >
+                        {showMobile ? (
+                          <div className="career-case__phones">
+                            {[-1, 0, 1].map(offset => {
+                              if (offset !== 0 && visibleCount < 3) return null;
+                              const index = mobileIndices[(currentPosition + offset + visibleCount) % visibleCount];
+                              const image = slides[index].mobile!;
+                              return <GalleryImage key={offset} image={image} sizes={offset === 0 ? "220px" : "150px"} neighbor={offset !== 0} />;
+                            })}
+                          </div>
+                        ) : <GalleryImage image={activeSlide.desktop} sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 960px) 74vw, 730px" />}
+                      </div>
+                      {visibleCount > 1 && (
+                        <div className="career-case__thumbnails" role="group" aria-label="Project screenshot thumbnails">
+                          {slides.map((slide, index) => {
+                            const thumbnail = showMobile ? slide.mobile : slide.desktop;
+                            if (!thumbnail) return null;
+                            return (
+                              <button
+                                key={slide.desktop.src}
+                                type="button"
+                                aria-label={"Select screenshot " + (index + 1) + " of " + slides.length + ": " + slide.label}
+                                aria-pressed={currentIndex === index}
+                                onClick={() => setActiveIndex(index)}
+                              >
+                                <img src={thumbnail.preview || thumbnail.src} alt="" loading="lazy" decoding="async" />
+                                <span>{formatIndex(index + 1)}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
-                {slides.length > 1 && (
-                  <div className="career-case__thumbnails" role="group" aria-label="Project screenshot thumbnails">
-                    {slides.map((slide, index) => {
-                      const thumbnail = (isPhone && slide.mobile) || slide.desktop;
-                      return (
-                        <button
-                          key={slide.desktop.src}
-                          type="button"
-                          aria-label={"Select screenshot " + (index + 1) + " of " + slides.length + ": " + slide.label}
-                          aria-pressed={activeIndex === index}
-                          onClick={() => setActiveIndex(index)}
-                        >
-                          <img src={thumbnail.preview || thumbnail.src} alt="" loading="lazy" decoding="async" />
-                          <span>{formatIndex(index + 1)}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
               </section>
             )}
 
