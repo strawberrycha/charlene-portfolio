@@ -420,7 +420,7 @@ export const CertificationsSection: React.FC = () => {
           <FadeInUpItem className="flex items-center gap-3">
             <span className="w-8 h-px bg-stroke" />
             <span className="text-xs text-muted uppercase tracking-[0.3em]">
-              05 / Credentials
+              {document.getElementById("gallery") ? "05" : "04"} / Credentials
             </span>
           </FadeInUpItem>
 
