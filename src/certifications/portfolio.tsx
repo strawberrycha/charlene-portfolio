@@ -3,16 +3,17 @@ import { createRoot } from 'react-dom/client';
 import { MotionConfig } from 'framer-motion';
 import { CertificationsSection } from './CertificationsSection';
 import { CustomCursor } from '../tech/CustomCursor';
+import showcaseStyles from "./showcase.css?inline";
 import styles from '../tech/portfolio.css?inline';
 
-const host = document.querySelector<HTMLElement>('#credentials-port');
+const host = document.querySelector<HTMLElement>('#certifications-port');
 if (host) {
   const shadow = host.attachShadow({ mode: 'open' });
   const css = document.createElement('style');
-  css.textContent = styles;
+  css.textContent = styles + showcaseStyles;
   const mount = document.createElement('div');
   shadow.append(css, mount);
-  function PortfolioCredentials() {
+  function PortfolioCertifications() {
     useLayoutEffect(() => {
       host!.hidden = false;
       const fallback = host!.nextElementSibling as HTMLElement | null;
@@ -23,5 +24,5 @@ if (host) {
       <CertificationsSection />
     </MotionConfig>;
   }
-  createRoot(mount).render(<PortfolioCredentials />);
+  createRoot(mount).render(<PortfolioCertifications />);
 }

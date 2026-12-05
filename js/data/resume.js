@@ -1,10 +1,12 @@
-import { credentials } from '../../assets/data/credentials.js';
+import { certificationCatalog } from '../../assets/data/certification-catalog.js';
 import { projects } from '../../assets/data/projects.js';
 import { about } from './about.js';
 
 const college = about.education.entries[0];
 const selectedProjects = ['career-compass', 'tidyberrie', 'pawfectmatch'];
-const certificates = credentials.filter(item => item.category === 'Certifications');
+const resumeCertificateOrder = ['digital-safety', 'digital-awareness', 'excel-dashboard', 'oracle-plsql',
+  'generative-ai', 'ai-end-users', 'java-enterprise-training', 'freelancing-basics', 'spark-your-va-journey'];
+const certificates = resumeCertificateOrder.flatMap(id => certificationCatalog.filter(item => item.id === 'cert-' + id));
 
 export const resume = {
   name: 'Charlene Mae Tibor Adille',

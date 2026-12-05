@@ -122,6 +122,10 @@ redirectHighlights();
 addEventListener('hashchange', redirectHighlights);
 history.scrollRestoration = 'manual';
 document.addEventListener('loader:done', () => {
+  if (location.hash === '#certifications') {
+    document.getElementById('certifications')?.scrollIntoView({ behavior: 'instant' });
+    return;
+  }
   history.replaceState(history.state, '', location.pathname + location.search);
   scrollTo({ top: 0, left: 0, behavior: 'instant' });
   requestAnimationFrame(() => {

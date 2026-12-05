@@ -1,7 +1,10 @@
 import { certifications } from './certifications.js';
-export const credentialCategories = ["Certifications","Achievements & Honors","Leadership","Pageants"];
+export const ENABLE_OTHER_CREDENTIALS = false;
+export const certificationCategories = ENABLE_OTHER_CREDENTIALS
+  ? ["Certifications", "Achievements & Honors", "Leadership", "Pageants"]
+  : ["Certifications"];
 
-export const credentials = [
+const catalog = [
   ...certifications.map((certificate, index) => ({ ...certificate, number: index + 1 })),
   {
     "id": "1",
@@ -308,3 +311,5 @@ export const credentials = [
     "category": "Pageants"
   }
 ];
+
+export const certificationCatalog = ENABLE_OTHER_CREDENTIALS ? catalog : catalog.filter(item => item.category === "Certifications");

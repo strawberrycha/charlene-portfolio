@@ -1,5 +1,25 @@
 export const certifications = [
   {
+    "id": "cert-tesda-java-nc-iii",
+    "title": "Programming (Java) NC III",
+    "issuer": "TESDA and NRG Info-Tech Institute Inc.",
+    "issueDate": "22 January 2025",
+    "description": "Certificate of Training · Training for Work Scholarship Program (TWSP) · 360 hours",
+    "category": "Certifications",
+    "image": "./assets/certificates/tesda-java-nc-iii.webp",
+    "pdf": "./assets/certificates/tesda-java-nc-iii.pdf"
+  },
+  {
+    "id": "cert-oracle-plsql",
+    "title": "Oracle Database Programming with PL/SQL",
+    "issuer": "Koenig",
+    "issueDate": "21 April 2025",
+    "description": "Certificate of Participation",
+    "category": "Certifications",
+    "image": "./assets/certificates/oracle-plsql.webp",
+    "pdf": "./assets/certificates/oracle-plsql.pdf"
+  },
+  {
     "id": "cert-digital-safety",
     "title": "Digital Safety and Security Awareness",
     "issuer": "DICT–ITU DTC Initiative through Cisco Networking Academy",
@@ -28,16 +48,6 @@ export const certifications = [
     "category": "Certifications",
     "image": "./assets/certificates/excel-dashboard.webp",
     "pdf": "./assets/certificates/excel-dashboard.pdf"
-  },
-  {
-    "id": "cert-oracle-plsql",
-    "title": "Oracle Database Programming with PL/SQL",
-    "issuer": "Koenig",
-    "issueDate": "21 April 2025",
-    "description": "Certificate of Participation",
-    "category": "Certifications",
-    "image": "./assets/certificates/oracle-plsql.webp",
-    "pdf": "./assets/certificates/oracle-plsql.pdf"
   },
   {
     "id": "cert-generative-ai",

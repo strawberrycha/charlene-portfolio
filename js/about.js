@@ -1,4 +1,4 @@
-import { credentials } from '../assets/data/credentials.js';
+import { certificationCatalog } from '../assets/data/certification-catalog.js';
 import { projects } from '../assets/data/projects.js';
 
 import { technologies } from '../assets/data/tech-stack.js';
@@ -8,8 +8,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const cards = section.querySelectorAll('.about-stat');
 const projectCount = section.querySelector('a[href="#projects"]').closest('.about-stat').querySelector('[data-count]');
 projectCount.dataset.count = projectCount.textContent = String(projects.length);
-const certificationCount = section.querySelector('a[href="#credentials"]').closest('.about-stat').querySelector('[data-count]');
-certificationCount.dataset.count = certificationCount.textContent = String(credentials.filter(item => item.category === "Certifications").length).padStart(2, "0");
+const certificationCount = section.querySelector('a[href="#certifications"]').closest('.about-stat').querySelector('[data-count]');
+certificationCount.dataset.count = certificationCount.textContent = String(certificationCatalog.filter(item => item.category === "Certifications").length).padStart(2, "0");
 
 const statsObserver = new IntersectionObserver(entries => {
   for (const { target, isIntersecting } of entries) {

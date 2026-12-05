@@ -5,7 +5,7 @@ const escape = text => String(text).replaceAll('&', '&amp;').replaceAll('<', '&l
 const number = value => String(value).padStart(2, '0');
 const index = new URL('../index.html', import.meta.url);
 const sections = [];
-const statTargets = ['#education', '#tech-stack', '#projects', '#credentials'];
+const statTargets = ['#education', '#tech-stack', '#projects', '#certifications'];
 const block = (index, body) => {
   const [title, description] = about.blocks[index - 1];
   return `

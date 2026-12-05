@@ -1,4 +1,4 @@
-export const credentials = [
+export const legacyCertifications = [
   { title: 'Mastering Excel Dashboard', issuer: 'Koenig' },
   { title: 'Digital Literacy', issuer: 'Cisco Networking Academy' },
   { title: 'Digital Awareness', issuer: 'DICT-ITU DTC Initiative' },

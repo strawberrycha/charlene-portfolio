@@ -16,8 +16,6 @@ import {
   ChevronRight,
   ChevronUp,
   ExternalLink,
-  LayoutGrid,
-  List,
   Pause,
   Play,
   ShieldCheck,
@@ -25,12 +23,11 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import { credentials as CERTIFICATIONS, credentialCategories as CREDENTIAL_CATEGORIES } from '../../assets/data/credentials.js';
+import { certificationCatalog as CERTIFICATIONS, certificationCategories as CERTIFICATION_CATEGORIES, ENABLE_OTHER_CREDENTIALS } from "../../assets/data/certification-catalog.js";
+import { CertificateShowcase } from "./CertificateShowcase";
 import { ViewportDiv } from '../tech/ViewportMotion';
 type CertificationItem = (typeof CERTIFICATIONS)[number] & { pdf?: string; number?: number };
-const certificateCount = CERTIFICATIONS.filter(item => item.category === "Certifications").length;
-const legacyCredentialCount = Math.max(...CERTIFICATIONS.filter(item => item.category !== "Certifications").map(item => Number(item.id)));
-const credentialIndex = (item: CertificationItem) => (item.number ?? Number(item.id)) - 1;
+const certificationIndex = (item: CertificationItem) => (item.number ?? Number(item.id)) - 1;
 import {
   StaggerContainer,
   FadeInUpItem,
@@ -40,8 +37,8 @@ import {
 } from '../tech/StaggerFadeInUp';
 
 
-type CredentialCategory = string;
-const getCredentialCategory = (cert: CertificationItem) => cert.category;
+type CertificationCategory = string;
+const getCertificationCategory = (cert: CertificationItem) => cert.category;
 const getCredentialFocus = (cert: CertificationItem) => cert.category;
 const TILT_SPRING_CONFIG = { stiffness: 260, damping: 24, mass: 0.65 };
 
@@ -113,7 +110,7 @@ const TiltCertificateCard: React.FC<TiltCertificateCardProps> = ({
     }
   };
 
-  const categoryLabel = getCredentialCategory(cert);
+  const categoryLabel = getCertificationCategory(cert);
   const focusLabel = getCredentialFocus(cert);
   const staggerDelay =
     variant === 'flagship'
@@ -147,7 +144,7 @@ const TiltCertificateCard: React.FC<TiltCertificateCardProps> = ({
       <button
         ref={cardRef}
         type="button"
-        aria-label={`Inspect certificate ${globalIndex + 1} of ${cert.category === "Certifications" ? certificateCount : legacyCredentialCount}: ${cert.title}  ${cert.issuer ?? ''} ${cert.issueDate ?? ''}`}
+        aria-label={`Inspect certificate ${globalIndex + 1}: ${cert.title}  ${cert.issuer ?? ''} ${cert.issueDate ?? ''}`}
         onClick={() => onSelect(cert)}
         onKeyDown={onKeyDown}
         className={`relative w-full h-full text-left rounded-3xl bg-surface/80 hover:bg-surface border border-stroke group-hover:border-accent/60 focus-visible:border-accent transition-colors duration-300 overflow-hidden cursor-pointer ${
@@ -286,14 +283,14 @@ export const CertificationsSection: React.FC = () => {
   const categoryRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const [selectedCategory, setSelectedCategory] =
-    useState<CredentialCategory>('Certifications');
-  const [viewMode, setViewMode] = useState<'gallery' | 'archive'>('gallery');
+    useState<CertificationCategory>('Certifications');
+  const [viewMode, setViewMode] = useState<'showcase' | 'gallery' | 'archive'>('showcase');
   const [showAllInDefault, setShowAllInDefault] = useState(false);
   const [lightboxCert, setLightboxCert] = useState<CertificationItem | null>(
     null
   );
   const opener = useRef<Element | null>(null);
-  function openCredential(cert: CertificationItem) {
+  function openCertificate(cert: CertificationItem) {
     opener.current = document.activeElement?.shadowRoot?.activeElement ?? document.activeElement;
     setLightboxCert(cert);
   }
@@ -312,7 +309,7 @@ export const CertificationsSection: React.FC = () => {
 
   const filteredCertificates = useMemo(() => {
     return CERTIFICATIONS.filter(
-      (cert) => getCredentialCategory(cert) === selectedCategory
+      (cert) => getCertificationCategory(cert) === selectedCategory
     );
   }, [selectedCategory]);
 
@@ -362,14 +359,14 @@ export const CertificationsSection: React.FC = () => {
   ) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
-      const nextIdx = (idx + 1) % CREDENTIAL_CATEGORIES.length;
-      setSelectedCategory(CREDENTIAL_CATEGORIES[nextIdx]);
+      const nextIdx = (idx + 1) % CERTIFICATION_CATEGORIES.length;
+      setSelectedCategory(CERTIFICATION_CATEGORIES[nextIdx]);
       categoryRefs.current[nextIdx]?.focus();
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
       const prevIdx =
-        (idx - 1 + CREDENTIAL_CATEGORIES.length) % CREDENTIAL_CATEGORIES.length;
-      setSelectedCategory(CREDENTIAL_CATEGORIES[prevIdx]);
+        (idx - 1 + CERTIFICATION_CATEGORIES.length) % CERTIFICATION_CATEGORIES.length;
+      setSelectedCategory(CERTIFICATION_CATEGORIES[prevIdx]);
       categoryRefs.current[prevIdx]?.focus();
     }
   };
@@ -408,9 +405,9 @@ export const CertificationsSection: React.FC = () => {
 
   return (
     <section
-      id="credentials-reference"
+      id="certifications-reference"
       tabIndex={-1}
-      aria-label="Credentials"
+      aria-label="Certifications"
       className="bg-transparent py-24 md:py-36 relative overflow-x-clip focus:outline-none"
     >
       <div className="max-w-[1240px] mx-auto px-6 md:px-12 lg:px-16">
@@ -420,30 +417,26 @@ export const CertificationsSection: React.FC = () => {
           viewportMargin="-30px 0px -30px 0px"
           className="mb-10 space-y-5"
         >
-          <FadeInUpItem className="flex items-center gap-3">
-            <span className="w-8 h-px bg-stroke" />
-            <span className="text-xs text-muted uppercase tracking-[0.3em]">
-              {document.getElementById("gallery") ? "05" : "04"} / Credentials
-            </span>
-          </FadeInUpItem>
-
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <FadeInUpItem
               as="h2"
               className="text-4xl sm:text-6xl font-light tracking-tight text-text-primary leading-[0.95] max-w-2xl"
             >
-              Certificates &amp; <span className="font-display italic">achievements</span>
+              <span className="font-display italic">Certifications</span>
             </FadeInUpItem>
 
-            <FadeInUpItem
-              as="p"
-              className="text-sm text-muted max-w-md leading-relaxed"
-            >
-              Certifications, academic honors, leadership roles, and pageant milestones.
-            </FadeInUpItem>
+            <div role="group" aria-label="Certifications view" className="certifications-view inline-flex self-start lg:self-auto flex-wrap p-1 rounded-full bg-surface border border-stroke">
+              {([["showcase", "Showcase"], ["gallery", "Gallery"], ["archive", "Ledger"]] as const).map(([id, label]) => (
+                <button key={id} type="button" aria-pressed={viewMode === id} onClick={() => setViewMode(id)}
+                  className={"px-3 py-1.5 rounded-full text-xs cursor-pointer " + (viewMode === id ? "bg-text-primary text-bg font-medium" : "text-muted hover:text-text-primary")}>
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          {/* Clean Unboxed Issuer Provenance Line */}
+          <p className="text-sm text-muted">Browse certificates from courses, training programs, and workshops.</p>
+          {/* Issuing authorities */}
           <FadeInUpItem className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted">
             <span className="font-mono text-accent inline-flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" />
@@ -462,8 +455,7 @@ export const CertificationsSection: React.FC = () => {
           </FadeInUpItem>
         </StaggerContainer>
 
-        {/* Interactive Filter Controls + Gallery / Archive View Switch */}
-        <ViewportDiv
+        {ENABLE_OTHER_CREDENTIALS && <ViewportDiv
           initial={{ opacity: 0, y: 18, filter: 'blur(5px)' }}
           whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           viewport={{ once: false, amount: 'some', margin: '-20px 0px -20px 0px' }}
@@ -476,11 +468,11 @@ export const CertificationsSection: React.FC = () => {
             aria-label="Filter certificates by discipline"
             className="flex min-w-0 max-w-full items-center gap-2 overflow-x-auto sm:flex-wrap"
           >
-            {CREDENTIAL_CATEGORIES.map((category, idx) => {
+            {CERTIFICATION_CATEGORIES.map((category, idx) => {
               const isActive = selectedCategory === category;
               const count =
                 CERTIFICATIONS.filter(
-                      (c) => getCredentialCategory(c) === category
+                      (c) => getCertificationCategory(c) === category
                     ).length;
 
               return (
@@ -518,43 +510,14 @@ export const CertificationsSection: React.FC = () => {
               {String(displayedCertificates.length).padStart(2, '0')} shown
             </span>
 
-            <div
-              role="group"
-              aria-label="Toggle credentials display mode"
-              className="inline-flex items-center p-1 rounded-full bg-surface border border-stroke"
-            >
-              <button
-                type="button"
-                aria-pressed={viewMode === 'gallery'}
-                onClick={() => setViewMode('gallery')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  viewMode === 'gallery'
-                    ? 'bg-text-primary text-bg font-medium'
-                    : 'text-muted hover:text-text-primary'
-                }`}
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-                <span>Gallery</span>
-              </button>
-              <button
-                type="button"
-                aria-pressed={viewMode === 'archive'}
-                onClick={() => setViewMode('archive')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  viewMode === 'archive'
-                    ? 'bg-text-primary text-bg font-medium'
-                    : 'text-muted hover:text-text-primary'
-                }`}
-              >
-                <List className="w-3.5 h-3.5" />
-                <span>Ledger</span>
-              </button>
-            </div>
-          </div>
-        </ViewportDiv>
 
-        {/* Credentials Showcase: Editorial Bento Gallery OR Crisp Verification Ledger */}
-        {viewMode === 'gallery' ? (
+          </div>
+        </ViewportDiv>}
+
+        <p className="mb-4 text-xs font-mono text-muted" aria-live="polite">{String(displayedCertificates.length).padStart(2, "0")} shown</p>
+        {viewMode === "showcase" ? (
+          <CertificateShowcase items={displayedCertificates} onInspect={openCertificate} />
+        ) : viewMode === 'gallery' ? (
           <>
             <div
               role="list"
@@ -562,7 +525,7 @@ export const CertificationsSection: React.FC = () => {
               className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-10"
             >
               {flagshipItems.map((cert, idx) => {
-                const globalIndex = credentialIndex(cert);
+                const globalIndex = certificationIndex(cert);
                 return (
                   <TiltCertificateCard
                     key={cert.id}
@@ -572,7 +535,7 @@ export const CertificationsSection: React.FC = () => {
                     variant="flagship"
                     isFailed={Boolean(failedImages[cert.id])}
                     onImageError={markImageFailed}
-                    onSelect={openCredential}
+                    onSelect={openCertificate}
                     cardRef={(el) => {
                       certCardRefs.current[idx] = el;
                     }}
@@ -596,7 +559,7 @@ export const CertificationsSection: React.FC = () => {
 
               {gridItems.map((cert, subIdx) => {
                 const idx = flagshipItems.length + subIdx;
-                const globalIndex = credentialIndex(cert);
+                const globalIndex = certificationIndex(cert);
                 return (
                   <TiltCertificateCard
                     key={cert.id}
@@ -606,7 +569,7 @@ export const CertificationsSection: React.FC = () => {
                     variant="standard"
                     isFailed={Boolean(failedImages[cert.id])}
                     onImageError={markImageFailed}
-                    onSelect={openCredential}
+                    onSelect={openCertificate}
                     cardRef={(el) => {
                       certCardRefs.current[idx] = el;
                     }}
@@ -650,7 +613,7 @@ export const CertificationsSection: React.FC = () => {
 
             <div role="list" className="divide-y divide-stroke/70">
               {displayedCertificates.map((cert, rowIdx) => {
-                const globalIndex = credentialIndex(cert);
+                const globalIndex = certificationIndex(cert);
                 return (
                   <ViewportDiv
                     key={cert.id}
@@ -667,7 +630,7 @@ export const CertificationsSection: React.FC = () => {
 
                     <button
                       type="button"
-                      onClick={() => openCredential(cert)}
+                      onClick={() => openCertificate(cert)}
                       className="md:col-span-4 flex items-center gap-3.5 min-w-0 text-left cursor-pointer"
                     >
                       <div className="w-14 h-10 rounded-lg bg-bg border border-stroke overflow-hidden shrink-0">
@@ -702,7 +665,7 @@ export const CertificationsSection: React.FC = () => {
                     <div className="md:col-span-3 flex items-center md:justify-end gap-2">
                       <button
                         type="button"
-                        onClick={() => openCredential(cert)}
+                        onClick={() => openCertificate(cert)}
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-bg border border-stroke hover:border-accent text-xs font-mono text-text-primary transition-colors cursor-pointer whitespace-nowrap shrink-0"
                       >
                         <span>Inspect</span>
@@ -844,7 +807,7 @@ export const CertificationsSection: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="min-w-0">
                     <div className="text-xs font-mono text-accent mb-1">
-                      {getCredentialCategory(lightboxCert)}
+                      {getCertificationCategory(lightboxCert)}
                       {lightboxCert.issueDate}
                     </div>
                     <h3 className="text-2xl sm:text-3xl font-display italic text-text-primary mb-2">
@@ -877,7 +840,7 @@ export const CertificationsSection: React.FC = () => {
                             : 'bg-bg text-muted border-stroke hover:text-text-primary hover:border-accent/60'
                         }`}
                       >
-                        {String(i + 1).padStart(2, '0')}
+                        {String(item.number ?? i + 1).padStart(2, '0')}
                       </button>
                     );
                   })}

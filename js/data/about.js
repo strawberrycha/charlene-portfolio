@@ -1,5 +1,5 @@
 import { technologies } from '../../assets/data/tech-stack.js';
-import { credentials } from './credentials.js';
+import { certificationCatalog } from '../../assets/data/certification-catalog.js';
 
 export const about = {
   intro: [
@@ -104,6 +104,6 @@ export const about = {
     { value: '4th Yr', title: 'BSIT Student', subtitle: 'Bicol University Polangui, graduating July 2027.' },
     { value: technologies.length, title: 'Technologies', subtitle: 'Languages and tools I work with.' },
     { value: 10, title: 'Projects & Contributions', subtitle: 'Including Career Compass, our capstone.' },
-    { value: credentials.length, title: 'Certifications', subtitle: 'Data, Java, digital literacy and freelancing courses.' }
+    { value: certificationCatalog.filter(item => item.category === "Certifications").length, title: 'Certifications', subtitle: 'Data, Java, digital literacy and freelancing courses.' }
   ]
 };
