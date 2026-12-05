@@ -7,15 +7,26 @@ for (const link of document.querySelectorAll('[data-profile="instagram"]')) {
   if (site.instagram) link.href = site.instagram;
 }
 const toast = playground.querySelector('.connect__toast');
+const toastStatus = toast.querySelector('[role=status]');
+const mailFallback = toast.querySelector('a');
+const gmail = playground.querySelector('[data-sticker=gmail]');
+const subject = 'Hello from your portfolio';
+const mailto = 'mailto:' + site.email + '?subject=' + encodeURIComponent(subject);
+const compose = new URL('https://mail.google.com/mail/');
+compose.search = new URLSearchParams({ view: 'cm', fs: '1', to: site.email, su: subject });
+gmail.href = mailFallback.href = mailto;
 const narrow = matchMedia('(max-width: 639px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const touchInput = matchMedia('(pointer: coarse)');
+let gmailPressWasTouch = false;
+gmail.addEventListener('pointerdown', event => { gmailPressWasTouch = event.pointerType === 'touch'; });
+gmail.addEventListener('keydown', () => { gmailPressWasTouch = false; });
 const positions = {
   github: [18, 22, 23, 14, -7], gmail: [46, 18, 75, 14, 5],
   facebook: [76, 23, 22, 64, 9], linkedin: [20, 68, 77, 35, -6],
   instagram: [76, 74, 73, 85, -5], phone: [47, 84, 25, 86, 8],
   berry: [33, 44, 21, 34, -11], heart: [64, 42, 49, 31, 10],
-  plane: [49, 57, 53, 54, -8], smile: [88, 49, 80, 62, 12],
+  plane: [31, 68, 25, 48, -8], 'say-hi': [50, 49, 52, 53, -4], smile: [88, 49, 80, 62, 12],
 };
 
 const states = new Map([...playground.querySelectorAll('[data-sticker]')].map(node => {
@@ -26,10 +37,12 @@ const states = new Map([...playground.querySelectorAll('[data-sticker]')].map(no
 let gesture, toastTimer, width = 0, height = 0;
 let frame, layer = 1, previousTime;
 
-function showToast(message) {
+function showToast(message, email = false) {
   clearTimeout(toastTimer);
-  toast.textContent = message;
-  toastTimer = setTimeout(() => { toast.textContent = ''; }, 1800);
+  toast.hidden = false;
+  toastStatus.textContent = message;
+  mailFallback.hidden = !email;
+  if (!email) toastTimer = setTimeout(() => { toast.hidden = true; }, 1800);
 }
 
 function place(state, x, y, bounce = false) {
@@ -86,6 +99,7 @@ function start(node, x, y, touch) {
 }
 
 function grab(current) {
+  playground.dataset.interacted = '';
   current.grabbed = true;
   current.state.node.dataset.grabbed = '';
   current.state.node.style.zIndex = ++layer;
@@ -166,14 +180,88 @@ playground.addEventListener('click', event => {
 playground.addEventListener('click', async event => {
   const node = event.target.closest('[data-sticker]');
   if (!node) return;
+  playground.dataset.interacted = '';
   const id = node.dataset.sticker;
-  if (id === 'phone' && !touchInput.matches && !narrow.matches) {
+  if (id === 'gmail' && !touchInput.matches && !gmailPressWasTouch) {
+    event.preventDefault();
+    try { window.open(compose.href, '_blank', 'noopener,noreferrer'); } catch { /* The mail-app link remains available. */ }
+    let copied = false;
+    try { copied = await writeContact(site.email); } catch { /* Announce the failure below. */ }
+    showToast(copied ? 'Email copied' : 'Could not copy the email address.', true);
+  } else if (id === 'phone' && !touchInput.matches && !narrow.matches) {
     event.preventDefault();
     showToast(await writeContact(site.phone.display) ? 'Copied' : 'Could not copy the phone number.');
   } else if (id === 'linkedin') {
     if (site.linkedIn) location.href = site.linkedIn;
     else showToast('LinkedIn link coming soon.');
-  } else if (node.matches('.sticker--seal:not([data-action])') && !reduced.matches) {
-    node.querySelector('.sticker__pixel').animate([{ rotate: '0deg' }, { rotate: '12deg' }, { rotate: '0deg' }], { duration: 300 });
   }
+});
+
+const section = playground.closest('.connect');
+const canvas = section.querySelector('.connect__ambient');
+const context = canvas.getContext('2d');
+const particles = Array.from({ length: 52 }, (_, index) => ({
+  x: Math.random(), y: Math.random(), phase: Math.random() * Math.PI * 2,
+  size: 1 + Math.random() * 2, heart: index % 12 === 0,
+}));
+const heartPixels = ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'];
+let ambientFrame, inView = false, particleColor;
+
+function paintAmbient(time = 0) {
+  if (!context) return;
+  const { width, height } = canvas;
+  context.clearRect(0, 0, width, height);
+  context.fillStyle = particleColor;
+  for (const particle of particles.slice(0, narrow.matches ? 25 : particles.length)) {
+    const phase = time / 3300 + particle.phase;
+    const x = particle.x * width + Math.sin(phase) * 9;
+    const y = particle.y * height + Math.cos(phase) * 12;
+    context.globalAlpha = .17 + .16 * (1 + Math.sin(phase)) / 2;
+    if (particle.heart) {
+      heartPixels.forEach((row, dy) => [...row].forEach((bit, dx) => {
+        if (bit === '1') context.fillRect(Math.round(x) + dx * 2, Math.round(y) + dy * 2, 2, 2);
+      }));
+    } else {
+      context.beginPath();
+      context.arc(x, y, particle.size * 1.8, 0, Math.PI * 2);
+      context.fill();
+    }
+  }
+  context.globalAlpha = 1;
+}
+
+function animateAmbient(time) {
+  paintAmbient(time);
+  ambientFrame = requestAnimationFrame(animateAmbient);
+}
+
+function syncAmbient() {
+  cancelAnimationFrame(ambientFrame);
+  particleColor = getComputedStyle(section).getPropertyValue('--accent-text').trim();
+  canvas.width = section.clientWidth;
+  canvas.height = section.clientHeight;
+  paintAmbient();
+  if (inView && !reduced.matches && !document.hidden && context) ambientFrame = requestAnimationFrame(animateAmbient);
+}
+
+new ResizeObserver(syncAmbient).observe(section);
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  section.toggleAttribute('data-connect-visible', inView);
+  syncAmbient();
+}).observe(section);
+new MutationObserver(syncAmbient).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+reduced.addEventListener('change', syncAmbient);
+document.addEventListener('visibilitychange', syncAmbient);
+
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+playground.addEventListener('pointermove', event => {
+  if (!finePointer.matches || reduced.matches || gesture || event.pointerType === 'touch') return;
+  const bounds = playground.getBoundingClientRect();
+  playground.style.setProperty('--tilt-y', ((event.clientX - bounds.left) / bounds.width - .5) * 2 + 'deg');
+  playground.style.setProperty('--tilt-x', (.5 - (event.clientY - bounds.top) / bounds.height) * 2 + 'deg');
+});
+playground.addEventListener('pointerleave', () => {
+  playground.style.removeProperty('--tilt-x');
+  playground.style.removeProperty('--tilt-y');
 });

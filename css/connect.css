@@ -36,3 +36,30 @@
 }
 
 .sticker[hidden], .sticker-pill[hidden] { display: none; }
+
+.connect { position: relative; isolation: isolate; overflow: clip; }
+.connect__ambient { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.connect__tip { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 24px auto 0; color: var(--muted); font: .75rem/1.5 var(--font-mono); }
+.connect__tip span:nth-child(2) { display: none; }
+.connect__tip svg { flex: none; width: 28px; color: var(--accent-text); transform: rotate(35deg); }
+.connect__tip + .connect__playground { margin-top: 10px; }
+.sticker--highlight { z-index: 2; }
+.sticker--highlight .sticker__face { background: var(--sticker-pink); font-size: clamp(1rem, 3vw, 1.4rem); }
+.sticker--highlight::before { content: ""; position: absolute; inset: -4px; border: 2px solid var(--sticker-pink); border-radius: 50%; opacity: 0; pointer-events: none; }
+.connect__toast { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2px 12px; min-width: min(90%, 16rem); pointer-events: auto; }
+.connect__toast[hidden], .connect__toast a[hidden] { display: none; }
+.connect__toast a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sticker-ink); text-decoration: underline; }
+@media (pointer: coarse), (hover: none) {
+  .connect__tip span:first-child { display: none; }
+  .connect__tip span:nth-child(2) { display: inline; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .connect[data-connect-visible] .connect__tip { animation: connect-tip 3.4s ease-in-out infinite; }
+  .connect[data-connect-visible] .connect__playground:not([data-interacted]) .sticker--highlight::before { animation: connect-pulse 5s ease-out infinite; }
+  .connect:not([data-connect-visible]) .sticker:not([data-grabbed]) .sticker__face { animation-play-state: paused; }
+  @keyframes connect-tip { 50% { translate: 0 -3px; } }
+  @keyframes connect-pulse { 0%, 70% { opacity: 0; scale: 1; } 74% { opacity: .7; } 94%, 100% { opacity: 0; scale: 1.27; } }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sticker:not([data-grabbed]) { transform: perspective(450px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 160ms ease-out; }
+}
