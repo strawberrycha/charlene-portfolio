@@ -199,3 +199,9 @@
   - [x] Complete the Career Compass case study with public-screen captures, source-based diagrams, and verified Tech Stack proof.
 
 Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visual rhythm.
+
+## Footer, contact, and credentials
+
+- [x] Hide Gallery behind one flag, renumber Credentials, and remove the duplicate Projects and Credentials boundary headings.
+- [x] Replace placeholder Certifications with screened certificate previews and PDFs.
+- [x] Add the Peel & Send footer and contact form with server validation and an email-draft fallback.

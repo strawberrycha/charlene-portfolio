@@ -691,23 +691,3 @@ html[data-theme="light"] .loader__logo-ghost { opacity: .30; }
 @media (prefers-reduced-motion: reduce) {
   html[data-theme="light"] .loader__logo-ghost { opacity: 0; }
 }
-
-.contact-dialog {
-  inline-size: min(calc(100% - var(--space-32)), 29rem);
-  max-block-size: calc(100dvh - var(--space-32));
-  padding: var(--space-24);
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--stroke-strong);
-  border-radius: var(--space-24);
-  box-shadow: 0 12px 36px var(--shadow-color);
-}
-.contact-dialog::backdrop { background: color-mix(in srgb, var(--on-accent) 72%, transparent); }
-html:has(.contact-dialog[open]) { overflow: hidden; }
-.contact-dialog__heading { display: flex; justify-content: space-between; align-items: center; gap: var(--space-16); }
-.contact-dialog h2 { margin: 0; font: 400 2.75rem/1 var(--font-display); }
-.contact-dialog__methods { display: grid; gap: var(--space-8); list-style: none; padding: 0; margin: var(--space-16) 0 0; }
-.contact-dialog__methods li { display: grid; gap: var(--space-4); }
-.contact-dialog__methods span { color: var(--muted); }
-.contact-dialog__methods a { color: var(--accent-text); min-block-size: 44px; display: grid; align-content: center; overflow-wrap: anywhere; }
-.contact-dialog [data-contact-close] { min-block-size: 44px; }

@@ -19,7 +19,7 @@ if (host) {
   function Projects() {
     const [selected, select] = useState<ProjectItem | null>(null);
     const opener = useRef<Element | null>(null);
-    const inquiryPending = useRef(false);
+    const inquiryPending = useRef<string | null>(null);
     const openProject = (item: ProjectItem) => {
       opener.current = document.activeElement?.shadowRoot?.activeElement ?? document.activeElement;
       select(item);
@@ -53,8 +53,9 @@ if (host) {
     useEffect(() => {
       if (!selected) {
         if (inquiryPending.current) {
-          inquiryPending.current = false;
-          window.dispatchEvent(new CustomEvent('portfolio:contact', { detail: opener.current }));
+          const project = inquiryPending.current;
+          inquiryPending.current = null;
+          window.dispatchEvent(new CustomEvent("portfolio:contact", { detail: { opener: opener.current, project } }));
         }
         return;
       }
@@ -70,7 +71,7 @@ if (host) {
       <CustomCursor host={host!} />
       <ProjectsSection onSelectProject={openProject} />
       <ProjectModal project={selected} onClose={() => select(null)} onInquire={() => {
-        inquiryPending.current = true;
+        inquiryPending.current = selected?.name ?? null;
         select(null);
       }} />
     </MotionConfig>;

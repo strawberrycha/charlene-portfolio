@@ -1,5 +1,9 @@
 :root,
 html[data-theme="light"] {
+  --postcard-accent: #FF5C93;
+  --postcard-soft: #FFB3CB;
+  --postcard-card: color-mix(in srgb, var(--surface) 82%, var(--postcard-soft));
+  --postcard-grid: color-mix(in srgb, var(--postcard-accent) 13%, transparent);
   --project-frame-bar: #21262c;
   --project-frame-edge: #505960;
   --project-frame-ink: #dce3e7;
@@ -80,6 +84,7 @@ html[data-theme="light"] {
 }
 
 html[data-theme="dark"] {
+  --postcard-card: #201D20;
   color-scheme: dark;
   --surface-2: var(--nav-active);
   --stroke-strong: var(--muted);
