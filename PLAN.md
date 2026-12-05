@@ -183,7 +183,7 @@
   - [x] Set highlight totals, add the seven credentials, and replace elementary placeholders.
   - [ ] Confirm the final titles of the two Soar High courses.
 - [x] Phase 6 — Gallery
-- [x] Phase 7 — Credentials
+- [x] Phase 7 — Certifications
 - [x] Phase 8 — Resume
 - [x] Phase 9 — QA + polish + deploy
   - [x] Commit pending artwork and glyph changes, remove the superseded Hush file, and review ignored files.
@@ -212,3 +212,10 @@ Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visua
 - [x] Add the ranked Showcase and the approved redacted TESDA certificate.
 - [x] Make Featured the default project filter in all three project views.
 - [x] Replace the footer centerpiece with draggable stickers and refine the Say hi form.
+
+## Portfolio refinements
+
+- [x] Remove the duplicate boundary rules and the numbered Resume label.
+- [x] Restyle the certificate Showcase and enhance the Connect stickers.
+- [x] Update project roles and BSIT context.
+- [x] Add touch Quick Jump, remove unavailable social actions, and optimize the Home portraits.
