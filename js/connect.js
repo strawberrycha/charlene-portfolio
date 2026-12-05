@@ -244,7 +244,11 @@ function syncAmbient() {
   if (inView && !reduced.matches && !document.hidden && context) ambientFrame = requestAnimationFrame(animateAmbient);
 }
 
-new ResizeObserver(syncAmbient).observe(section);
+let ambientResize;
+new ResizeObserver(() => {
+  cancelAnimationFrame(ambientResize);
+  ambientResize = requestAnimationFrame(syncAmbient);
+}).observe(section);
 new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;
   section.toggleAttribute('data-connect-visible', inView);

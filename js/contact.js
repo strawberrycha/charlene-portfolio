@@ -10,7 +10,6 @@ const subject = form.querySelector('[data-contact-subject]');
 const count = form.querySelector('#contact-count');
 const success = dialog.querySelector('.contact-success');
 const submit = form.querySelector('[type="submit"]');
-const socialNote = dialog.querySelector('[data-contact-social-note]');
 let opener, project = '', pending;
 
 function showStatus(message, error = false) {
@@ -46,7 +45,6 @@ function openContact(trigger, projectName = '') {
   subject.hidden = !project;
   subject.textContent = project ? contactSubject(project, '') : '';
   if (project) form.querySelector('[value="Project collaboration"]').checked = true;
-  socialNote.textContent = '';
   dialog.showModal();
   dialog.scrollTop = 0;
   close.focus({ preventScroll: true });

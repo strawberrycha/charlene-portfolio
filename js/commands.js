@@ -81,7 +81,7 @@ function render() {
 }
 
 export function openCommandPalette(trigger = document.activeElement, fromDrawer = false) {
-  if (phoneHome.matches || (!finePointer.matches && !fromDrawer) || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
+  if ((!fromDrawer && (phoneHome.matches || !finePointer.matches)) || document.querySelector('dialog[open]') || document.documentElement.dataset.loader) return;
   returnFocus = trigger;
   destination = undefined;
   search.value = '';
@@ -167,7 +167,6 @@ document.addEventListener('keydown', event => {
 
 const linkedIn = document.querySelector('[data-linkedin]');
 linkedIn.closest('li').hidden = !site.linkedIn;
-linkedIn.nextElementSibling?.setAttribute('aria-hidden', 'true');
 if (!site.linkedIn) linkedIn.closest('li').nextElementSibling.hidden = true;
 linkedIn.addEventListener('click', () => {
   if (site.linkedIn) window.open(site.linkedIn, '_blank', 'noopener,noreferrer');

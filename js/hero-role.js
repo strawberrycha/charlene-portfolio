@@ -36,10 +36,15 @@ function reserveHeight() {
     height = Math.max(height, copy.offsetHeight);
   }
   copy.remove();
-  line.style.setProperty('--role-height', height + 'px');
+  const size = height + 'px';
+  if (line.style.getPropertyValue('--role-height') !== size) line.style.setProperty('--role-height', size);
 }
 document.fonts.ready.then(() => { measure(); reserveHeight(); });
-new ResizeObserver(reserveHeight).observe(line.parentElement);
+let reserveFrame;
+new ResizeObserver(() => {
+  cancelAnimationFrame(reserveFrame);
+  reserveFrame = requestAnimationFrame(reserveHeight);
+}).observe(line.parentElement);
 addEventListener('resize', measure);
 new MutationObserver(sync).observe(document.documentElement, { attributeFilter: ['data-loader'] });
 let onScreen = false;

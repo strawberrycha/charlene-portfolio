@@ -31,7 +31,6 @@ html:has(.contact-dialog[open]) { overflow: hidden; }
 .contact-form__error, .contact-form__notice[data-error] { color: var(--error); }
 .contact-form__error { font-size: .875rem; margin: 4px 0 0; }
 .contact-form__mailto { color: var(--accent-text); }
-.contact-dialog__social-note:empty { display: none; }
 .contact-success { display: grid; place-items: center; align-content: center; min-block-size: 240px; }
 .contact-success h3 { font: italic 400 2.8rem/1 var(--font-display); margin: 16px 0 0; }
 .contact-dialog [hidden], .contact-copy [hidden] { display: none !important; }

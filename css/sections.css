@@ -419,7 +419,6 @@ html[data-theme="dark"] .hero__content h1 span { background-image: var(--accent-
 .hero .hero__socials :is(a,button):hover { color: var(--text); }
 }
 .hero .hero__socials :is(a,button):focus-visible { color: var(--text); }
-.link-toast { inset: auto var(--space-16) var(--space-16) auto; }
 
 .hero__portrait { inline-size: auto; }
 .portrait__stage {

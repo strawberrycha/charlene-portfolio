@@ -124,9 +124,7 @@
 @media (max-width: 767px), (max-width: 850px) and (max-height: 450px) and (pointer: coarse) {
   .hero__motion-controls,
   [data-quick-jump-item],
-  [data-quick-jump-separator],
-  .site-drawer [data-drawer-command],
-  .command-palette { display: none !important; }
+  [data-quick-jump-separator] { display: none !important; }
   .hero__playback {
     position: fixed;
     inset-inline-end: max(12px, env(safe-area-inset-right));
