@@ -34,7 +34,11 @@ interface ProjectsSectionProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
-const CATEGORIES: ProjectCategory[] = ['All', 'Web Apps', 'Systems & Console', 'Mobile & Personal'];
+const featuredIds = ['career-compass', 'tidyberrie', 'portfolio', 'syntrack', 'pawfectmatch'];
+const featuredProjects = featuredIds.flatMap(id => PROJECTS.filter(project => project.id === id));
+const projectsFor = (category: ProjectCategory) => category === 'Featured' ? featuredProjects :
+  category === 'All' ? PROJECTS : PROJECTS.filter(project => project.category === category);
+const CATEGORIES: ProjectCategory[] = ['Featured', 'All', 'Web Apps', 'Systems & Console', 'Mobile & Personal'];
 const PROJECT_VIEWS = [
   { id: 'showcase', label: 'Showcase', Icon: PanelsTopLeft },
   { id: 'bento', label: 'Bento Grid', Icon: LayoutGrid },
@@ -310,7 +314,7 @@ const BentoProjectCard: React.FC<BentoProjectCardProps> = ({
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   onSelectProject,
 }) => {
-  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('All');
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>('Featured');
   const [viewMode, setViewMode] = useState<ProjectView>(readProjectView);
   const reducedMotion = useReducedMotion();
   const [hoveredProject, setHoveredProject] = useState<ProjectItem>(PROJECTS[0]);
@@ -329,6 +333,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     previousHeight.current = viewViewport.current?.getBoundingClientRect().height ?? null;
     setViewMode(view);
     try { sessionStorage.setItem(VIEW_STORAGE_KEY, view); } catch { /* The current view still works. */ }
+  }
+
+  function changeCategory(category: ProjectCategory) {
+    if (category === activeCategory) return;
+    previousHeight.current = viewViewport.current?.getBoundingClientRect().height ?? null;
+    setActiveCategory(category);
+    setHoveredProject(projectsFor(category)[0] ?? PROJECTS[0]);
+    setFocusedProjectId("");
   }
 
   useLayoutEffect(() => {
@@ -352,12 +364,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       resize.cancel();
       viewport.style.overflow = '';
     };
-  }, [viewMode, reducedMotion]);
+  }, [viewMode, activeCategory, reducedMotion]);
 
-  const filteredProjects =
-    activeCategory === 'All'
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeCategory);
+  const filteredProjects = projectsFor(activeCategory);
   const firstExercise = filteredProjects.find(project => project.courseworkExercise);
 
   const handleCategoryKeyDown = (
@@ -367,12 +376,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
       e.preventDefault();
       const nextIdx = (idx + 1) % CATEGORIES.length;
-      setActiveCategory(CATEGORIES[nextIdx]);
+      changeCategory(CATEGORIES[nextIdx]);
       categoryBtnRefs.current[nextIdx]?.focus();
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
       e.preventDefault();
       const prevIdx = (idx - 1 + CATEGORIES.length) % CATEGORIES.length;
-      setActiveCategory(CATEGORIES[prevIdx]);
+      changeCategory(CATEGORIES[prevIdx]);
       categoryBtnRefs.current[prevIdx]?.focus();
     }
   };
@@ -441,17 +450,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           className="relative z-30 flex flex-col gap-6 mb-14 md:mb-18"
         >
           <div className="space-y-3">
-            <FadeInUpItem className="flex items-center gap-3 mb-1">
-              <span className="w-8 h-px bg-stroke" />
-              <span className="text-xs text-muted uppercase tracking-[0.3em]">
-                03 / Selected Projects &amp; Highlights
-              </span>
-            </FadeInUpItem>
             <FadeInUpItem
               as="h2"
               className="text-4xl sm:text-6xl md:text-7xl font-light tracking-tight text-text-primary leading-[0.95]"
             >
-              Featured <span className="font-display italic">projects</span>
+              My <span className="font-display italic">Projects</span>
             </FadeInUpItem>
             <FadeInUpItem
               as="p"
@@ -478,7 +481,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     }}
                     type="button"
                     aria-pressed={isActive}
-                    onClick={() => setActiveCategory(category)}
+                    onClick={() => changeCategory(category)}
                     onKeyDown={(e) => handleCategoryKeyDown(e, idx)}
                     className={`shrink-0 px-4 py-1.5 rounded-full text-xs transition-all cursor-pointer whitespace-nowrap ${
                       isActive
@@ -486,7 +489,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                         : 'text-muted hover:text-text-primary'
                     }`}
                   >
-                    {category} {category === 'All' ? PROJECTS.length : PROJECTS.filter(item => item.category === category).length}
+                    {category} {projectsFor(category).length}
                   </button>
                 );
               })}
@@ -515,7 +518,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         </StaggerContainer>
 
         <div className="projects-view-content" ref={viewViewport}>
-          <div ref={viewContent} key={viewMode}>
+          <div ref={viewContent} key={viewMode + activeCategory}>
             {viewMode === 'showcase' ? (
               <ProjectShowcase projects={filteredProjects} onSelectProject={onSelectProject} />
             ) : viewMode === 'bento' ? (
