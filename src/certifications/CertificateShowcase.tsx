@@ -84,7 +84,7 @@ export function CertificateShowcase<T extends Certificate>({ items, onInspect }:
                       } else onInspect(item);
                     }}
                   >
-                    <img src={item.image} alt="" loading="lazy" decoding="async" draggable={false} />
+                    <span className="certificate-skyline__paper"><img src={item.image} alt="" loading="lazy" decoding="async" draggable={false} /></span>
                   </button>
                 );
               })}
