@@ -1,6 +1,6 @@
 const link = document.querySelector('.back-to-top');
 const hero = document.querySelector('#home');
-const footerLink = document.querySelector('.collaboration__top');
+const footerLink = document.querySelector('.connect__top');
 let pastHero = false;
 let footerLinkVisible = false;
 

@@ -205,3 +205,10 @@ Phase 0 has no rendered UI to review for spacing, hierarchy, alignment, or visua
 - [x] Hide Gallery behind one flag, renumber Credentials, and remove the duplicate Projects and Credentials boundary headings.
 - [x] Replace placeholder Certifications with screened certificate previews and PDFs.
 - [x] Add the Peel & Send footer and contact form with server validation and an email-draft fallback.
+
+## Certifications, Featured projects, and Connect
+
+- [x] Remove duplicate section eyebrows and make Certifications the only visible certificate category.
+- [x] Add the ranked Showcase and the approved redacted TESDA certificate.
+- [x] Make Featured the default project filter in all three project views.
+- [x] Replace the footer centerpiece with draggable stickers and refine the Say hi form.

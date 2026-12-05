@@ -39,7 +39,7 @@ function openContact(trigger, projectName = '') {
   success.hidden = true;
   mailto.hidden = true;
   submit.disabled = false;
-  submit.textContent = 'Send';
+  submit.querySelector('span').textContent = 'Send';
   showErrors({});
   showStatus('');
   count.textContent = '0/1000';
@@ -109,7 +109,7 @@ form.addEventListener('submit', async event => {
   pending = request;
   const timeout = setTimeout(() => request.abort(), 14000);
   submit.disabled = true;
-  submit.textContent = 'Sending…';
+  submit.querySelector('span').textContent = 'Sending…';
   showStatus('Sending your message…');
   try {
     const response = await fetch(new URL('./api/contact', document.baseURI), {
@@ -138,15 +138,16 @@ form.addEventListener('submit', async event => {
     if (pending === request) {
       pending = null;
       submit.disabled = false;
-      submit.textContent = 'Send';
+      submit.querySelector('span').textContent = 'Send';
     }
   }
 });
 
-for (const link of document.querySelectorAll('[data-postcard-linkedin]')) {
+for (const link of document.querySelectorAll('[data-contact-linkedin]')) {
   if (site.linkedIn) {
     const anchor = document.createElement('a');
     anchor.href = site.linkedIn;
+    anchor.className = 'sticker-pill';
     anchor.textContent = 'LinkedIn';
     link.replaceWith(anchor);
   } else {
@@ -156,54 +157,3 @@ for (const link of document.querySelectorAll('[data-postcard-linkedin]')) {
     });
   }
 }
-
-const peel = document.querySelector('.peel-send');
-const stamp = peel.querySelector('button');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let drag, suppressClick = false;
-function resetStamp() {
-  drag = null;
-  stamp.style.removeProperty('--stamp-x');
-  stamp.style.removeProperty('--stamp-y');
-}
-function sendPostcard() {
-  if (peel.hasAttribute('data-mailing')) return;
-  if (reduced.matches) { resetStamp(); openContact(stamp); return; }
-  peel.dataset.mailing = '';
-  setTimeout(() => {
-    resetStamp();
-    delete peel.dataset.mailing;
-    openContact(stamp);
-  }, 340);
-}
-stamp.addEventListener('click', event => {
-  if (!event.detail || !suppressClick) sendPostcard();
-});
-stamp.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  suppressClick = false;
-  drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
-  stamp.setPointerCapture(event.pointerId);
-});
-stamp.addEventListener('pointermove', event => {
-  if (drag?.id !== event.pointerId) return;
-  const x = event.clientX - drag.x, y = event.clientY - drag.y;
-  if (Math.hypot(x, y) > 6) suppressClick = true;
-  stamp.style.setProperty('--stamp-x', x + 'px');
-  stamp.style.setProperty('--stamp-y', y + 'px');
-});
-stamp.addEventListener('pointerup', event => {
-  if (drag?.id !== event.pointerId) return;
-  const card = peel.querySelector('.peel-send__card').getBoundingClientRect();
-  const onCard = event.clientX >= card.left && event.clientX <= card.right && event.clientY >= card.top && event.clientY <= card.bottom;
-  if (suppressClick && onCard) sendPostcard();
-  else resetStamp();
-});
-stamp.addEventListener('pointercancel', resetStamp);
-stamp.addEventListener('lostpointercapture', () => { if (!peel.hasAttribute('data-mailing')) resetStamp(); });
-
-const marqueePause = document.querySelector('[data-marquee-pause]');
-marqueePause.addEventListener('click', () => {
-  const pause = marqueePause.getAttribute('aria-pressed') !== 'true';
-  marqueePause.setAttribute('aria-pressed', String(pause));
-});

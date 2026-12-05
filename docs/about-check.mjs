@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { resolve } from 'node:path';
 
-const names = ['Home', 'About', 'Tech Stack', 'Projects', 'Gallery', 'Credentials'];
-const ids = ['home', 'about', 'tech-stack', 'projects', 'gallery', 'credentials'];
-const anchors = [.10, .52, .86, .24, .40, .70];
+const names = ['Home', 'About', 'Tech Stack', 'Projects', 'Certifications'];
+const ids = ['home', 'about', 'tech-stack', 'projects', 'certifications'];
+const anchors = [.10, .52, .86, .24, .40];
 const shotStyle = ' .site-nav, .site-skip, .back-to-top, .hero__playback, .scroll-progress { visibility: hidden; }';
 
 async function shot(target, output, name, style = shotStyle) {
@@ -13,11 +13,11 @@ async function shot(target, output, name, style = shotStyle) {
 export async function checkAbout(page, sizes, theme, output) {
   const section = page.locator('#about');
   assert.equal(await page.locator('[data-hero-beam]').count(), 1);
-  assert.equal(await page.locator('.section-break__core').count(), 6);
+  assert.equal(await page.locator('.section-break__core').count(), 5);
   assert.equal(await page.locator('.section-break__beam').count(), 1);
   assert.equal(await page.locator('.section-break .section-break__beam').count(), 0);
   const nav = page.locator('.site-nav__links');
-  assert.deepEqual(await page.locator('.section-break__label').allTextContents(), ['01 · ABOUT', '02 · STACK', '03 · PROJECTS', '04 · GALLERY', '05 · CREDENTIALS', '06 · RESUME']);
+  assert.deepEqual(await page.locator('.section-break__label').allTextContents(), ['01 · ABOUT', '02 · STACK', '03 · PROJECTS', '04 · CERTIFICATIONS', '05 · CONNECT']);
   const { about } = await import('../js/data/about.js');
   assert.equal((await section.locator('.about-intro__copy p').allTextContents()).join(' '), about.intro[2]);
   assert.equal(await section.locator('mark.hl').count(), 4);
@@ -35,7 +35,7 @@ export async function checkAbout(page, sizes, theme, output) {
   assert.equal(await section.locator('.about-gaming').textContent(), about.gaming);
   assert.match(await section.locator('.about-callouts li').nth(3).textContent(), /I\u00a0edit.*I\u00a0cover/);
   assert.deepEqual(await nav.locator('[data-nav-section] .site-nav__label').allTextContents(), names);
-  assert.deepEqual(await nav.locator('[data-nav-section] .site-nav__index').allTextContents(), ['', '01', '02', '03', '04', '05']);
+  assert.deepEqual(await nav.locator('[data-nav-section] .site-nav__index').allTextContents(), ['', '01', '02', '03', '04']);
   assert.match(await nav.locator('[data-resume-open]').first().textContent(), /Resume/i);
   assert.deepEqual(await page.evaluate(ids => [...document.querySelectorAll('section[id]')].map(node => node.id).filter(id => ids.includes(id)), ids), ids);
   await page.evaluate(() => { location.hash = 'highlights'; });

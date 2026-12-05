@@ -1,0 +1,38 @@
+.connect { padding: clamp(42px, 7vw, 90px) 0 max(82px, env(safe-area-inset-bottom)); }
+.connect__inner { width: min(100% - 32px, 68rem); margin-inline: auto; }
+.connect__heading { text-align: center; }
+.connect__heading p { color: var(--muted); font: .75rem/1.5 var(--font-mono); letter-spacing: .06em; }
+.connect h2 { max-width: 20ch; margin: 12px auto 0; font: 400 clamp(2.65rem, 7vw, 5.5rem)/.98 var(--font-display); }
+.connect h2 em { color: var(--accent-text); }
+.connect__playground { position: relative; isolation: isolate; width: min(100%, 850px); height: clamp(325px, 48vw, 425px); margin: clamp(28px, 5vw, 52px) auto; border: 1px solid var(--stroke-strong); border-radius: clamp(16px, 3vw, 32px); background: radial-gradient(ellipse at center, color-mix(in srgb, var(--sticker-glow) 19%, transparent), transparent 75%), repeating-linear-gradient(90deg, color-mix(in srgb, var(--sticker-glow) 15%, transparent) 0 1px, transparent 1px 20px), repeating-linear-gradient(color-mix(in srgb, var(--sticker-glow) 15%, transparent) 0 1px, transparent 1px 20px), var(--sticker-surface); box-shadow: 0 17px 38px var(--shadow-color); }
+.sticker { position: absolute; left: var(--x, 50%); top: var(--y, 50%); translate: -50% -50%; rotate: var(--tilt, 0deg); padding: 0; border: 0; background: none; text-decoration: none; color: var(--sticker-ink); cursor: grab; user-select: none; -webkit-touch-callout: none; }
+.sticker:focus-visible { z-index: 1000; outline: 3px solid var(--sticker-cream); outline-offset: 5px; border-radius: 999px; }
+.sticker[data-grabbed] { cursor: grabbing; }
+.sticker__face, .sticker-pill { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--sticker-ink) 20%, transparent); border-radius: 999px; background: var(--sticker-cream); color: var(--sticker-ink); font: 650 clamp(.8rem, 2vw, 1rem)/1 var(--font-body); box-shadow: 0 2px 2px var(--shadow-color); }
+.sticker[data-grabbed] .sticker__face { box-shadow: 0 6px 18px var(--shadow-color); }
+.sticker--seal .sticker__face { position: relative; display: grid; place-items: center; inline-size: clamp(69px, 12vw, 106px); aspect-ratio: 1; padding: 0; border: 3px solid var(--sticker-cream); }
+.sticker__ring { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; font: 8px var(--font-mono); letter-spacing: .4px; pointer-events: none; }
+.sticker__pixel { width: clamp(28px, 5vw, 46px); height: clamp(28px, 5vw, 46px); image-rendering: pixelated; pointer-events: none; }
+[data-sticker="berry"] .sticker__face { border-radius: 45% 52% 43% 51% / 51% 43% 53% 45%; background: var(--sticker-pink); }
+[data-sticker="heart"] .sticker__face { border-radius: 44% 52% 46% 53% / 48% 45% 53% 49%; background: var(--sticker-gold); }
+[data-sticker="plane"] .sticker__face { border-radius: 50% 50% 36% 50%; background: var(--sticker-leaf); }
+[data-sticker="plane"] .sticker__face::after { content: ""; position: absolute; bottom: 2%; right: 2%; inline-size: 26%; block-size: 26%; background: var(--sticker-cream); clip-path: polygon(100% 0, 0 100%, 100% 100%); border-radius: 0 0 65% 0; }
+[data-sticker="smile"] .sticker__face { background: var(--sticker-cream); border-radius: 47% 53% 47% 53% / 54% 46% 54% 46%; }
+.connect__toast { position: absolute; z-index: 10000; bottom: 5px; left: 50%; translate: -50% 0; margin: 0; padding: 7px 10px; background: var(--sticker-cream); color: var(--sticker-ink); border-radius: 999px; font: .75rem var(--font-mono); pointer-events: none; }
+.connect__toast:empty { display: none; }
+.connect__end { display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--stroke); padding-top: 16px; color: var(--muted); }
+.connect__end p { margin: 4px 0; font-size: .88rem; }
+.connect .connect__top { flex: none; display: grid; place-items: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
+@media (max-width: 639px) { .connect__playground { min-height: 400px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sticker:not([data-grabbed]) .sticker__face { animation: sticker-drift 7s ease-in-out infinite alternate; }
+  .sticker:nth-child(2n) .sticker__face { animation-delay: -2s; }
+  .sticker:nth-child(3n) .sticker__face { animation-delay: -4s; }
+  @keyframes sticker-drift { to { translate: 2px -3px; rotate: 2deg; } }
+  @keyframes sticker-wiggle { 35% { rotate: 7deg; } 65% { rotate: -6deg; } }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .sticker:hover:not([data-grabbed]) .sticker__face { animation: sticker-wiggle 360ms ease; }
+}
+
+.sticker[hidden], .sticker-pill[hidden] { display: none; }
