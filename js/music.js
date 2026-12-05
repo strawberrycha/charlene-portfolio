@@ -111,9 +111,16 @@ function buttonState() {
   dock.classList.toggle('record-dock--playing', playing);
   caption.textContent = playing ? 'Now playing' : 'Tap play, cute chill';
 }
+let ramp;
 function fade(to) {
-  master.gain.cancelAndHoldAtTime(audio.currentTime);
-  master.gain.linearRampToValueAtTime(to, audio.currentTime + 0.6);
+  const gain = master.gain;
+  const now = audio.currentTime;
+  const progress = ramp ? Math.min(1, (now - ramp.start) / .6) : 0;
+  const from = ramp ? ramp.from + (ramp.to - ramp.from) * progress : gain.value;
+  gain.cancelScheduledValues(now);
+  gain.setValueAtTime(from, now);
+  gain.linearRampToValueAtTime(to, now + .6);
+  ramp = { start: now, from, to };
 }
 
 dock.hidden = false;

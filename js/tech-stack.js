@@ -389,7 +389,7 @@ board.addEventListener('click', event => {
   selected = key;
   showKey();
   if (touch.matches) {
-    if (!siteLink.hidden && event.detail === 0) siteLink.focus({ preventScroll: true });
+    if (siteLink.isConnected && event.detail === 0) siteLink.focus({ preventScroll: true });
     const block = board.getBoundingClientRect().bottom > innerHeight - 72 ? 'start' : 'nearest';
     details.scrollIntoView({ block, inline: 'nearest', behavior: 'instant' });
   }
