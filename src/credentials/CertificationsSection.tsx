@@ -27,7 +27,10 @@ import {
 } from 'lucide-react';
 import { credentials as CERTIFICATIONS, credentialCategories as CREDENTIAL_CATEGORIES } from '../../assets/data/credentials.js';
 import { ViewportDiv } from '../tech/ViewportMotion';
-type CertificationItem = (typeof CERTIFICATIONS)[number];
+type CertificationItem = (typeof CERTIFICATIONS)[number] & { pdf?: string; number?: number };
+const certificateCount = CERTIFICATIONS.filter(item => item.category === "Certifications").length;
+const legacyCredentialCount = Math.max(...CERTIFICATIONS.filter(item => item.category !== "Certifications").map(item => Number(item.id)));
+const credentialIndex = (item: CertificationItem) => (item.number ?? Number(item.id)) - 1;
 import {
   StaggerContainer,
   FadeInUpItem,
@@ -144,7 +147,7 @@ const TiltCertificateCard: React.FC<TiltCertificateCardProps> = ({
       <button
         ref={cardRef}
         type="button"
-        aria-label={`Inspect certificate ${globalIndex + 1} of ${CERTIFICATIONS.length}: ${cert.title}  ${cert.issuer ?? ''} ${cert.issueDate ?? ''}`}
+        aria-label={`Inspect certificate ${globalIndex + 1} of ${cert.category === "Certifications" ? certificateCount : legacyCredentialCount}: ${cert.title}  ${cert.issuer ?? ''} ${cert.issueDate ?? ''}`}
         onClick={() => onSelect(cert)}
         onKeyDown={onKeyDown}
         className={`relative w-full h-full text-left rounded-3xl bg-surface/80 hover:bg-surface border border-stroke group-hover:border-accent/60 focus-visible:border-accent transition-colors duration-300 overflow-hidden cursor-pointer ${
@@ -178,7 +181,7 @@ const TiltCertificateCard: React.FC<TiltCertificateCardProps> = ({
               referrerPolicy="no-referrer"
               loading="lazy"
               onError={() => onImageError(cert.id)}
-              className="w-full h-full object-cover group-hover:scale-[1.04] group-focus-visible:scale-[1.04] transition-transform duration-500"
+              className={"w-full h-full group-hover:scale-[1.04] group-focus-visible:scale-[1.04] transition-transform duration-500 " + (cert.pdf ? "object-contain" : "object-cover")}
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-surface to-bg">
@@ -230,7 +233,7 @@ const TiltCertificateCard: React.FC<TiltCertificateCardProps> = ({
                 variant === 'flagship' ? 'line-clamp-3' : 'line-clamp-2'
               }`}
             >
-              {cert.description ?? (cert.category === "Certifications" ? "Certificate image and PDF coming soon." : "")}
+              {cert.description}
             </p>
           </div>
 
@@ -559,9 +562,7 @@ export const CertificationsSection: React.FC = () => {
               className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 mb-10"
             >
               {flagshipItems.map((cert, idx) => {
-                const globalIndex = CERTIFICATIONS.findIndex(
-                  (item) => item.id === cert.id
-                );
+                const globalIndex = credentialIndex(cert);
                 return (
                   <TiltCertificateCard
                     key={cert.id}
@@ -595,9 +596,7 @@ export const CertificationsSection: React.FC = () => {
 
               {gridItems.map((cert, subIdx) => {
                 const idx = flagshipItems.length + subIdx;
-                const globalIndex = CERTIFICATIONS.findIndex(
-                  (item) => item.id === cert.id
-                );
+                const globalIndex = credentialIndex(cert);
                 return (
                   <TiltCertificateCard
                     key={cert.id}
@@ -651,9 +650,7 @@ export const CertificationsSection: React.FC = () => {
 
             <div role="list" className="divide-y divide-stroke/70">
               {displayedCertificates.map((cert, rowIdx) => {
-                const globalIndex = CERTIFICATIONS.findIndex(
-                  (item) => item.id === cert.id
-                );
+                const globalIndex = credentialIndex(cert);
                 return (
                   <ViewportDiv
                     key={cert.id}
@@ -854,11 +851,14 @@ export const CertificationsSection: React.FC = () => {
                       {lightboxCert.title}
                     </h3>
                     <p className="text-sm text-muted leading-relaxed">
-                      {lightboxCert.description ?? (lightboxCert.category === "Certifications" ? "Certificate image and PDF coming soon." : "")}
+                      {lightboxCert.description}
                     </p>
                   </div>
-
-
+                  {lightboxCert.pdf && (
+                    <a href={lightboxCert.pdf} target="_blank" rel="noopener" className="inline-flex items-center min-h-11 px-4 rounded-full border border-stroke text-sm text-text-primary focus-visible:outline-2 focus-visible:outline-accent">
+                      Open certificate PDF ↗
+                    </a>
+                  )}
                 </div>
 
                 {/* Quick Index Bar */}
