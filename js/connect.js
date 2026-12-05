@@ -200,6 +200,9 @@ playground.addEventListener('click', async event => {
 const section = playground.closest('.connect');
 const canvas = section.querySelector('.connect__ambient');
 const context = canvas.getContext('2d');
+const dust = document.createElement('canvas');
+dust.width = dust.height = 24;
+const dustContext = dust.getContext('2d');
 const particles = Array.from({ length: 52 }, (_, index) => ({
   x: Math.random(), y: Math.random(), phase: Math.random() * Math.PI * 2,
   size: 1 + Math.random() * 2, heart: index % 12 === 0,
@@ -222,9 +225,8 @@ function paintAmbient(time = 0) {
         if (bit === '1') context.fillRect(Math.round(x) + dx * 2, Math.round(y) + dy * 2, 2, 2);
       }));
     } else {
-      context.beginPath();
-      context.arc(x, y, particle.size * 1.8, 0, Math.PI * 2);
-      context.fill();
+      const radius = particle.size * 3;
+      context.drawImage(dust, x - radius, y - radius, radius * 2, radius * 2);
     }
   }
   context.globalAlpha = 1;
@@ -237,7 +239,16 @@ function animateAmbient(time) {
 
 function syncAmbient() {
   cancelAnimationFrame(ambientFrame);
-  particleColor = getComputedStyle(section).getPropertyValue('--accent-text').trim();
+  const color = getComputedStyle(section).getPropertyValue('--accent-text').trim();
+  if (color !== particleColor && dustContext) {
+    particleColor = color;
+    const glow = dustContext.createRadialGradient(12, 12, 1, 12, 12, 12);
+    glow.addColorStop(0, color);
+    glow.addColorStop(1, 'transparent');
+    dustContext.clearRect(0, 0, 24, 24);
+    dustContext.fillStyle = glow;
+    dustContext.fillRect(0, 0, 24, 24);
+  }
   canvas.width = section.clientWidth;
   canvas.height = section.clientHeight;
   paintAmbient();
