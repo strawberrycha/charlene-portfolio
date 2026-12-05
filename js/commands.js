@@ -1,3 +1,4 @@
+import { site } from './data/site.js';
 import { finePointer, phoneHome } from './input-mode.js';
 import { openResume } from './resume.js';
 import { copyEmail } from './email.js';
@@ -31,7 +32,7 @@ const commands = [...sectionCommands,
   { category: 'Appearance', label: 'Toggle theme', action: () => theme.click() },
   { category: 'Playback', label: 'Play or pause music', action: () => music.click() },
   { category: 'Playback', label: 'Pause or play agent hover', fineOnly: true, action: () => document.querySelector('[data-agent-hover-toggle]').click() },
-  { category: 'Profile', label: 'Open LinkedIn', action: () => document.querySelector('[data-linkedin]').click() },
+  ...(site.linkedIn ? [{ category: 'Profile', label: 'Open LinkedIn', action: () => document.querySelector('[data-linkedin]').click() }] : []),
   ...socialCommands
 ];
 
@@ -165,14 +166,9 @@ document.addEventListener('keydown', event => {
 });
 
 const linkedIn = document.querySelector('[data-linkedin]');
-const linkToast = document.querySelector('#link-toast');
-let linkTimer;
+linkedIn.closest('li').hidden = !site.linkedIn;
+linkedIn.nextElementSibling?.setAttribute('aria-hidden', 'true');
+if (!site.linkedIn) linkedIn.closest('li').nextElementSibling.hidden = true;
 linkedIn.addEventListener('click', () => {
-  linkToast.textContent = 'LinkedIn link coming soon';
-  linkToast.classList.add('theme-toast--visible');
-  clearTimeout(linkTimer);
-  linkTimer = setTimeout(() => {
-    linkToast.classList.remove('theme-toast--visible');
-    linkToast.textContent = '';
-  }, 2500);
+  if (site.linkedIn) window.open(site.linkedIn, '_blank', 'noopener,noreferrer');
 });

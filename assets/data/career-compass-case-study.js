@@ -41,6 +41,6 @@ export const careerCompassCaseStudy = {
     'Open a course for more detail or download your Explorer Report as a PDF.',
   ],
   role: "Project Leader · Scoring Algorithm Developer · Front-End Developer & UI Designer · Project Planner",
-  context: 'November 2026 capstone at Bicol University Polangui with co-researcher Juno Alligah B. Romano.',
+  context: 'BSIT Project · Capstone · Built during my BSIT studies (1st–4th year) · November 2026 at Bicol University Polangui with co-researcher Juno Alligah B. Romano.',
   architecture: 'Next.js on Vercel, with browser-side scoring, localStorage for progress, and no database.',
 };

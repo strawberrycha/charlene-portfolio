@@ -21,6 +21,7 @@ const touchInput = matchMedia('(pointer: coarse)');
 let gmailPressWasTouch = false;
 gmail.addEventListener('pointerdown', event => { gmailPressWasTouch = event.pointerType === 'touch'; });
 gmail.addEventListener('keydown', () => { gmailPressWasTouch = false; });
+playground.querySelector('[data-sticker=linkedin]').hidden = !site.linkedIn;
 const positions = {
   github: [18, 22, 23, 14, -7], gmail: [46, 18, 75, 14, 5],
   facebook: [76, 23, 22, 64, 9], linkedin: [20, 68, 77, 35, -6],
@@ -193,7 +194,6 @@ playground.addEventListener('click', async event => {
     showToast(await writeContact(site.phone.display) ? 'Copied' : 'Could not copy the phone number.');
   } else if (id === 'linkedin') {
     if (site.linkedIn) location.href = site.linkedIn;
-    else showToast('LinkedIn link coming soon.');
   }
 });
 

@@ -151,9 +151,6 @@ for (const link of document.querySelectorAll('[data-contact-linkedin]')) {
     anchor.textContent = 'LinkedIn';
     link.replaceWith(anchor);
   } else {
-    link.addEventListener('click', () => {
-      if (dialog.open) socialNote.textContent = 'LinkedIn link coming soon.';
-      else document.querySelector('[data-linkedin]').click();
-    });
+    link.hidden = true;
   }
 }

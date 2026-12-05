@@ -75,9 +75,9 @@ for (const copy of dialog.querySelectorAll('[data-copy-email]')) {
   copy.replaceChildren(...[...document.querySelectorAll('.hero-email:not(.hero-phone) button svg')].map(svg => svg.cloneNode(true)));
   copy.addEventListener('click', () => copyEmail(copy));
 }
-select('[data-resume-linkedin]').addEventListener('click', event => {
+select('[data-resume-linkedin]').closest('li').hidden = !site.linkedIn;
+select('[data-resume-linkedin]').addEventListener('click', () => {
   if (site.linkedIn) window.open(site.linkedIn, '_blank', 'noopener,noreferrer');
-  else event.target.nextElementSibling.textContent = 'LinkedIn link coming soon';
 });
 for (const [title, entries] of resume.sections) {
   const section = document.createElement('section');
